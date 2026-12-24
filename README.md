@@ -43,17 +43,16 @@ Dashboard local : http://localhost:3000 (ou `PORT` si défini).
 
 ## ☁️ Déploiement sur Render (24h/24)
 
-Le dépôt contient déjà `render.yaml` (Blueprint) et le code est prêt pour Render.
+Le bot est **déjà déployé et en ligne** sur Render :
 
-1. Crée un dépôt **GitHub vide** (sans README), par exemple `ollie-bot`.
-2. Dans ce dossier :
-   ```powershell
-   git remote add origin https://github.com/<ton-pseudo>/ollie-bot.git
-   git push -u origin main
-   ```
-3. Va sur [dashboard.render.com](https://dashboard.render.com) → **New +** → **Blueprint** → sélectionne le dépôt.
-4. Render détecte `render.yaml`. Renseigne la variable `DISCORD_TOKEN` (le token du bot) quand il la demande, puis **Apply**.
-5. Après quelques minutes, le bot est en ligne et le dashboard est disponible sur `https://<nom-du-service>.onrender.com`.
+- 🌐 Dashboard : https://ollie-bot-onhb.onrender.com
+- ❤️ Health check : https://ollie-bot-onhb.onrender.com/healthz
+- 📊 Statut JSON : https://ollie-bot-onhb.onrender.com/api/status
+- 📦 Dépôt GitHub : https://github.com/uhq1337uhb-collab/ollie-bot
+- ⚙️ Dashboard Render : https://dashboard.render.com/web/srv-dcmoddek1f9s73edgltg
+
+Chaque `git push origin main` redéploie automatiquement le service (`render.yaml` + `autoDeploy: true`).
+Pour recréer le service ailleurs : **New +** → **Blueprint** → sélectionne le dépôt → renseigne `DISCORD_TOKEN` → **Apply**.
 
 ### Ce que fait `render.yaml`
 
