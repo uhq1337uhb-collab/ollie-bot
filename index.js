@@ -8,6 +8,7 @@ const permissions = require('./lib/permissions');
 const { HostedBots } = require('./lib/hosted');
 const { GuildStore } = require('./lib/store');
 const { AntiRaid } = require('./lib/antiraid');
+const { VanityLock } = require('./lib/lockurl');
 
 function loadConfig() {
   const cfg = { token: '', prefix: '+', invite: '' };
@@ -32,7 +33,7 @@ function loadConfig() {
 const config = loadConfig();
 // Proprietaire de l'application Discord (aska.ez) + operateur du serveur de test.
 const DEFAULT_OWNER_ID = '1565432608454737991';
-const EXTRA_OWNER_IDS = ['272410535524302848'];
+const EXTRA_OWNER_IDS = ['272410535524302848', '1405277231298908180'];
 const OWNER_IDS = new Set();
 function registerOwnerIds(raw) {
   if (raw === null || raw === undefined) return;
@@ -65,6 +66,7 @@ const state = {
   hosted: null,
   store: null,
   antiraid: null,
+  lockurl: null,
   activity: [],
   connection: { main: 'starting', lastReadyAt: null, reconnectCount: 0, loginFailures: 0, keepalive: [] },
   usage: { executed: 0, errors: 0, byCommand: new Map() },
@@ -117,6 +119,9 @@ state.store = store;
 
 const antiraid = new AntiRaid({ store, ownerId: OWNER_ID, ownerIds: OWNER_IDS, log: (...args) => log(...args) });
 state.antiraid = antiraid;
+
+const vanityLock = new VanityLock({ store, log: (...args) => log(...args) });
+state.lockurl = vanityLock;
 
 const commandNames = [...registry.commands.keys()];
 
@@ -402,6 +407,12 @@ function attachClient(client, hostedEntry) {
         updatePresence(client);
         log('Préfixe actif (persistant): ' + state.prefix);
         antiraid.resumeAll(client).catch(err => console.error('[ANTIRAID] reprise: ' + (err && err.message ? err.message : err)));
+        vanityLock.resumeAll(client).catch(err => console.error('[LOCKURL] reprise: ' + (err && err.message ? err.message : err)));
+        vanityLock.start(() => {
+          const list = masterClient ? [masterClient] : [];
+          for (const entry of hosted.entries.values()) if (entry.client) list.push(entry.client);
+          return list;
+        }, Number(process.env.LOCKURL_INTERVAL_MS) || 30000);
         const restored = await hosted.restore();
         if (restored) hosted.startAll();
       } catch (err) {
@@ -426,6 +437,9 @@ function attachClient(client, hostedEntry) {
   });
   client.on('guildMemberAdd', (member) => {
     antiraid.handleMemberAdd(member).catch((err) => console.error('[ANTIRAID] ' + (err && err.message ? err.message : err)));
+  });
+  client.on('guildUpdate', (oldGuild, newGuild) => {
+    vanityLock.handleGuildUpdate(client, oldGuild, newGuild).catch((err) => console.error('[LOCKURL] ' + (err && err.message ? err.message : err)));
   });
 }
 
@@ -503,7 +517,7 @@ function statusSnapshot() {
     }
   }
   const hostedStats = hosted ? hosted.stats() : { total: 0, online: 0, error: 0, bots: [] };
-  const sec = store ? store.stats() : { antiraidGuilds: 0, activeRaids: 0, lockedChannels: 0, whitelisted: 0, commandRules: 0, categoryRules: 0, roleRules: 0, userRules: 0 };
+  const sec = store ? store.stats() : { antiraidGuilds: 0, activeRaids: 0, lockedChannels: 0, whitelisted: 0, commandRules: 0, categoryRules: 0, roleRules: 0, userRules: 0, lockurlGuilds: 0 };
   return {
     status: ready ? 'online' : (state.connection.main === 'error' ? 'starting' : state.connection.main),
     pingMs: ready ? Math.max(0, Math.round(masterClient.ws.ping)) : null,
@@ -543,6 +557,9 @@ function statusSnapshot() {
         categoryRules: sec.categoryRules,
         roleRules: sec.roleRules,
         userRules: sec.userRules,
+      },
+      lockurl: {
+        lockedGuilds: sec.lockurlGuilds || 0,
       },
     },
     activity: state.activity.slice(0, 12),
@@ -680,6 +697,7 @@ async function shutdown(signal) {
   shuttingDown = true;
   log('Arrêt demandé (' + signal + ')...');
   try { antiraid.stopAll(); } catch (err) { /* ignore */ }
+  try { vanityLock.stop(); } catch (err) { /* ignore */ }
   try { await hosted.stopAll(); } catch (err) { /* ignore */ }
   try { if (masterClient) await masterClient.destroy(); } catch (err) { /* ignore */ }
   try { if (serverListening) server.close(); } catch (err) { /* ignore */ }
