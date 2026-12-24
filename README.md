@@ -1,22 +1,25 @@
-# Supermacy — Bot Discord (500 commandes, préfixe `+`)
+# Supermacy — Bot Discord (518 commandes, préfixe `+`)
 
-Bot Discord en JavaScript (Node.js + discord.js v14) avec **500 commandes** uniques, des réponses en **embeds Supermacy**, un **dashboard web en direct** et un **hébergement multi-bots pour les acheteurs**. Préfixe par défaut : `+`.
+Bot Discord en JavaScript (Node.js + discord.js v14) avec **518 commandes** uniques, des réponses en **embeds Supermacy**, un **dashboard web en direct** et un **hébergement multi-bots pour les acheteurs**. Préfixe par défaut : `+`.
 
 ## Ce que fait le bot
 
-- **500 commandes** réparties en 9 catégories (7 publiques + 2 privées), toutes accessibles via le préfixe `+`.
+- **518 commandes** réparties en 11 catégories (7 publiques, 2 à permissions et 2 privées), toutes accessibles via le préfixe `+`.
+- **Anti-raid complet** : filtre d'âge des comptes, détection de vague de joins, actions `kick` / `lock` / `both`, verrouillage automatique des salons, whitelist et alertes.
+- **Permissions granulaires** : niveaux `everyone < mod < admin < owner`, réglages par catégorie, commande, rôle ou membre.
 - **Embeds Supermacy** : couleur par catégorie, auteur, footer, timestamp ; embed d'erreur et d'usage stylés.
 - **Menu d'aide interactif** : `+help` ouvre un menu déroulant pour explorer les catégories, avec boutons Accueil, Aléatoire et Inviter Supermacy.
 - **Sondages interactifs** : `+poll <question>` et `+quickpoll <question>` créent des sondages avec boutons cliquables et barre de progression en direct.
+- **Réponse au ping** : mentionne le bot ou réponds à un de ses messages pour recevoir le préfixe actif et le total de commandes.
 - **Recherche & suggestions** : `+search-commands <mot>`, `+command-info`, `+random-command`, et suggestion de la commande la plus proche en cas de faute de frappe.
-- **Catégorie `owner`** : réservée à l'owner (`OWNER_ID`), gestion des bots hébergés (`+addbuyer`, `+removebuyer`, `+buyers`, `+buyer-info`, `+buyer-restart`, `+owner-stats`).
+- **Catégorie `owner`** : visible dans l'aide avec la mention « Réservé au propriétaire », réservée aux IDs owner (`OWNER_ID` / `OWNER_IDS`), gestion des bots hébergés (`+addbuyer`, `+removebuyer`, `+buyers`, `+buyer-info`, `+buyer-restart`, `+owner-stats`).
 - **Catégorie `buyer`** : réservée aux acheteurs disposant d'un bot hébergé (`+mybot`, `+mybot-restart`, `+mybot-invite`, `+buyer-guide`).
-- **Bots acheteurs hébergés 24h/24** : chaque acheteur ajouté obtient son propre client discord.js dans le même processus, avec les mêmes 500 commandes et le même préfixe, surveillance et reconnexion automatique.
+- **Bots acheteurs hébergés 24h/24** : chaque acheteur ajouté obtient son propre client discord.js dans le même processus, avec les mêmes 518 commandes et le même préfixe, surveillance et reconnexion automatique.
 - **Dashboard web live** : statut en ligne, latence, uptime, serveurs, membres, bots hébergés, catégories, activité en direct, top commandes, état de la connexion et du keepalive.
 - **Présence Discord** : affiche l'invitation du serveur Discord (`Joue à discord.gg/...`), configurable via `invite` dans `config.json` ou `DISCORD_INVITE`.
 - **24/7 sur Render** : serveur HTTP sur `$PORT`, health check `/healthz`, ping interne toutes les 4 min et workflow GitHub Actions toutes les 10 min.
 
-## Catégories (500 commandes)
+## Catégories (518 commandes)
 
 | Catégorie | Commandes | Exemples |
 |---|---|---|
@@ -27,17 +30,19 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **500 commandes** uniq
 | Modération (`moderation`) | 41 | `+kick`, `+ban`, `+clear` |
 | Rôles & Salons (`roles`) | 37 | `+role-create`, `+channel-create`, `+overwrite-deny` |
 | Économie (`economy`) | 37 | `+daily`, `+work`, `+balance` |
+| Anti-raid (`antiraid`, admin) | 11 | `+antiraid`, `+antiraid-on`, `+antiraid-lock` |
+| Permissions (`perms`, admin) | 7 | `+perms`, `+perms-set`, `+perms-role` |
 | Propriétaire (`owner`, privée) | 6 | `+addbuyer`, `+buyers`, `+owner-stats` |
 | Acheteurs (`buyer`, privée) | 4 | `+mybot`, `+mybot-restart`, `+mybot-invite`, `+buyer-guide` |
 
-Total : **500** (vérifiable avec `node commands/index.js` ou `npm.cmd run commands`).
+Total : **518** (vérifiable avec `node commands/index.js` ou `npm.cmd run commands`).
 
 ## Owner et acheteurs (hébergement multi-bots)
 
-L'owner est défini par `OWNER_ID` (par défaut `1585745568842391673`).
+Les owners sont définis par `OWNER_ID` (propriétaire de l'application, par défaut `1565432608454737991`) et `OWNER_IDS` (liste séparée par des virgules, `272410535524302848` par défaut). Le propriétaire de l'application est aussi ajouté automatiquement à la connexion.
 
 1. L'owner tape `+addbuyer <id utilisateur> <token du bot>` dans un salon où le bot principal est présent. Le message contenant le token est supprimé automatiquement, le token est validé auprès de Discord puis conservé uniquement côté serveur (jamais renvoyé dans les réponses, le dashboard ou `/api/status`).
-2. Le bot de l'acheteur se connecte immédiatement avec les mêmes 500 commandes, le préfixe `+` et se reconnecte automatiquement.
+2. Le bot de l'acheteur se connecte immédiatement avec les mêmes 518 commandes, le préfixe `+` et se reconnecte automatiquement.
 3. L'acheteur dispose de `+mybot`, `+mybot-restart`, `+mybot-invite` et `+buyer-guide`. Les commandes `owner` sont toujours refusées aux clients hébergés.
    Le bot acheteur doit avoir l'option **Message Content Intent** activée dans son portail développeur (Bot > Privileged Gateway Intents) ; sinon `+addbuyer` indique précisément quoi activer.
 4. `+removebuyer <id utilisateur>` arrête le client et retire l'acheteur ; `+buyer-restart <id>` le redémarre ; `+buyers` et `+buyer-info <id>` affichent l'état.
@@ -56,7 +61,7 @@ npm.cmd start
 Configuration (la variable d'environnement est prioritaire) :
 
 1. `config.json` : `{ "token": "TON_TOKEN", "prefix": "+", "invite": "https://discord.gg/ton-invitation" }`
-2. Variables d'environnement : `DISCORD_TOKEN`, `PREFIX`, `DISCORD_INVITE`, `OWNER_ID`, `BACKUP_GUILD_ID`, `KEEPALIVE_INTERVAL_MS`.
+2. Variables d'environnement : `DISCORD_TOKEN`, `PREFIX`, `DISCORD_INVITE`, `OWNER_ID`, `OWNER_IDS`, `BACKUP_GUILD_ID`, `KEEPALIVE_INTERVAL_MS`.
 
 Dashboard local : http://localhost:3000 (ou `PORT` si défini).
 
@@ -77,7 +82,7 @@ Pour recréer le service ailleurs : **New +** → **Blueprint** → sélectionne
 
 - Service web Node (`plan: free`, région `frankfurt`), health check `/healthz`.
 - Build : `npm ci --omit=dev` — démarrage : `node index.js`.
-- Variables : `DISCORD_TOKEN` (secrète, à renseigner dans Render), `PREFIX`, `DISCORD_INVITE`, `OWNER_ID`, `BACKUP_GUILD_ID`, `KEEPALIVE_INTERVAL_MS`.
+- Variables : `DISCORD_TOKEN` (secrète, à renseigner dans Render), `PREFIX`, `DISCORD_INVITE`, `OWNER_ID`, `OWNER_IDS`, `BACKUP_GUILD_ID`, `KEEPALIVE_INTERVAL_MS`.
 
 ### Connexion continue
 

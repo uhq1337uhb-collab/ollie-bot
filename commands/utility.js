@@ -248,17 +248,17 @@ module.exports = (api) => {
 
   U('prefix', 'Affiche le prefix actuel', ctx => 'Prefix actuel: ' + ctx.prefix);
 
-  U('setprefix', 'Change le prefix du bot (admin)', ctx => {
+  U('setprefix', 'Change le prefix du bot (admin)', async ctx => {
     if (!ctx.member || typeof ctx.member.permissions.has !== 'function' || !ctx.member.permissions.has('Administrator')) return 'Permission Administrateur requise.';
     const p = ctx.args[0];
     if (!p || p.length > 5 || /\s/.test(p)) return miss('setprefix <nouveau prefix (max 5 caracteres)>');
-    ctx.setPrefix(p);
-    return 'Prefix change en: ' + p;
+    await ctx.setPrefix(p);
+    return 'Prefix change en: ' + p + ' (sauvegarde persistante)';
   }, { admin: true });
 
-  U('prefix-reset', 'Remet le prefix par defaut + (admin)', ctx => {
+  U('prefix-reset', 'Remet le prefix par defaut + (admin)', async ctx => {
     if (!ctx.member || typeof ctx.member.permissions.has !== 'function' || !ctx.member.permissions.has('Administrator')) return 'Permission Administrateur requise.';
-    ctx.setPrefix('+');
+    await ctx.setPrefix('+');
     return 'Prefix remis a +';
   }, { admin: true });
 

@@ -4,7 +4,10 @@ const http = require('http');
 const { Client, GatewayIntentBits, Partials, ActivityType } = require('discord.js');
 const registry = require('./commands');
 const ui = require('./commands/_ui');
+const permissions = require('./lib/permissions');
 const { HostedBots } = require('./lib/hosted');
+const { GuildStore } = require('./lib/store');
+const { AntiRaid } = require('./lib/antiraid');
 
 function loadConfig() {
   const cfg = { token: '', prefix: '+', invite: '' };
@@ -14,6 +17,8 @@ function loadConfig() {
       if (typeof parsed.token === 'string' && parsed.token !== 'TON_TOKEN_ICI') cfg.token = parsed.token;
       if (typeof parsed.prefix === 'string' && parsed.prefix) cfg.prefix = parsed.prefix;
       if (typeof parsed.invite === 'string' && parsed.invite) cfg.invite = parsed.invite;
+      if (parsed.ownerId !== undefined && parsed.ownerId !== null) cfg.ownerId = String(parsed.ownerId);
+      if (parsed.ownerIds !== undefined && parsed.ownerIds !== null) cfg.ownerIds = parsed.ownerIds;
     }
   } catch (err) {
     if (err && err.code !== 'ENOENT') console.error('config.json illisible, utilisation des variables d environnement.');
@@ -25,17 +30,41 @@ function loadConfig() {
 }
 
 const config = loadConfig();
-const OWNER_ID = String(process.env.OWNER_ID || '1585745568842391673');
+// Proprietaire de l'application Discord (aska.ez) + operateur du serveur de test.
+const DEFAULT_OWNER_ID = '1565432608454737991';
+const EXTRA_OWNER_IDS = ['272410535524302848'];
+const OWNER_IDS = new Set();
+function registerOwnerIds(raw) {
+  if (raw === null || raw === undefined) return;
+  const parts = Array.isArray(raw) ? raw : String(raw).split(/[,\s;]+/);
+  for (const part of parts) {
+    const id = String(part || '').trim().replace(/^<@!?/, '').replace(/>$/, '');
+    if (/^\d{16,22}$/.test(id)) OWNER_IDS.add(id);
+  }
+}
+registerOwnerIds(DEFAULT_OWNER_ID);
+registerOwnerIds(EXTRA_OWNER_IDS);
+registerOwnerIds(config.ownerId);
+registerOwnerIds(config.ownerIds);
+registerOwnerIds(process.env.OWNER_ID);
+registerOwnerIds(process.env.OWNER_IDS);
+const OWNER_ID = DEFAULT_OWNER_ID;
+function isOwnerUser(userId) {
+  return OWNER_IDS.has(String(userId || ''));
+}
 
 const state = {
   prefix: config.prefix || '+',
   invite: config.invite || '',
   ownerId: OWNER_ID,
+  ownerIds: OWNER_IDS,
   startedAt: Date.now(),
   commands: registry,
   polls: new Map(),
   buyers: new Map(),
   hosted: null,
+  store: null,
+  antiraid: null,
   activity: [],
   connection: { main: 'starting', lastReadyAt: null, reconnectCount: 0, loginFailures: 0, keepalive: [] },
   usage: { executed: 0, errors: 0, byCommand: new Map() },
@@ -56,6 +85,7 @@ function createClient() {
   return new Client({
     intents: [
       GatewayIntentBits.Guilds,
+      GatewayIntentBits.GuildMembers,
       GatewayIntentBits.GuildMessages,
       GatewayIntentBits.MessageContent,
       GatewayIntentBits.DirectMessages,
@@ -76,6 +106,17 @@ const hosted = new HostedBots({
 });
 state.hosted = hosted;
 state.buyers = hosted.entries;
+
+const store = new GuildStore({
+  getMasterClient: () => masterClient,
+  dataFile: path.join(__dirname, 'data', 'store.json'),
+  guildId: process.env.BACKUP_GUILD_ID || '1585743754474692720',
+  log: (...args) => log(...args),
+});
+state.store = store;
+
+const antiraid = new AntiRaid({ store, ownerId: OWNER_ID, ownerIds: OWNER_IDS, log: (...args) => log(...args) });
+state.antiraid = antiraid;
 
 const commandNames = [...registry.commands.keys()];
 
@@ -127,7 +168,7 @@ function updatePresence(client) {
   try {
     const code = inviteCode();
     const activity = code
-      ? { name: 'discord.gg/' + code, type: ActivityType.Playing }
+      ? { name: 'discord.gg/' + code + '  •  ' + state.prefix + 'help', type: ActivityType.Playing }
       : { name: state.prefix + 'help  •  ' + registry.total + ' commandes', type: ActivityType.Playing };
     client.user.setPresence({ status: 'online', activities: [activity] });
     if (!client.__hostedFor) log('Presence: ' + activity.name);
@@ -149,10 +190,16 @@ function ctxForMessage(client, message, command) {
     prefix: state.prefix,
     state,
     commands: registry,
-    setPrefix: (p) => {
+    setPrefix: async (p) => {
       state.prefix = String(p);
+      try {
+        if (state.store) await state.store.setPrefix(state.prefix);
+      } catch (err) {
+        console.error('[PREFIX] sauvegarde impossible: ' + (err && err.message ? err.message : err));
+      }
       updatePresence(masterClient);
       for (const entry of hosted.entries.values()) if (entry.client) updatePresence(entry.client);
+      return state.prefix;
     },
     reply: async (r) => {
       if (r === null || r === undefined) return null;
@@ -182,10 +229,10 @@ function ctxForInteraction(client, interaction) {
 function gateCommand(ctx, command, isHosted) {
   if (!command) return null;
   if (command.category === 'owner') {
-    if (isHosted || String(ctx.author.id) !== state.ownerId) return ui.deniedPayload(ctx, 'owner');
+    if (isHosted || !isOwnerUser(ctx.author.id)) return ui.deniedPayload(ctx, 'owner');
   }
   if (command.category === 'buyer') {
-    const allowed = String(ctx.author.id) === state.ownerId || state.buyers.has(String(ctx.author.id));
+    const allowed = isOwnerUser(ctx.author.id) || state.buyers.has(String(ctx.author.id));
     if (!allowed) return ui.deniedPayload(ctx, 'buyer');
   }
   return null;
@@ -206,8 +253,27 @@ async function sendPayload(message, payload) {
 async function handleMessage(client, message, hostedEntry) {
   if (!message || !message.author || message.author.bot) return;
   const content = String(message.content || '').trim();
-  if (!content.startsWith(state.prefix)) return;
-  const raw = content.slice(state.prefix.length).trim();
+  const prefix = state.prefix;
+  const label = hostedEntry ? 'bot:' + hostedEntry.userId : 'main';
+  const botUser = client.user;
+
+  if (!content.startsWith(prefix)) {
+    const mentions = message.mentions;
+    const mentioned = !!(botUser && mentions && mentions.users && typeof mentions.users.has === 'function' && mentions.users.has(botUser.id));
+    const replied = !!(botUser && mentions && mentions.repliedUser && String(mentions.repliedUser.id) === String(botUser.id));
+    if (mentioned || replied) {
+      const ctx = ctxForMessage(client, message, null);
+      try {
+        await sendPayload(message, ui.pingPrefixPayload(ctx));
+        pushActivity({ kind: 'prefix', name: 'prefix', user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: true, bot: label });
+      } catch (err) {
+        console.error('[PING] ' + (err && err.message ? err.message : err));
+      }
+    }
+    return;
+  }
+
+  const raw = content.slice(prefix.length).trim();
   if (!raw) return;
   const args = raw.split(/\s+/);
   const name = args.shift().toLowerCase();
@@ -215,9 +281,8 @@ async function handleMessage(client, message, hostedEntry) {
   const ctx = ctxForMessage(client, message, command || null);
   ctx.args = args;
   ctx.argString = args.join(' ');
-  const label = hostedEntry ? 'bot:' + hostedEntry.userId : 'main';
   if (!command) {
-    log('[INCONNU] (' + label + ') ' + state.prefix + name + ' par ' + message.author.username);
+    log('[INCONNU] (' + label + ') ' + prefix + name + ' par ' + message.author.username);
     pushActivity({ kind: 'unknown', name: name, user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: false, bot: label });
     try {
       await sendPayload(message, ui.unknownPayload(ctx, name, closestCommand(name)));
@@ -229,8 +294,19 @@ async function handleMessage(client, message, hostedEntry) {
   const denied = gateCommand(ctx, command, !!hostedEntry);
   if (denied) {
     log('[REFUSE] (' + label + ') +' + command.name + ' par ' + message.author.username);
+    pushActivity({ kind: 'denied', name: command.name, user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: false, bot: label });
     try { await sendPayload(message, denied); } catch (err) { /* ignore */ }
     return;
+  }
+  if (command.category !== 'owner' && command.category !== 'buyer') {
+    const guildCfg = ctx.guild ? store.guild(ctx.guild.id) : null;
+    const access = permissions.checkAccess(ctx, command, guildCfg);
+    if (!access.ok) {
+      log('[PERM] (' + label + ') +' + command.name + ' refusee pour ' + message.author.username + ' (' + access.userLevel + ' < ' + access.required + ')');
+      pushActivity({ kind: 'denied', name: command.name, user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: false, bot: label });
+      try { await sendPayload(message, ui.permDeniedPayload(ctx, command, access)); } catch (err) { /* ignore */ }
+      return;
+    }
   }
   state.usage.executed++;
   state.usage.byCommand.set(command.name, (state.usage.byCommand.get(command.name) || 0) + 1);
@@ -291,7 +367,9 @@ async function handleInteraction(client, interaction) {
       if (typeof interaction.isRepliable === 'function' && interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
         await interaction.reply({ content: 'Une erreur est survenue.', ephemeral: true });
       }
-    } catch (replyErr) { /* ignore */ }
+    } catch (replyErr) {
+      /* ignore */
+    }
   }
 }
 
@@ -303,16 +381,31 @@ function attachClient(client, hostedEntry) {
     client.on('clientReady', async () => {
       state.connection.main = 'online';
       state.connection.lastReadyAt = new Date().toISOString();
+      try {
+        await client.application.fetch();
+        const appOwner = client.application.owner;
+        if (appOwner && appOwner.id) registerOwnerIds(String(appOwner.id));
+        else if (appOwner && Array.isArray(appOwner.members)) {
+          for (const member of appOwner.members.values()) if (member && member.user && member.user.id) registerOwnerIds(String(member.user.id));
+        }
+      } catch (err) {
+        console.error('[OWNER] proprietaire de l\'application introuvable: ' + (err && err.message ? err.message : err));
+      }
       log('Connecté en tant que ' + client.user.tag + ' (' + client.user.id + ')');
-      log('Préfixe: ' + state.prefix + ' | Commandes chargées: ' + registry.total + ' | Owner: ' + state.ownerId);
+      log('Préfixe: ' + state.prefix + ' | Commandes chargées: ' + registry.total + ' | Owners: ' + [...OWNER_IDS].join(', '));
       updatePresence(client);
       if (hostedStarted) return;
       hostedStarted = true;
       try {
+        await store.load();
+        if (!process.env.PREFIX && store.prefix) state.prefix = store.prefix;
+        updatePresence(client);
+        log('Préfixe actif (persistant): ' + state.prefix);
+        antiraid.resumeAll(client).catch(err => console.error('[ANTIRAID] reprise: ' + (err && err.message ? err.message : err)));
         const restored = await hosted.restore();
         if (restored) hosted.startAll();
       } catch (err) {
-        console.error('[HOSTED] restauration impossible: ' + (err && err.message ? err.message : err));
+        console.error('[READY] initialisation: ' + (err && err.stack ? err.stack : err));
       }
     });
     client.on('shardDisconnect', () => { state.connection.main = 'reconnecting'; state.connection.reconnectCount++; log('[SHARD] déconnecté, reconnexion automatique...'); });
@@ -330,6 +423,9 @@ function attachClient(client, hostedEntry) {
   });
   client.on('interactionCreate', (interaction) => {
     handleInteraction(client, interaction).catch((err) => console.error('[INTERACTION] ' + (err && err.message ? err.message : err)));
+  });
+  client.on('guildMemberAdd', (member) => {
+    antiraid.handleMemberAdd(member).catch((err) => console.error('[ANTIRAID] ' + (err && err.message ? err.message : err)));
   });
 }
 
@@ -377,6 +473,17 @@ function dashboardHtml() {
   return dashboardCache;
 }
 
+function sortedByCategory() {
+  const out = {};
+  for (const [cat] of registry.categories) out[cat] = [];
+  for (const cmd of registry.list()) {
+    if (!out[cmd.category]) out[cmd.category] = [];
+    out[cmd.category].push(cmd.name);
+  }
+  for (const cat of Object.keys(out)) out[cat].sort((a, b) => a.localeCompare(b, 'fr'));
+  return out;
+}
+
 function statusSnapshot() {
   const ready = !!(masterClient && masterClient.isReady());
   const categories = {};
@@ -396,6 +503,7 @@ function statusSnapshot() {
     }
   }
   const hostedStats = hosted ? hosted.stats() : { total: 0, online: 0, error: 0, bots: [] };
+  const sec = store ? store.stats() : { antiraidGuilds: 0, activeRaids: 0, lockedChannels: 0, whitelisted: 0, commandRules: 0, categoryRules: 0, roleRules: 0, userRules: 0 };
   return {
     status: ready ? 'online' : (state.connection.main === 'error' ? 'starting' : state.connection.main),
     pingMs: ready ? Math.max(0, Math.round(masterClient.ws.ping)) : null,
@@ -406,6 +514,7 @@ function statusSnapshot() {
     prefix: state.prefix,
     invite: state.invite || null,
     ownerId: state.ownerId,
+    ownerIds: [...OWNER_IDS],
     bot: ready && masterClient.user
       ? {
           id: masterClient.user.id,
@@ -414,13 +523,27 @@ function statusSnapshot() {
           avatar: masterClient.user.displayAvatarURL({ size: 256, extension: 'png' }),
         }
       : null,
-    commands: { total: registry.total, categories },
+    commands: { total: registry.total, categories, byCategory: sortedByCategory() },
     usage: { executed: state.usage.executed, errors: state.usage.errors, topCommands },
     hosted: {
       total: hostedStats.total,
       online: hostedStats.online,
       error: hostedStats.error,
       bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt })),
+    },
+    security: {
+      antiraid: {
+        enabledGuilds: sec.antiraidGuilds,
+        activeRaids: sec.activeRaids,
+        lockedChannels: sec.lockedChannels,
+        whitelisted: sec.whitelisted,
+      },
+      perms: {
+        commandRules: sec.commandRules,
+        categoryRules: sec.categoryRules,
+        roleRules: sec.roleRules,
+        userRules: sec.userRules,
+      },
     },
     activity: state.activity.slice(0, 12),
     connection: {
@@ -556,6 +679,7 @@ async function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
   log('Arrêt demandé (' + signal + ')...');
+  try { antiraid.stopAll(); } catch (err) { /* ignore */ }
   try { await hosted.stopAll(); } catch (err) { /* ignore */ }
   try { if (masterClient) await masterClient.destroy(); } catch (err) { /* ignore */ }
   try { if (serverListening) server.close(); } catch (err) { /* ignore */ }

@@ -29,7 +29,7 @@ const api = {
   total() { return registry.size; },
 };
 
-const MODULES = ['text', 'math', 'fun', 'utility', 'moderation', 'roles', 'economy', 'owner', 'buyer', 'misc'];
+const MODULES = ['text', 'math', 'fun', 'utility', 'moderation', 'roles', 'economy', 'antiraid', 'perms', 'owner', 'buyer', 'misc'];
 
 for (const file of MODULES) {
   const mod = require('./' + file + '.js');

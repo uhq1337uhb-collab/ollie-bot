@@ -48,7 +48,7 @@ module.exports = (api) => {
           { name: emoji.random + '  Ajouté', value: added ? '<t:' + added + ':R>' : '—', inline: true },
           { name: emoji.rules + '  Invitation', value: '`' + inviteFor(e.botId) + '`', inline: false },
         ],
-        footer: { text: emoji.verify || emoji.check },
+        footer: { text: 'Bot hébergé par ' + ctx.client.user.username },
       },
     };
   }, { usage: '<id utilisateur> <token du bot>' });

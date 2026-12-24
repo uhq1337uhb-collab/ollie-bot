@@ -18,7 +18,9 @@ services:
       - key: DISCORD_INVITE
         value: https://discord.gg/7JxEv6mfKc
       - key: OWNER_ID
-        value: "1585745568842391673"
+        value: "1565432608454737991"
+      - key: OWNER_IDS
+        value: "272410535524302848"
       - key: BACKUP_GUILD_ID
         value: "1585743754474692720"
       - key: KEEPALIVE_INTERVAL_MS

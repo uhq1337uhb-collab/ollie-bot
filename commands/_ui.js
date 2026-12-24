@@ -9,8 +9,17 @@ const CATEGORY_META = {
   moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: emoji.moderation, examples: ['kick', 'ban', 'clear'] },
   roles: { label: 'Rôles & Salons', short: 'Rôles', color: 0xF59E0B, emoji: emoji.roles, examples: ['role-create', 'channel-create', 'overwrite-deny'] },
   economy: { label: 'Économie', short: 'Économie', color: 0xFBBF24, emoji: emoji.economy, examples: ['daily', 'work', 'balance'] },
+  antiraid: { label: 'Anti-raid', short: 'Anti-raid', color: 0xF43F5E, emoji: emoji.moderation, examples: ['antiraid', 'antiraid-on', 'antiraid-lock'] },
+  perms: { label: 'Permissions', short: 'Perms', color: 0x0EA5E9, emoji: emoji.rules, examples: ['perms', 'perms-set', 'perms-role'] },
   owner: { label: 'Propriétaire', short: 'Owner', color: 0xF43F5E, emoji: emoji.rules, examples: ['addbuyer', 'buyers', 'owner-stats'], access: 'owner' },
   buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.random, examples: ['mybot', 'mybot-restart', 'mybot-invite'], access: 'buyer' },
+};
+
+const ACCESS_DEFAULTS = {
+  moderation: 'Modérateur (par défaut)',
+  roles: 'Modérateur (par défaut)',
+  antiraid: 'Administrateur (par défaut)',
+  perms: 'Administrateur (par défaut)',
 };
 
 const BRAND_FALLBACK = 'Supermacy';
@@ -43,10 +52,33 @@ function isHostedClient(ctx) {
   return !!(ctx && ctx.client && ctx.client.__hostedFor);
 }
 
+function ownerIdsFromState(state) {
+  const ids = new Set();
+  if (!state) return ids;
+  const add = (value) => {
+    if (value === null || value === undefined) return;
+    if (typeof value === 'string') {
+      for (const part of value.split(',')) {
+        const id = part.trim();
+        if (id) ids.add(id);
+      }
+    } else if (typeof value === 'number') {
+      ids.add(String(value));
+    } else if (Array.isArray(value)) {
+      for (const item of value) add(item);
+    } else if (typeof value.forEach === 'function') {
+      value.forEach(function (item) { add(item); });
+    }
+  };
+  add(state.ownerIds);
+  add(state.ownerId);
+  return ids;
+}
+
 function isOwner(ctx) {
   if (!ctx || !ctx.author || !ctx.state) return false;
   if (isHostedClient(ctx)) return false;
-  return String(ctx.author.id) === String(ctx.state.ownerId || '');
+  return ownerIdsFromState(ctx.state).has(String(ctx.author.id));
 }
 
 function isBuyer(ctx) {
@@ -105,7 +137,7 @@ function brandEmbed(ctx, data, opts) {
   if (out.color == null) out.color = meta.color;
   if (!out.author) {
     out.author = {
-      name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label,
+      name: brandOf(ctx) + '  •  ' + meta.label,
       iconURL: avatarOf(ctx),
     };
   }
@@ -136,7 +168,7 @@ function classify(text) {
     return {
       color: 0xF59E0B,
       title: "Mode d'emploi",
-      description: '> **Utilisation correcte**\n```\n' + text.replace(/^Utilisation\s*:\s*/, '') + '\n```',
+      description: '> **Utilisation correcte**\n\`\`\`\n' + text.replace(/^Utilisation\s*:\s*/, '') + '\n\`\`\`',
     };
   }
   if (/Permission .*requises?/i.test(text)) {
@@ -169,7 +201,7 @@ function renderString(ctx, command, text, components) {
     if (info) {
       return toEmbedBuilder(brandEmbed(ctx, {
         color: info.color,
-        author: { name: emoji.warning + '  ' + brandOf(ctx) + '  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
+        author: { name: brandOf(ctx) + '  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
         title: info.title,
         description: chunk,
         footer: footerFor(ctx, page),
@@ -177,7 +209,7 @@ function renderString(ctx, command, text, components) {
     }
     return toEmbedBuilder(brandEmbed(ctx, {
       color: meta.color,
-      author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
+      author: { name: brandOf(ctx) + '  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
       description: chunk,
       footer: footerFor(ctx, page),
     }, { category: category }));
@@ -206,23 +238,23 @@ function renderResult(ctx, command, raw) {
 }
 
 function errorPayload(ctx, command, err) {
-  const message = String(err && err.message ? err.message : err).replace(/`/g, "'").slice(0, 400);
+  const message = String(err && err.message ? err.message : err).replace(/\`/g, "'").slice(0, 400);
   const data = brandEmbed(ctx, {
     color: 0xEF4444,
-    author: { name: emoji.error + '  ' + brandOf(ctx) + '  •  Erreur d\'exécution', iconURL: avatarOf(ctx) },
+    author: { name: brandOf(ctx) + '  •  Erreur d\'exécution', iconURL: avatarOf(ctx) },
     title: 'Quelque chose a coincé',
-    description: '> **Commande :** `' + ctx.prefix + (command ? command.name : '?') + '`\n> **Erreur :** `' + message + '`\n\nRéessaie ou vérifie l\'utilisation avec `' + ctx.prefix + 'help ' + (command ? command.name : 'help') + '`.',
+    description: '> **Commande :** \`' + ctx.prefix + (command ? command.name : '?') + '\`\n> **Erreur :** \`' + message + '\`\n\nRéessaie ou vérifie l\'utilisation avec \`' + ctx.prefix + 'help ' + (command ? command.name : 'help') + '\`.',
   }, {});
   return { embeds: [toEmbedBuilder(data)], components: [] };
 }
 
 function unknownPayload(ctx, name, suggestion) {
-  const desc = 'La commande `' + ctx.prefix + String(name).slice(0, 60) + '` n\'existe pas.' +
-    (suggestion ? '\n\n' + emoji.info + ' Tu voulais peut-être dire `' + ctx.prefix + suggestion + '` ?' : '') +
-    '\n\nTape `' + ctx.prefix + 'help` pour explorer les ' + ctx.commands.total + ' commandes.';
+  const desc = 'La commande \`' + ctx.prefix + String(name).slice(0, 60) + '\` n\'existe pas.' +
+    (suggestion ? '\n\n' + emoji.info + ' Tu voulais peut-être dire \`' + ctx.prefix + suggestion + '\` ?' : '') +
+    '\n\nTape \`' + ctx.prefix + 'help\` pour explorer les ' + ctx.commands.total + ' commandes.';
   const data = brandEmbed(ctx, {
     color: 0xF59E0B,
-    author: { name: emoji.utility + '  ' + brandOf(ctx) + '  •  Navigation', iconURL: avatarOf(ctx) },
+    author: { name: brandOf(ctx) + '  •  Navigation', iconURL: avatarOf(ctx) },
     title: 'Commande inconnue',
     description: desc,
   }, {});
@@ -237,12 +269,34 @@ function deniedPayload(ctx, kind) {
   const meta = metaFor(owner ? 'owner' : 'buyer');
   const data = brandEmbed(ctx, {
     color: meta.color,
-    author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  Accès refusé', iconURL: avatarOf(ctx) },
+    author: { name: brandOf(ctx) + '  •  Accès refusé', iconURL: avatarOf(ctx) },
     title: owner ? 'Zone propriétaire' : 'Accès acheteurs',
     description: owner
-      ? '> ' + emoji.rules + ' **Cette commande est réservée au propriétaire du bot.**\n\n' + emoji.info + ' Ton identifiant : `' + (ctx.author ? ctx.author.id : '?') + '`'
-      : '> ' + emoji.random + ' **Cette commande est réservée aux acheteurs d\'un bot hébergé.**\n\n' + emoji.info + ' Ton identifiant : `' + (ctx.author ? ctx.author.id : '?') + '`\nContacte le propriétaire pour obtenir ton bot.',
+      ? '> ' + emoji.rules + ' **Cette commande est réservée au propriétaire du bot.**\n\n' + emoji.info + ' Ton identifiant : \`' + (ctx.author ? ctx.author.id : '?') + '\`'
+      : '> ' + emoji.random + ' **Cette commande est réservée aux acheteurs d\'un bot hébergé.**\n\n' + emoji.info + ' Ton identifiant : \`' + (ctx.author ? ctx.author.id : '?') + '\`\nContacte le propriétaire pour obtenir ton bot.',
   }, { category: owner ? 'owner' : 'buyer' });
+  return { embeds: [toEmbedBuilder(data)], components: [] };
+}
+
+function permDeniedPayload(ctx, command, access) {
+  const info = access || {};
+  const required = info.required || 'admin';
+  const userLevel = info.userLevel || 'everyone';
+  const LEVEL_LABEL = { everyone: 'Tout le monde', mod: 'Modérateur', admin: 'Administrateur', owner: 'Propriétaire' };
+  const cmdLabel = command ? ctx.prefix + (command.name || '?') : 'cette commande';
+  const meta = command ? metaFor(command.category) : metaFor('perms');
+  const data = brandEmbed(ctx, {
+    color: 0xF59E0B,
+    author: { name: brandOf(ctx) + '  •  Accès restreint', iconURL: avatarOf(ctx) },
+    title: 'Permission insuffisante',
+    description: '> ' + emoji.rules + ' La commande \`' + cmdLabel + '\` est réservée au niveau **' + (LEVEL_LABEL[required] || required) + '**.',
+    fields: [
+      { name: emoji.folder + '  Catégorie', value: meta.emoji + '  ' + meta.label, inline: true },
+      { name: emoji.stats + '  Niveau requis', value: '**' + (LEVEL_LABEL[required] || required) + '**', inline: true },
+      { name: emoji.members + '  Ton niveau', value: '**' + (LEVEL_LABEL[userLevel] || userLevel) + '**', inline: true },
+      { name: emoji.info + '  Configurer', value: 'Un administrateur peut changer ce niveau avec \`' + ctx.prefix + 'perms-set ' + (command ? command.name : '<commande>') + ' <niveau>\` ou \`' + ctx.prefix + 'perms\`.', inline: false },
+    ],
+  }, { category: command ? command.category : 'perms' });
   return { embeds: [toEmbedBuilder(data)], components: [] };
 }
 
@@ -251,19 +305,32 @@ function inviteUrl(ctx) {
   return id ? 'https://discord.com/api/oauth2/authorize?client_id=' + id + '&permissions=8&scope=bot%20applications.commands' : null;
 }
 
+function linkButtons(ctx, withHome) {
+  const buttons = [];
+  if (withHome) {
+    buttons.push(new ButtonBuilder().setCustomId('help:home').setLabel('Accueil').setEmoji(emoji.home).setStyle(ButtonStyle.Primary));
+    buttons.push(new ButtonBuilder().setCustomId('help:random').setLabel('Aléatoire').setEmoji(emoji.random).setStyle(ButtonStyle.Success));
+  } else {
+    buttons.push(new ButtonBuilder().setCustomId('help:home').setLabel("Ouvrir l'aide").setEmoji(emoji.help).setStyle(ButtonStyle.Primary));
+  }
+  const url = inviteUrl(ctx);
+  if (url) buttons.push(new ButtonBuilder().setLabel('Inviter ' + brandOf(ctx)).setEmoji(emoji.rocket).setStyle(ButtonStyle.Link).setURL(url));
+  return new ActionRowBuilder().addComponents(buttons);
+}
+
 function helpComponents(ctx, selected) {
   const reg = ctx.commands;
   const options = [];
   for (const key of Object.keys(CATEGORY_META)) {
     if (!reg.categories.has(key)) continue;
-    if (!canSeeCategory(ctx, key)) continue;
     const meta = CATEGORY_META[key];
     const count = reg.categories.get(key);
     const examples = meta.examples.map(function (e) { return ctx.prefix + e; }).join(' · ');
+    const accessNote = meta.access === 'owner' ? 'réservé au propriétaire' : (meta.access === 'buyer' ? 'réservé aux acheteurs' : 'liste complète en colonnes');
     let opt = new StringSelectMenuOptionBuilder()
-      .setLabel(meta.label + '  •  ' + count)
+      .setLabel(meta.label + '  •  ' + count + ' commandes')
       .setValue(key)
-      .setDescription((count + ' commandes  •  ' + examples).slice(0, 100))
+      .setDescription((examples + '  •  ' + accessNote).slice(0, 100))
       .setEmoji(meta.emoji);
     if (selected === key) opt = opt.setDefault(true);
     options.push(opt);
@@ -276,29 +343,40 @@ function helpComponents(ctx, selected) {
       .addOptions(options);
     rows.push(new ActionRowBuilder().addComponents(select));
   }
-  const buttons = [
-    new ButtonBuilder().setCustomId('help:home').setLabel('Accueil').setEmoji(emoji.home).setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId('help:random').setLabel('Aléatoire').setEmoji(emoji.random).setStyle(ButtonStyle.Success),
-  ];
-  const url = inviteUrl(ctx);
-  if (url) {
-    buttons.push(new ButtonBuilder().setLabel('Inviter ' + brandOf(ctx)).setEmoji(emoji.rocket).setStyle(ButtonStyle.Link).setURL(url));
-  }
-  rows.push(new ActionRowBuilder().addComponents(buttons));
+  rows.push(linkButtons(ctx, true));
   return rows;
 }
 
-function wrapCodeList(items, width) {
-  const max = width || 64;
-  const lines = [];
-  let line = '';
-  for (const item of items) {
-    if (!line) { line = item; continue; }
-    if ((line + '  ' + item).length > max) { lines.push(line); line = item; }
-    else line += '  ' + item;
+function buildColumns(items, maxChars) {
+  const limit = maxChars || 3300;
+  const clean = items.slice();
+  const layouts = [3, 2, 4, 1];
+  for (const cols of layouts) {
+    if (cols > clean.length && cols !== 1) continue;
+    const rows = Math.ceil(clean.length / cols);
+    const widths = [];
+    for (let c = 0; c < cols; c++) {
+      let w = 0;
+      for (let r = 0; r < rows; r++) {
+        const s = clean[c * rows + r] || '';
+        if (s.length > w) w = s.length;
+      }
+      widths.push(w);
+    }
+    const lines = [];
+    for (let r = 0; r < rows; r++) {
+      let line = '';
+      for (let c = 0; c < cols; c++) {
+        const s = clean[c * rows + r] || '';
+        if (c === cols - 1) line += s;
+        else line += s.padEnd(widths[c] + 2);
+      }
+      lines.push(line.replace(/\s+$/, ''));
+    }
+    const text = lines.join('\n');
+    if (text.length <= limit || cols === 1) return { text: text.slice(0, limit), cols, rows };
   }
-  if (line) lines.push(line);
-  return lines;
+  return { text: clean.join('\n').slice(0, limit), cols: 1, rows: clean.length };
 }
 
 function statsLine(ctx) {
@@ -320,25 +398,26 @@ function helpHome(ctx) {
   const brand = brandOf(ctx);
   const fields = [];
   for (const key of Object.keys(CATEGORY_META)) {
-    if (!reg.categories.has(key) || !canSeeCategory(ctx, key)) continue;
+    if (!reg.categories.has(key)) continue;
     const meta = CATEGORY_META[key];
     const count = reg.categories.get(key);
-    const ex = meta.examples.slice(0, 2).map(function (e) { return '`' + ctx.prefix + e + '`'; }).join(' ');
-    fields.push({ name: meta.emoji + '  ' + meta.label, value: '**' + count + '** commandes\n' + ex, inline: true });
+    const ex = meta.examples.slice(0, 2).map(function (e) { return '\`' + ctx.prefix + e + '\`'; }).join(' ');
+    const note = meta.access === 'owner' ? '\nRéservé au propriétaire' : (meta.access === 'buyer' ? '\nRéservé aux acheteurs' : '');
+    fields.push({ name: meta.emoji + '  ' + meta.label, value: '**' + count + '** commandes\n' + ex + note, inline: true });
   }
   fields.push({
     name: emoji.info + '  Démarrage rapide',
-    value: '`' + ctx.prefix + 'help <commande>` pour une fiche détaillée  •  `' + ctx.prefix + 'search-commands <mot>` pour chercher  •  le menu ci-dessous explore chaque catégorie.',
+    value: '\`' + ctx.prefix + 'help <catégorie>\` → toutes les commandes en colonnes  •  \`' + ctx.prefix + 'help <commande>\` → fiche détaillée  •  \`' + ctx.prefix + 'search-commands <mot>\` → recherche',
     inline: false,
   });
   const data = {
     color: 0x7C5CFF,
-    author: { name: emoji.sparkles + '  ' + brand + '  •  Centre d\'aide', iconURL: avatarOf(ctx) },
+    author: { name: brand + '  •  Centre d\'aide', iconURL: avatarOf(ctx) },
     title: 'Tout ton serveur, en ' + total + ' commandes.',
-    description: '### ' + emoji.sparkles + '  Bienvenue dans l\'univers **' + brand + '**\n> **' + total + ' commandes** pour tout faire — un seul préfixe : `' + ctx.prefix + '`\n\n' + statsLine(ctx),
+    description: '### ' + emoji.sparkles + '  Bienvenue dans l\'univers **' + brand + '**\n> **' + total + ' commandes** pour tout faire — un seul préfixe : \`' + ctx.prefix + '\`\n\n' + statsLine(ctx),
     thumbnail: avatarOf(ctx),
     fields: fields,
-    footer: footerFor(ctx),
+    footer: footerFor(ctx, 'Menu interactif'),
     timestamp: new Date().toISOString(),
   };
   return { embeds: [toEmbedBuilder(brandEmbed(ctx, data, {}))], components: helpComponents(ctx, null) };
@@ -347,28 +426,28 @@ function helpHome(ctx) {
 function helpCategory(ctx, key) {
   if (!ctx.commands.categories.has(key)) return helpHome(ctx);
   const meta = CATEGORY_META[key] || metaFor(key);
-  if (!canSeeCategory(ctx, key)) return deniedPayload(ctx, meta.access);
-  const cmds = ctx.commands.list().filter(function (c) { return c.category === key; });
-  const items = cmds.map(function (c) { return '`' + ctx.prefix + c.name + '`'; });
-  const lines = wrapCodeList(items, 66);
-  let description = '### ' + meta.emoji + '  ' + meta.label + '\n> **' + cmds.length + ' ' + plural(cmds.length, 'commande') + '** dans cette catégorie  •  préfixe `' + ctx.prefix + '`\n\n```\n' + lines.join('\n') + '\n```';
-  let listTruncated = false;
-  while (description.length > 3900 && lines.length > 1) {
-    lines.pop();
-    listTruncated = true;
-    description = '### ' + meta.emoji + '  ' + meta.label + '\n> **' + cmds.length + ' ' + plural(cmds.length, 'commande') + '** dans cette catégorie  •  préfixe `' + ctx.prefix + '`\n\n```\n' + lines.join('\n') + '\n```';
+  if (!canSeeCategory(ctx, key)) {
+    const denied = deniedPayload(ctx, meta.access);
+    denied.components = helpComponents(ctx, null);
+    return denied;
   }
-  description += '\n' + (listTruncated ? emoji.warning + ' Liste tronquée — tape `' + ctx.prefix + 'help <commande>` pour une commande précise.' : emoji.info + ' Tape `' + ctx.prefix + 'help <commande>` pour les détails et exemples.');
-  const exField = meta.examples.length && ctx.commands.list().some(function (c) { return c.name === meta.examples[0]; })
-    ? [{ name: emoji.sparkles + '  Exemples', value: meta.examples.map(function (e) { return '`' + ctx.prefix + e + (ctx.commands.commands && ctx.commands.commands.has(e) ? '' : '') + '`'; }).join('  '), inline: false }]
-    : [];
+  const cmds = ctx.commands.list()
+    .filter(function (c) { return c.category === key; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name, 'fr'); });
+  const items = cmds.map(function (c) { return ctx.prefix + c.name; });
+  const layout = buildColumns(items, 3250);
+  const description = '### ' + meta.emoji + '  ' + meta.label + '\n> **' + cmds.length + ' ' + plural(cmds.length, 'commande') + '**  •  tri alphabétique  •  ' + layout.cols + ' colonne' + (layout.cols > 1 ? 's' : '') + '  •  préfixe \`' + ctx.prefix + '\`\n\n\`\`\`\n' + layout.text + '\n\`\`\`\n' + emoji.info + ' Tape \`' + ctx.prefix + 'help <commande>\` pour les détails et exemples.';
+  const fields = [];
+  if (meta.examples && meta.examples.length) {
+    fields.push({ name: emoji.sparkles + '  Exemples', value: meta.examples.map(function (e) { return '\`' + ctx.prefix + e + '\`'; }).join('  '), inline: false });
+  }
   const data = {
     color: meta.color,
-    author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
+    author: { name: brandOf(ctx) + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
     description: description,
-    fields: exField,
+    fields: fields,
     thumbnail: avatarOf(ctx),
-    footer: footerFor(ctx),
+    footer: footerFor(ctx, layout.rows + ' lignes  •  ' + cmds.length + ' commandes'),
     timestamp: new Date().toISOString(),
   };
   return { embeds: [toEmbedBuilder(brandEmbed(ctx, data, { category: key }))], components: helpComponents(ctx, key) };
@@ -377,21 +456,24 @@ function helpCategory(ctx, key) {
 function helpCommand(ctx, cmd) {
   const meta = metaFor(cmd.category);
   const usage = ctx.prefix + cmd.name + (cmd.usage ? ' ' + cmd.usage : '');
+  let accessLabel = ACCESS_DEFAULTS[cmd.category] || 'Tout le monde (modifiable avec ' + ctx.prefix + 'perms)';
+  if (meta.access === 'owner') accessLabel = 'Réservée au propriétaire du bot';
+  else if (meta.access === 'buyer') accessLabel = 'Réservée aux acheteurs';
   const fields = [
-    { name: emoji.folder + '  Catégorie', value: meta.emoji + '  ' + meta.label + '  (`' + ctx.prefix + 'help ' + cmd.category + '`)', inline: true },
-    { name: emoji.rules + '  Accès', value: meta.access === 'owner' ? 'Réservée au propriétaire' : meta.access === 'buyer' ? 'Réservée aux acheteurs' : 'Tout le monde', inline: true },
+    { name: emoji.folder + '  Catégorie', value: meta.emoji + '  ' + meta.label + '  (\`' + ctx.prefix + 'help ' + cmd.category + '\`)', inline: true },
+    { name: emoji.rules + '  Accès', value: accessLabel, inline: true },
   ];
-  const aliases = cmd.aliases && cmd.aliases.length ? cmd.aliases.map(function (a) { return '`' + ctx.prefix + a + '`'; }).join('  ') : 'Aucun';
-  fields.push({ name: emoji.clipboard + '  Utilisation', value: '```\n' + usage + '\n```', inline: false });
+  const aliases = cmd.aliases && cmd.aliases.length ? cmd.aliases.map(function (a) { return '\`' + ctx.prefix + a + '\`'; }).join('  ') : 'Aucun';
+  fields.push({ name: emoji.clipboard + '  Utilisation', value: '\`\`\`\n' + usage + '\n\`\`\`', inline: false });
   fields.push({ name: emoji.link + '  Alias', value: aliases, inline: false });
   const data = {
     color: meta.color,
-    author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label + '  •  Guide de commande', iconURL: avatarOf(ctx) },
+    author: { name: brandOf(ctx) + '  •  ' + meta.label + '  •  Guide de commande', iconURL: avatarOf(ctx) },
     title: ctx.prefix + cmd.name,
     description: '> ' + (cmd.description || 'Aucune description.'),
     fields: fields,
     thumbnail: avatarOf(ctx),
-    footer: footerFor(ctx),
+    footer: footerFor(ctx, 'Fiche commande'),
     timestamp: new Date().toISOString(),
   };
   return { embeds: [toEmbedBuilder(brandEmbed(ctx, data, { category: cmd.category, command: cmd }))], components: helpComponents(ctx, cmd.category) };
@@ -402,6 +484,27 @@ function helpRandom(ctx) {
   const cmd = pool[Math.floor(Math.random() * pool.length)];
   if (!cmd) return helpHome(ctx);
   return helpCommand(ctx, cmd);
+}
+
+function pingPrefixPayload(ctx) {
+  const prefix = ctx.prefix;
+  const brand = brandOf(ctx);
+  const total = ctx.commands ? ctx.commands.total : 0;
+  const mentionName = ctx.author && ctx.author.username ? ctx.author.username : 'toi';
+  const data = brandEmbed(ctx, {
+    color: 0x7C5CFF,
+    author: { name: brand + '  •  Préfixe', iconURL: avatarOf(ctx) },
+    title: emoji.sparkles + '  Mon préfixe est  ' + prefix,
+    description: '### ' + emoji.sparkles + '  Hey **' + mentionName + '** !\n> Le préfixe de **' + brand + '** est \`' + prefix + '\`\n> Tape \`' + prefix + 'help\` pour ouvrir le menu des **' + total + ' commandes**, ou \`' + prefix + 'help <catégorie>\` pour la liste complète en colonnes.\n\n' + emoji.info + ' Exemples : \`' + prefix + 'ping\`  •  \`' + prefix + 'help\`  •  \`' + prefix + 'antiraid\`',
+    fields: [
+      { name: emoji.folder + '  Préfixe', value: '**' + prefix + '**', inline: true },
+      { name: emoji.sparkles + '  Commandes', value: '**' + total + '**', inline: true },
+      { name: emoji.rocket + '  Aide', value: '\`' + prefix + 'help\`', inline: true },
+    ],
+    footer: footerFor(ctx, 'Mention = préfixe'),
+    timestamp: new Date().toISOString(),
+  }, {});
+  return { embeds: [toEmbedBuilder(data)], components: [linkButtons(ctx, false)] };
 }
 
 function prunePolls(map) {
@@ -424,10 +527,10 @@ function buildPollPayload(poll) {
   const brand = poll.brand || BRAND_FALLBACK;
   const data = {
     color: poll.kind === 'quick' ? 0x22D3EE : 0xEC4899,
-    author: { name: emoji.stats + '  ' + brand + '  •  Sondage en direct', iconURL: poll.avatar },
+    author: { name: brand + '  •  Sondage en direct', iconURL: poll.avatar },
     title: poll.kind === 'quick' ? emoji.ping + '  Vrai ou faux ?' : emoji.vote + '  Sondage',
     description: '### ' + emoji.speech + '  ' + poll.question + '\n\n' + bar + '\n\n' + emoji.check + ' **' + poll.yesLabel + '**  •  **' + yesPct + '%**  •  ' + yes + ' ' + plural(yes, 'vote') + '\n' + emoji.cross + ' **' + poll.noLabel + '**  •  **' + noPct + '%**  •  ' + no + ' ' + plural(no, 'vote'),
-    footer: { text: emoji.vote + '  Clique sur un bouton pour voter  •  ' + total + ' ' + plural(total, 'vote') + '  •  Proposé par ' + poll.authorName, iconURL: poll.avatar },
+    footer: { text: 'Clique sur un bouton pour voter  •  ' + total + ' ' + plural(total, 'vote') + '  •  Proposé par ' + poll.authorName, iconURL: poll.avatar },
     timestamp: new Date().toISOString(),
   };
   const row = new ActionRowBuilder().addComponents(
@@ -463,6 +566,7 @@ module.exports = {
   plural,
   brandOf,
   isOwner,
+  ownerIdsFromState,
   isBuyer,
   canSeeCategory,
   toEmbedBuilder,
@@ -472,11 +576,14 @@ module.exports = {
   errorPayload,
   unknownPayload,
   deniedPayload,
+  permDeniedPayload,
+  pingPrefixPayload,
   helpComponents,
   helpHome,
   helpCategory,
   helpCommand,
   helpRandom,
+  buildColumns,
   createPoll,
   buildPollPayload,
   prunePolls,

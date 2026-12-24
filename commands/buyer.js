@@ -1,4 +1,5 @@
 const { emoji } = require('./_emojis');
+const { isOwnerId } = require('../lib/permissions');
 
 function ts(dateLike) {
   const ms = typeof dateLike === 'number' ? dateLike : Date.parse(dateLike || '');
@@ -21,7 +22,7 @@ function myEntry(ctx) {
   const hosted = ctx.state && ctx.state.hosted;
   if (!hosted) return null;
   const arg = ctx.args[0];
-  const target = (arg && ctx.author && String(ctx.author.id) === String(ctx.state.ownerId)) ? arg.replace(/^<@!?(\d+)>$/, '$1') : String(ctx.author.id);
+  const target = (arg && ctx.author && isOwnerId(ctx.state, ctx.author.id)) ? arg.replace(/^<@!?(\d+)>$/, '$1') : String(ctx.author.id);
   return { hosted, entry: hosted.get(target), target };
 }
 
@@ -47,7 +48,7 @@ module.exports = (api) => {
     const started = pub.startedAt ? ts(pub.startedAt) : null;
     let wsPing = null;
     try { if (res.entry.client && res.entry.client.ws) wsPing = Math.round(res.entry.client.ws.ping); } catch (err) { wsPing = null; }
-    const owner = String(ctx.author.id) === String(ctx.state.ownerId) && res.target !== String(ctx.author.id);
+    const owner = isOwnerId(ctx.state, ctx.author.id) && res.target !== String(ctx.author.id);
     return {
       embed: {
         color: 0xA855F7,
@@ -106,7 +107,7 @@ module.exports = (api) => {
           { name: emoji.help + '  Commandes acheteur', value: '`' + ctx.prefix + 'mybot`  — état et infos de ton bot\n`' + ctx.prefix + 'mybot-restart`  — redémarrer ton bot\n`' + ctx.prefix + 'mybot-invite`  — lien d\'invitation de ton bot', inline: false },
           { name: emoji.rules + '  Accès', value: 'Les commandes acheteur sont réservées aux personnes qui possèdent un bot hébergé. Les commandes propriétaire restent privées.', inline: false },
         ],
-        footer: { text: guide ? 'Serveur d\'aide : ' + guide : emoji.sparkles + '  Supermacy' },
+        footer: { text: guide ? 'Serveur d\'aide : ' + guide : 'Supermacy' },
       },
     };
   });
