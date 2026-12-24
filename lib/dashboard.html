@@ -1,347 +1,591 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supermacy • Bot Discord — 500 commandes</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E">
+<meta name="description" content="Supermacy : 500 commandes, hébergement 24h/24 sur Render, bots hébergés pour acheteurs. Préfixe +.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070a17;
-    --panel: rgba(18, 23, 46, 0.72);
-    --panel-2: rgba(255, 255, 255, 0.045);
-    --line: rgba(255, 255, 255, 0.09);
-    --text: #eef1ff;
-    --muted: #8e97bd;
+    --bg: #04050c;
+    --panel: rgba(255, 255, 255, 0.035);
+    --panel-2: rgba(255, 255, 255, 0.055);
+    --line: rgba(255, 255, 255, 0.085);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --text: #f4f6ff;
+    --muted: #8d95b8;
     --violet: #7c5cff;
     --cyan: #22d3ee;
-    --pink: #ec4899;
-    --green: #22c55e;
+    --pink: #ff4fd8;
+    --green: #34d399;
     --amber: #fbbf24;
+    --red: #fb7185;
+    --radius: 22px;
+    --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --display: 'Sora', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-    overflow-x: hidden;
-    position: relative;
+    margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden; line-height: 1.5;
   }
-  .aurora {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-    background:
-      radial-gradient(1200px 600px at 15% -10%, rgba(124, 92, 255, 0.32), transparent 60%),
-      radial-gradient(900px 520px at 88% 8%, rgba(34, 211, 238, 0.20), transparent 60%),
-      radial-gradient(900px 620px at 55% 110%, rgba(236, 72, 153, 0.18), transparent 60%);
+  ::selection { background: rgba(124, 92, 255, 0.45); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img.ico { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; }
+
+  /* ---------- Fond anime ---------- */
+  .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: var(--bg); }
+  .bg::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 64px 64px; mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
   }
-  .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; animation: float 16s ease-in-out infinite; }
-  .orb.a { width: 380px; height: 380px; background: #7c5cff; top: -120px; left: -80px; }
-  .orb.b { width: 320px; height: 320px; background: #22d3ee; top: 18%; right: -100px; animation-delay: -5s; }
-  .orb.c { width: 360px; height: 360px; background: #ec4899; bottom: -160px; left: 35%; animation-delay: -9s; }
-  @keyframes float {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(18px, -24px, 0) scale(1.08); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.55; animation: float 18s ease-in-out infinite alternate; }
+  .blob.b1 { width: 620px; height: 620px; background: #5b3df5; top: -260px; left: -140px; }
+  .blob.b2 { width: 560px; height: 560px; background: #0ea5b7; top: -120px; right: -160px; animation-delay: -6s; opacity: 0.4; }
+  .blob.b3 { width: 520px; height: 520px; background: #c026d3; bottom: -260px; left: 30%; animation-delay: -11s; opacity: 0.3; }
+  @keyframes float { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(40px, 50px, 0) scale(1.12); } }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Nav ---------- */
+  header.nav { position: sticky; top: 14px; z-index: 50; padding: 0 14px; }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 18px;
+    padding: 10px 14px 10px 12px; border-radius: 18px; border: 1px solid var(--line);
+    background: rgba(8, 10, 22, 0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   }
-  .grid-bg {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35;
-    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-    background-size: 54px 54px;
-    mask-image: radial-gradient(ellipse at 50% 10%, black 20%, transparent 72%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 10%, black 20%, transparent 72%);
-  }
-  .shell { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 56px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0 30px; }
-  .brand { display: flex; align-items: center; gap: 13px; }
-  .logo {
-    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--violet), var(--cyan)); color: white; font-weight: 800; font-size: 22px;
-    box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
-  }
-  .brand-name { font-size: 20px; font-weight: 800; letter-spacing: 0.14em; }
-  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-avatar { width: 36px; height: 36px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line-2); background: #11142a; }
+  .brand-name { font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1.1; }
+  .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .nav-links { display: flex; gap: 4px; margin-left: 12px; flex: 1; }
+  .nav-links a { padding: 8px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: #c6cbe6; transition: background 0.2s, color 0.2s; }
+  .nav-links a:hover { background: var(--panel-2); color: #fff; }
   .status-pill {
-    display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px;
-    background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.32); color: #86efac; font-weight: 600; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.32); color: #8ff0c8; white-space: nowrap;
   }
-  .status-pill.starting { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.32); color: #fde68a; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.55); } 70% { box-shadow: 0 0 0 9px rgba(134, 239, 172, 0); } 100% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0); } }
-  .hero {
-    display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; align-items: stretch; margin-bottom: 22px;
+  .status-pill.starting { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.32); color: #fcd67a; }
+  .status-pill.error { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.35); color: #fda4af; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.55); } 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center; padding: 72px 0 40px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; color: #d6ccff; background: rgba(124, 92, 255, 0.14); border: 1px solid rgba(124, 92, 255, 0.35);
   }
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px;
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
-  }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #b9b0ff; font-weight: 700; margin-bottom: 16px; }
-  .eyebrow span { padding: 5px 10px; border-radius: 999px; background: rgba(124, 92, 255, 0.16); border: 1px solid rgba(124, 92, 255, 0.3); letter-spacing: 0.08em; }
-  h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.03em; font-weight: 800; }
-  .grad { background: linear-gradient(100deg, #b7a6ff 0%, #7c5cff 35%, #22d3ee 70%, #ec4899 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { color: #b7bfe0; font-size: 16px; line-height: 1.7; margin: 0 0 22px; max-width: 56ch; }
-  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
-  .chip { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,0.055); border: 1px solid var(--line); color: #dfe4ff; }
-  .chip b { color: var(--cyan); font-weight: 600; }
-  .hero-actions { margin-top: 20px; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.04em; margin: 20px 0 18px; }
+  .grad { background: linear-gradient(100deg, #9d86ff 0%, #5eead4 45%, #ff7ae0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 17px; color: #b3bad6; max-width: 540px; margin: 0 0 26px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .cta {
-    display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 14px;
-    background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #06081a; font-weight: 800; font-size: 14px;
-    text-decoration: none; box-shadow: 0 14px 34px rgba(124, 92, 255, 0.35); transition: transform 0.2s ease, filter 0.2s ease;
+    display: inline-flex; align-items: center; gap: 9px; padding: 13px 19px; border-radius: 14px; font-weight: 700; font-size: 14px;
+    background: linear-gradient(135deg, #7c5cff, #22d3ee); color: #050714; box-shadow: 0 16px 40px rgba(124, 92, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
-  .cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .cta-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
-  .cta-ghost:hover { background: rgba(255, 255, 255, 0.1); }
-  .orb-card { display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
-  .orb-card::before {
-    content: ''; position: absolute; inset: -40% -20% auto auto; width: 260px; height: 260px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(124, 92, 255, 0.55), transparent 68%); filter: blur(8px);
+  .cta:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 20px 46px rgba(124, 92, 255, 0.45); }
+  .cta.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); box-shadow: none; }
+  .cta.ghost:hover { background: rgba(255,255,255,0.09); }
+  .cta img { width: 19px; height: 19px; object-fit: contain; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .chip { font-family: var(--mono); font-size: 12px; padding: 7px 11px; border-radius: 10px; background: rgba(255,255,255,0.045); border: 1px solid var(--line); color: #cbd1ee; }
+  .chip b { color: var(--cyan); font-weight: 600; }
+
+  /* Carte bot live */
+  .orb {
+    position: relative; border-radius: 28px; padding: 24px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(124,92,255,0.16), rgba(34,211,238,0.06) 42%, rgba(255,255,255,0.03));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+    overflow: hidden;
   }
-  .orb-top { display: flex; align-items: center; gap: 12px; position: relative; }
-  .avatar { width: 50px; height: 50px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: linear-gradient(135deg, var(--violet), var(--cyan)); object-fit: cover; }
-  .bot-name { font-weight: 700; font-size: 16px; }
-  .bot-tag { color: var(--muted); font-size: 12px; margin-top: 3px; }
-  .ping-big { margin-top: 28px; position: relative; }
-  .ping-val { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-  .ping-label { color: var(--muted); font-size: 12px; margin-top: 7px; letter-spacing: 0.06em; text-transform: uppercase; }
-  .pulse-line { display: flex; align-items: flex-end; gap: 4px; height: 44px; margin-top: 18px; position: relative; }
-  .pulse-line i { display: block; flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--cyan), rgba(34, 211, 238, 0.1)); opacity: 0.8; animation: wave 2.4s ease-in-out infinite; }
-  .pulse-line i:nth-child(2n) { animation-delay: -0.6s; opacity: 0.55; }
-  .pulse-line i:nth-child(3n) { animation-delay: -1.2s; opacity: 0.7; }
-  @keyframes wave { 0%, 100% { height: 32%; } 50% { height: 100%; } }
-  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 22px; }
-  .stat { padding: 18px 16px; border-radius: 18px; background: var(--panel-2); border: 1px solid var(--line); min-width: 0; }
-  .stat .v { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .stat .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; margin-top: 6px; }
-  .section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
-  .section-title h2 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
-  .section-title span { color: var(--muted); font-size: 12px; }
-  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
-  .cat {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; position: relative; overflow: hidden;
+  .orb::before { content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: #7c5cff; filter: blur(90px); opacity: 0.35; top: -80px; right: -60px; }
+  .orb-top { display: flex; align-items: center; gap: 16px; position: relative; }
+  .avatar-ring { position: relative; width: 76px; height: 76px; flex: 0 0 auto; }
+  .avatar-ring::before {
+    content: ''; position: absolute; inset: -4px; border-radius: 24px; padding: 2px;
+    background: conic-gradient(from 0deg, #7c5cff, #22d3ee, #ff7ae0, #7c5cff); animation: spin 7s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .orb-avatar { width: 76px; height: 76px; border-radius: 20px; object-fit: cover; border: 1px solid var(--line-2); background: #10132a; position: relative; }
+  .bot-name { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .bot-tag { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--line); color: #d5daf5; }
+  .badge.v { background: rgba(124,92,255,0.18); border-color: rgba(124,92,255,0.4); color: #d9d0ff; }
+  .orb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; position: relative; }
+  .mini { background: rgba(6, 8, 18, 0.55); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; }
+  .mini .k { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .mini .k img { width: 14px; height: 14px; }
+  .mini .v { font-family: var(--display); font-weight: 700; font-size: 19px; margin-top: 4px; letter-spacing: -0.02em; }
+  .mini .v small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  .orb-foot { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--muted); position: relative; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 30px 0; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .sec-head h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.03em; margin: 0; font-weight: 800; }
+  .sec-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: #a99bff; margin-bottom: 6px; }
+
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px; position: relative; overflow: hidden;
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
-  .cat:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.2); }
-  .cat .glow { position: absolute; width: 110px; height: 110px; border-radius: 50%; filter: blur(38px); opacity: 0.35; right: -30px; top: -40px; background: var(--c); }
-  .cat .emoji { width: 32px; height: 32px; display: flex; align-items: center; }
-  .cat .emoji img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
-  .cta img { width: 18px; height: 18px; object-fit: contain; }
-  .cat .name { margin-top: 10px; font-weight: 700; font-size: 14px; }
-  .cat .count { margin-top: 4px; color: var(--muted); font-size: 12px; }
-  .cat .count b { color: var(--c); font-size: 14px; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-  .step .num { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: rgba(124, 92, 255, 0.18); color: #cfc5ff; margin-bottom: 12px; }
-  .step h3 { margin: 0 0 7px; font-size: 15px; }
-  .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-  .top-list { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
-  .top-empty { color: var(--muted); font-size: 13px; }
-  .top-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 999px; background: rgba(124, 92, 255, 0.13); border: 1px solid rgba(124, 92, 255, 0.3); font-size: 13px; color: #e4e0ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .top-pill b { color: var(--cyan); }
-  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #6f789d; font-size: 12px; padding: 26px 4px 0; }
+  .stat:hover { transform: translateY(-3px); border-color: var(--line-2); }
+  .stat .ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: rgba(255,255,255,0.055); margin-bottom: 14px; }
+  .stat .ic img { width: 20px; height: 20px; object-fit: contain; }
+  .stat .num { font-family: var(--display); font-weight: 800; font-size: 25px; letter-spacing: -0.03em; }
+  .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .stat::after { content: ''; position: absolute; width: 90px; height: 90px; border-radius: 50%; filter: blur(38px); opacity: 0.28; background: var(--c, #7c5cff); right: -20px; top: -30px; }
+
+  /* Bots heberges */
+  .hosted-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    position: relative; overflow: hidden;
+  }
+  .card.glow::before { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: var(--violet); filter: blur(80px); opacity: 0.22; top: -70px; right: -50px; }
+  .card h3 { font-family: var(--display); font-size: 20px; letter-spacing: -0.02em; margin: 0 0 8px; font-weight: 700; }
+  .card p { color: #b4bbd7; font-size: 14px; margin: 0 0 16px; }
+  .steps { display: grid; gap: 10px; }
+  .step { display: flex; gap: 12px; align-items: flex-start; padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,0.035); border: 1px solid var(--line); }
+  .step .n { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #dcd4ff; background: rgba(124,92,255,0.25); }
+  .step b { display: block; font-size: 13.5px; }
+  .step span { font-size: 12.5px; color: var(--muted); }
+  .bot-list { display: grid; gap: 10px; max-height: 330px; overflow: auto; padding-right: 2px; }
+  .bot-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 15px; background: rgba(255,255,255,0.035); border: 1px solid var(--line); }
+  .bot-row img { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line-2); background: #10132a; }
+  .bot-row .nm { font-weight: 700; font-size: 13.5px; }
+  .bot-row .sub { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+  .bot-row .st { margin-left: auto; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+  .st.online { background: rgba(52,211,153,0.13); color: #86efc5; border: 1px solid rgba(52,211,153,0.3); }
+  .st.starting, .st.reconnecting { background: rgba(251,191,36,0.12); color: #fcd67a; border: 1px solid rgba(251,191,36,0.3); }
+  .st.error { background: rgba(251,113,133,0.12); color: #fda4af; border: 1px solid rgba(251,113,133,0.3); }
+  .st.offline { background: rgba(255,255,255,0.06); color: #9aa2c2; border: 1px solid var(--line); }
+  .empty { padding: 26px 16px; text-align: center; color: var(--muted); font-size: 13.5px; border: 1px dashed var(--line-2); border-radius: 16px; }
+  .empty img { width: 36px; height: 36px; display: block; margin: 0 auto 8px; opacity: 0.8; }
+
+  /* Categories */
+  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cat {
+    position: relative; overflow: hidden; padding: 18px; border-radius: 20px; border: 1px solid var(--line);
+    background: var(--panel); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .cat:hover { transform: translateY(-4px); border-color: var(--line-2); background: var(--panel-2); }
+  .cat .glow { position: absolute; width: 120px; height: 120px; border-radius: 50%; filter: blur(42px); opacity: 0.32; right: -28px; top: -36px; background: var(--c); }
+  .cat .top { display: flex; align-items: center; gap: 11px; position: relative; }
+  .cat .em { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,0.055); border: 1px solid var(--line); }
+  .cat .em img { width: 26px; height: 26px; object-fit: contain; }
+  .cat .nm { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; }
+  .cat .cnt { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .cat .priv { margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--c); color: var(--c); background: rgba(0,0,0,0.25); }
+
+  /* Live */
+  .live-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .feed { display: grid; gap: 8px; min-height: 220px; max-height: 330px; overflow: auto; }
+  .feed-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 13px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); font-size: 13px; }
+  .feed-row .bullet { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; background: var(--green); }
+  .feed-row.bad .bullet { background: var(--red); }
+  .feed-row code { font-family: var(--mono); font-size: 12px; color: #d6ccff; background: rgba(124,92,255,0.14); border: 1px solid rgba(124,92,255,0.25); padding: 2px 7px; border-radius: 7px; }
+  .feed-row .who { color: #c4cae6; font-weight: 600; }
+  .feed-row .where { color: var(--muted); font-size: 12px; }
+  .feed-row .when { margin-left: auto; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  .bars { display: grid; gap: 11px; }
+  .bar-row .bt { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
+  .bar-row .bt code { font-family: var(--mono); color: #d6ccff; }
+  .bar-row .bt span { color: var(--muted); }
+  .track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7c5cff, #22d3ee); transition: width 0.6s ease; }
+  .conn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .conn .mini { padding: 11px 12px; }
+  .conn .mini .v { font-size: 15px; }
+
+  footer { padding: 34px 0 44px; color: var(--muted); font-size: 12.5px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); }
+  .foot a { color: #cbd1ee; }
+  .foot a:hover { color: #fff; }
+  .reveal { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
   @media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
     .stats { grid-template-columns: repeat(3, 1fr); }
     .cats { grid-template-columns: repeat(2, 1fr); }
+    .hosted-grid, .live-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
   }
-  @media (max-width: 620px) {
-    .shell { width: calc(100% - 26px); padding-top: 20px; }
+  @media (max-width: 560px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .steps { grid-template-columns: 1fr; }
-    .card { padding: 22px; border-radius: 20px; }
-    .cats { grid-template-columns: 1fr 1fr; }
+    .cats { grid-template-columns: 1fr; }
+    .orb-grid { grid-template-columns: 1fr 1fr; }
+    .brand-sub { display: none; }
+    .nav-inner { gap: 10px; }
+    .conn { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="aurora">
-  <div class="orb a"></div>
-  <div class="orb b"></div>
-  <div class="orb c"></div>
-</div>
-<div class="grid-bg"></div>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
-<div class="shell">
-  <header>
-    <div class="brand">
-      <div class="logo">O</div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <img class="brand-avatar" id="brand-avatar" alt="Supermacy" src="/emojis/blurplediscordlogoicon.png">
       <div>
         <div class="brand-name">Supermacy</div>
-        <div class="brand-sub">Bot Discord • 500 commandes • préfixe +</div>
+        <div class="brand-sub">Bot Discord • 500 commandes</div>
       </div>
-    </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#apercu">Aperçu</a>
+      <a href="#bots">Bots hébergés</a>
+      <a href="#categories">Catégories</a>
+      <a href="#live">En direct</a>
+    </nav>
     <div class="status-pill starting" id="status-pill"><span class="dot"></span><span id="status-text">Connexion...</span></div>
-  </header>
+  </div>
+</header>
 
-  <div class="hero">
-    <div class="card">
-      <div class="eyebrow"><span>LIVE</span> 500 commandes, une seule âme</div>
-      <h1>Ton serveur mérite un bot <span class="grad">vraiment stylé.</span></h1>
-      <p class="lead">Texte, maths, fun, modération, rôles, économie : 500 commandes orchestrées avec des embeds soignés, des menus interactifs et des sondages en direct. Un seul préfixe : <b style="color:#eef1ff">+</b>.</p>
-      <div class="chips">
-        <div class="chip"><b>+help</b> menu interactif</div>
-        <div class="chip"><b>+daily</b> économie</div>
-        <div class="chip"><b>+roll</b> 2d20+3</div>
-        <div class="chip"><b>+poll</b> sondage live</div>
-        <div class="chip"><b>+ship</b> compatibilité</div>
+<main class="wrap" id="top">
+  <section class="hero" id="apercu" style="padding-bottom:18px">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot" style="color:#34d399"></span> Hébergé 24h/24 sur Render</div>
+      <h1>Le bot Discord qui fait <span class="grad">tout</span>.</h1>
+      <p class="lead">500 commandes soignées, un menu interactif, des sondages en direct et un hébergement toujours connecté. Un seul préfixe : <b style="color:#eef1ff">+</b>.</p>
+      <div class="ctas">
+        <a class="cta" id="invite-link" href="#" target="_blank" rel="noopener"><img src="/emojis/blurplediscordlogoicon.png" alt=""> Ajouter Supermacy</a>
+        <a class="cta ghost" id="server-link" href="#" target="_blank" rel="noopener" style="display:none"><img src="/emojis/blurplespeechbubblesicon.png" alt=""> Rejoindre le serveur</a>
       </div>
-      <div class="hero-actions">
-        <a class="cta" id="invite-link" href="#" target="_blank" rel="noopener"><img src="/emojis/blurplediscordlogoicon.png" alt=""> Ajouter Supermacy à ton serveur</a>
-        <a class="cta cta-ghost" id="server-link" href="#" target="_blank" rel="noopener" style="display:none"><img src="/emojis/blurplespeechbubblesicon.png" alt=""> Rejoindre le serveur Discord</a>
+      <div class="chips">
+        <span class="chip"><b>+</b>help</span>
+        <span class="chip"><b>+</b>roll 2d20+3</span>
+        <span class="chip"><b>+</b>daily</span>
+        <span class="chip"><b>+</b>poll</span>
+        <span class="chip"><b>+</b>clear 10</span>
+        <span class="chip"><b>+</b>addbuyer</span>
       </div>
     </div>
-    <div class="card orb-card">
+
+    <div class="orb reveal" style="animation-delay:0.08s">
       <div class="orb-top">
-        <img class="avatar" id="bot-avatar" alt="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E">
+        <div class="avatar-ring"><img class="orb-avatar" id="bot-avatar" alt="avatar" src="/emojis/blurplediscordlogoicon.png"></div>
         <div>
           <div class="bot-name" id="bot-name">Supermacy</div>
-          <div class="bot-tag" id="bot-tag">en attente de connexion</div>
+          <div class="bot-tag" id="bot-tag">#0000 • préfixe +</div>
+          <div class="badges">
+            <span class="badge v" id="badge-ready">Connexion...</span>
+            <span class="badge">discord.js v14</span>
+            <span class="badge">24/7</span>
+          </div>
         </div>
       </div>
-      <div class="ping-big">
-        <div class="ping-val" id="ping-big">— ms</div>
-        <div class="ping-label">Latence WebSocket en temps réel</div>
+      <div class="orb-grid">
+        <div class="mini"><div class="k"><img src="/emojis/blurplelightningbolticon.png" alt="">Latence</div><div class="v" id="ping-big">—</div></div>
+        <div class="mini"><div class="k"><img src="/emojis/stats-icon-white.png" alt="">Uptime</div><div class="v" id="uptime-big">—</div></div>
+        <div class="mini"><div class="k"><img src="/emojis/blurplediscordlogoicon.png" alt="">Serveurs</div><div class="v" id="guilds-big">—</div></div>
+        <div class="mini"><div class="k"><img src="/emojis/person.png" alt="">Membres</div><div class="v" id="members-big">—</div></div>
       </div>
-      <div class="pulse-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="orb-foot">
+        <span id="ready-at">En attente de Discord...</span>
+        <span id="keepalive-state">Keepalive actif</span>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="stats">
-    <div class="stat"><div class="v" id="st-commands">500</div><div class="k">Commandes</div></div>
-    <div class="stat"><div class="v" id="st-guilds">—</div><div class="k">Serveurs</div></div>
-    <div class="stat"><div class="v" id="st-members">—</div><div class="k">Membres</div></div>
-    <div class="stat"><div class="v" id="st-used">—</div><div class="k">Commandes exécutées</div></div>
-    <div class="stat"><div class="v" id="st-ping">— ms</div><div class="k">Ping</div></div>
-    <div class="stat"><div class="v" id="st-uptime">—</div><div class="k">Uptime</div></div>
-  </div>
-
-  <div class="section-title"><h2>Explorer les catégories</h2><span>mises à jour en direct</span></div>
-  <div class="cats" id="cats"></div>
-
-  <div class="section-title"><h2>Simple comme un préfixe</h2><span>+help pour commencer</span></div>
-  <div class="steps">
-    <div class="step">
-      <div class="num">01</div>
-      <h3>Invite Supermacy</h3>
-      <p>Ajoute le bot à ton serveur avec les permissions nécessaires, puis tape <b>+help</b> pour ouvrir le menu interactif.</p>
+  <section style="padding-top:10px">
+    <div class="stats">
+      <div class="stat" style="--c:#7c5cff"><div class="ic"><img src="/emojis/blurplecodebracketsicon.png" alt=""></div><div class="num" id="st-commands">500</div><div class="lbl">Commandes</div></div>
+      <div class="stat" style="--c:#22d3ee"><div class="ic"><img src="/emojis/blurplediscordlogoicon.png" alt=""></div><div class="num" id="st-guilds">—</div><div class="lbl">Serveurs</div></div>
+      <div class="stat" style="--c:#34d399"><div class="ic"><img src="/emojis/person.png" alt=""></div><div class="num" id="st-members">—</div><div class="lbl">Membres</div></div>
+      <div class="stat" style="--c:#ff4fd8"><div class="ic"><img src="/emojis/giveaway.png" alt=""></div><div class="num" id="st-hosted">—</div><div class="lbl">Bots hébergés</div></div>
+      <div class="stat" style="--c:#fbbf24"><div class="ic"><img src="/emojis/tepki-kutlama.png" alt=""></div><div class="num" id="st-used">—</div><div class="lbl">Commandes exécutées</div></div>
+      <div class="stat" style="--c:#fb7185"><div class="ic"><img src="/emojis/blurplewarningtriangleicon.png" alt=""></div><div class="num" id="st-ping">—</div><div class="lbl">Latence</div></div>
     </div>
-    <div class="step">
-      <div class="num">02</div>
-      <h3>Explore les 500 commandes</h3>
-      <p>Choisis une catégorie dans le menu déroulant, tape <b>+help &lt;commande&gt;</b> ou cherche avec <b>+search-commands</b>.</p>
-    </div>
-    <div class="step">
-      <div class="num">03</div>
-      <h3>Profite</h3>
-      <p>Modération, rôles, salons, économie, sondages, jeux et transformations de texte : tout est prêt, stylé et instantané.</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="section-title"><h2>Top commandes</h2><span>classement en direct</span></div>
-  <div class="top-list" id="top-commands"><span class="top-empty">Aucune commande exécutée pour l'instant — tape <b>+help</b> dans Discord.</span></div>
+  <section id="bots">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Hébergement acheteurs</div>
+        <h2>Ton bot, hébergé 24h/24.</h2>
+        <p>Le propriétaire ajoute le bot d'un acheteur avec <b>+addbuyer</b> : il tourne ici en continu, avec les 500 mêmes commandes.</p>
+      </div>
+      <div class="badge v" id="hosted-badge">0 en ligne</div>
+    </div>
+    <div class="hosted-grid">
+      <div class="card glow">
+        <h3>Comment ça marche</h3>
+        <p>Un bot acheté est connecté et surveillé en permanence par Supermacy. Aucun PC à laisser allumé.</p>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div><b>Le propriétaire ajoute le bot</b><span><code style="font-family:var(--mono);color:#d6ccff">+addbuyer &lt;id utilisateur&gt; &lt;token&gt;</code> — le token est effacé du salon et stocké en privé.</span></div></div>
+          <div class="step"><div class="n">2</div><div><b>Le bot se connecte tout seul</b><span>Il rejoint Discord avec les mêmes 500 commandes et se reconnecte automatiquement.</span></div></div>
+          <div class="step"><div class="n">3</div><div><b>L'acheteur gère son bot</b><span><code style="font-family:var(--mono);color:#d6ccff">+mybot</code>, <code style="font-family:var(--mono);color:#d6ccff">+mybot-restart</code> et <code style="font-family:var(--mono);color:#d6ccff">+mybot-invite</code> — catégorie réservée aux acheteurs.</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="display:flex;align-items:center;gap:9px"><img class="ico" src="/emojis/giveaway.png" alt=""> Bots hébergés en direct</h3>
+        <div class="bot-list" id="bot-list">
+          <div class="empty"><img src="/emojis/giveaway.png" alt="">Aucun bot hébergé pour l'instant.<br>Le premier bot ajouté apparaîtra ici.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Catalogue</div>
+        <h2>Neuf catégories, 500 commandes.</h2>
+        <p>Chaque catégorie a sa couleur, ses emojis emoji.gg et ses exemples.</p>
+      </div>
+    </div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section id="live">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Temps réel</div>
+        <h2>Activité en direct.</h2>
+        <p>Les dernières commandes passées sur le bot et l'état de la connexion Render.</p>
+      </div>
+    </div>
+    <div class="live-grid">
+      <div class="card">
+        <h3 style="display:flex;align-items:center;gap:9px"><img class="ico" src="/emojis/blurplespeechbubblesicon.png" alt=""> Flux des commandes</h3>
+        <div class="feed" id="feed">
+          <div class="empty"><img src="/emojis/blurplespeechbubblesicon.png" alt="">Aucune activité pour l'instant.<br>Tape <b>+help</b> dans Discord pour lancer le bal.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="display:flex;align-items:center;gap:9px"><img class="ico" src="/emojis/stats-icon-white.png" alt=""> Top commandes</h3>
+        <div class="bars" id="bars"><div class="empty" style="border:none">Pas encore de statistiques.</div></div>
+        <div class="conn">
+          <div class="mini"><div class="k">Sessions</div><div class="v" id="conn-main">—</div></div>
+          <div class="mini"><div class="k">Reconnexions</div><div class="v" id="conn-reco">—</div></div>
+          <div class="mini"><div class="k">Keepalive</div><div class="v" id="conn-keep">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <span>Supermacy • Bot Discord — 500 commandes — préfixe +</span>
-    <span>discord.js • hébergé sur Render • dashboard live</span>
+    <div class="foot">
+      <div style="display:flex;align-items:center;gap:10px"><img src="/emojis/blurplediscordlogoicon.png" style="width:22px;height:22px" alt=""><span><b style="color:#dfe4ff">Supermacy</b> • Bot Discord — 500 commandes — préfixe +</span></div>
+      <div style="display:flex;gap:16px"><a id="foot-invite" href="#" target="_blank" rel="noopener">Inviter le bot</a><a id="foot-server" href="#" target="_blank" rel="noopener" style="display:none">Serveur Discord</a><a href="/api/status" target="_blank">API JSON</a></div>
+    </div>
   </footer>
-</div>
+</main>
 
 <script>
 (function () {
-  var META = {
-    text: ['blurplecodebracketsicon.png', 'Texte & Encodage', '#7C5CFF'],
-    math: ['blurplepuzzlepieceicon.png', 'Maths & Conversions', '#06B6D4'],
-    fun: ['blurplegamepadicon.png', 'Fun & Jeux', '#EC4899'],
-    utility: ['blurplecompassicon.png', 'Utilitaires', '#22C55E'],
-    moderation: ['modshield.png', 'Modération', '#EF4444'],
-    roles: ['blurplecrownicon.png', 'Rôles & Salons', '#F59E0B'],
-    economy: ['economy.png', 'Économie', '#FBBF24']
+  var CATS = {
+    text: { file: 'blurplecodebracketsicon.png', label: 'Texte & Encodage', color: '#7C5CFF' },
+    math: { file: 'blurplepuzzlepieceicon.png', label: 'Maths & Conversions', color: '#06B6D4' },
+    fun: { file: 'blurplegamepadicon.png', label: 'Fun & Jeux', color: '#EC4899' },
+    utility: { file: 'blurplecompassicon.png', label: 'Utilitaires', color: '#22C55E' },
+    moderation: { file: 'modshield.png', label: 'Modération', color: '#EF4444' },
+    roles: { file: 'blurplecrownicon.png', label: 'Rôles & Salons', color: '#F59E0B' },
+    economy: { file: 'economy.png', label: 'Économie', color: '#FBBF24' },
+    owner: { file: 'fev-rules.png', label: 'Propriétaire', color: '#F43F5E', priv: 'Owner' },
+    buyer: { file: 'giveaway.png', label: 'Acheteurs', color: '#A855F7', priv: 'Buyer' }
   };
+  var ORDER = ['text', 'math', 'fun', 'utility', 'moderation', 'roles', 'economy', 'owner', 'buyer'];
   var $ = function (id) { return document.getElementById(id); };
+  var shown = {};
+  var catsBuilt = false;
+  var statShown = {};
+
   function fmtNum(n) {
     if (n === null || n === undefined) return '—';
     return Number(n).toLocaleString('fr-FR');
   }
   function fmtUptime(s) {
     if (s === null || s === undefined) return '—';
+    s = Math.max(0, Math.floor(s));
     var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
     if (d > 0) return d + 'j ' + h + 'h';
     if (h > 0) return h + 'h ' + m + 'm';
-    return m + 'm ' + (s % 60) + 's';
+    if (m > 0) return m + 'm ' + (s % 60) + 's';
+    return s + 's';
   }
-  var catsBuilt = false;
+  function fmtAgo(iso) {
+    var t = Date.parse(iso);
+    if (!Number.isFinite(t)) return '';
+    var s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+    if (s < 5) return 'à l\'instant';
+    if (s < 60) return 'il y a ' + s + 's';
+    if (s < 3600) return 'il y a ' + Math.floor(s / 60) + ' min';
+    if (s < 86400) return 'il y a ' + Math.floor(s / 3600) + ' h';
+    return 'il y a ' + Math.floor(s / 86400) + ' j';
+  }
+  function setStat(id, value, raw) {
+    var el = $(id);
+    if (!el) return;
+    if (raw === undefined) { el.textContent = value; return; }
+    if (statShown[id] === raw) return;
+    statShown[id] = raw;
+    var from = Number(statShown['_prev_' + id]) || 0;
+    var to = Number(raw) || 0;
+    if (Math.abs(to - from) < 1 || Math.abs(to - from) > 100000) { el.textContent = value; statShown['_prev_' + id] = to; return; }
+    var steps = 14, i = 0;
+    var timer = setInterval(function () {
+      i++;
+      var cur = from + (to - from) * (i / steps);
+      el.textContent = id === 'st-ping' ? Math.round(cur) + ' ms' : fmtNum(Math.round(cur));
+      if (i >= steps) { clearInterval(timer); el.textContent = value; }
+    }, 24);
+    statShown['_prev_' + id] = to;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function renderCats(categories) {
     var el = $('cats');
-    if (!categories) return;
-    var html = '';
-    for (var key in META) {
-      if (!Object.prototype.hasOwnProperty.call(META, key)) continue;
-      var count = categories[key];
-      if (count === undefined) continue;
-      var meta = META[key];
-      html += '<div class="cat" style="--c:' + meta[2] + '"><div class="glow"></div><div class="emoji"><img src="/emojis/' + meta[0] + '" alt="" loading="lazy"></div><div class="name">' + meta[1] + '</div><div class="count"><b>' + count + '</b> commandes</div></div>';
+    if (!el || !categories) return;
+    if (!catsBuilt) {
+      var html = '';
+      ORDER.forEach(function (key) {
+        var meta = CATS[key];
+        if (!meta || categories[key] === undefined) return;
+        html += '<div class="cat" style="--c:' + meta.color + '" data-cat="' + key + '"><div class="glow"></div><div class="top"><div class="em"><img src="/emojis/' + meta.file + '" alt="" loading="lazy"></div><div><div class="nm">' + esc(meta.label) + '</div><div class="cnt"><b data-count="' + key + '">' + categories[key] + '</b> commandes</div></div>' + (meta.priv ? '<span class="priv">' + meta.priv + '</span>' : '') + '</div></div>';
+      });
+      el.innerHTML = html;
+      catsBuilt = true;
+    } else {
+      ORDER.forEach(function (key) {
+        var b = el.querySelector('[data-count="' + key + '"]');
+        if (b && categories[key] !== undefined) b.textContent = categories[key];
+      });
     }
-    el.innerHTML = html;
-    catsBuilt = true;
   }
+
+  function statusText(st) {
+    if (st === 'online') return 'En ligne';
+    if (st === 'reconnecting') return 'Reconnexion...';
+    if (st === 'error') return 'Erreur';
+    return 'Démarrage...';
+  }
+  function renderHosted(hosted) {
+    var list = $('bot-list');
+    var badge = $('hosted-badge');
+    if (!hosted) return;
+    if (badge) badge.textContent = hosted.online + ' en ligne • ' + hosted.total + ' total';
+    setStat('st-hosted', hosted.online + ' / ' + hosted.total, hosted.total);
+    if (!list) return;
+    if (!hosted.bots || !hosted.bots.length) {
+      list.innerHTML = '<div class="empty"><img src="/emojis/giveaway.png" alt="">Aucun bot hébergé pour l\'instant.<br>Le premier bot ajouté apparaîtra ici.</div>';
+      return;
+    }
+    list.innerHTML = hosted.bots.map(function (b) {
+      var avatar = b.avatar || '/emojis/giveaway.png';
+      var st = b.status || 'offline';
+      return '<div class="bot-row"><img src="' + esc(avatar) + '" alt="" loading="lazy"><div><div class="nm">' + esc(b.botTag || b.botName || 'Bot') + '</div><div class="sub">' + esc(b.botId || '') + '</div></div><span class="st ' + esc(st) + '">' + esc(statusText(st)) + '</span></div>';
+    }).join('');
+  }
+
+  function renderFeed(activity) {
+    var el = $('feed');
+    if (!el) return;
+    if (!activity || !activity.length) {
+      el.innerHTML = '<div class="empty"><img src="/emojis/blurplespeechbubblesicon.png" alt="">Aucune activité pour l\'instant.<br>Tape <b>+help</b> dans Discord pour lancer le bal.</div>';
+      return;
+    }
+    el.innerHTML = activity.map(function (a) {
+      var bad = a.ok === false;
+      var name = a.kind === 'unknown' ? esc(a.name) : '+' + esc(a.name);
+      return '<div class="feed-row' + (bad ? ' bad' : '') + '"><span class="bullet"></span><code>' + name + '</code><span class="who">' + esc(a.user || '') + '</span><span class="where">' + esc(a.guild || '') + (a.bot && a.bot !== 'main' ? ' • bot hébergé' : '') + '</span><span class="when">' + fmtAgo(a.at) + '</span></div>';
+    }).join('');
+  }
+
+  function renderBars(top) {
+    var el = $('bars');
+    if (!el) return;
+    if (!top || !top.length) {
+      el.innerHTML = '<div class="empty" style="border:none">Pas encore de statistiques.<br>Les commandes les plus utilisées s\'afficheront ici.</div>';
+      return;
+    }
+    var max = Math.max.apply(null, top.map(function (t) { return t.count; })) || 1;
+    el.innerHTML = top.slice(0, 6).map(function (t) {
+      var pct = Math.max(4, Math.round(t.count / max * 100));
+      return '<div class="bar-row"><div class="bt"><code>+' + esc(t.name) + '</code><span>' + fmtNum(t.count) + '</span></div><div class="track"><div class="fill" style="width:' + pct + '%"></div></div></div>';
+    }).join('');
+  }
+
   function apply(data) {
     var pill = $('status-pill');
     var online = data.status === 'online';
-    pill.className = 'status-pill' + (online ? '' : ' starting');
-    $('status-text').textContent = online ? 'En ligne 24/7' : 'Démarrage...';
+    pill.className = 'status-pill ' + (online ? '' : (data.status === 'error' ? 'error' : 'starting'));
+    $('status-text').textContent = online ? 'En ligne 24/7' : (data.status === 'error' ? 'Connexion instable' : 'Démarrage...');
+    $('badge-ready').textContent = online ? 'Connecté à Discord' : (data.status === 'error' ? 'Reconnexion en cours' : 'Connexion...');
     if (data.bot) {
       $('bot-name').textContent = data.bot.username || 'Supermacy';
-      $('bot-tag').textContent = '#' + (data.bot.id || '') + ' • préfixe ' + data.prefix;
-      if (data.bot.avatar) $('bot-avatar').src = data.bot.avatar;
+      $('bot-tag').textContent = '#' + (data.bot.id || '') + ' • préfixe ' + (data.prefix || '+');
+      if (data.bot.avatar) { $('bot-avatar').src = data.bot.avatar; $('brand-avatar').src = data.bot.avatar; }
     }
     var ping = data.pingMs === null || data.pingMs === undefined ? null : Math.round(data.pingMs);
-    $('ping-big').textContent = (ping === null ? '—' : ping) + ' ms';
-    $('st-commands').textContent = fmtNum(data.commands ? data.commands.total : 500);
-    $('st-guilds').textContent = fmtNum(data.guilds);
-    $('st-members').textContent = fmtNum(data.members);
-    $('st-used').textContent = fmtNum(data.usage ? data.usage.executed : 0);
-    $('st-ping').textContent = (ping === null ? '—' : ping) + ' ms';
-    $('st-uptime').textContent = fmtUptime(data.uptimeSeconds);
+    setStat('ping-big', (ping === null ? '—' : ping) + ' ms');
+    setStat('uptime-big', fmtUptime(data.uptimeSeconds));
+    setStat('guilds-big', fmtNum(data.guilds));
+    setStat('members-big', fmtNum(data.members));
+    setStat('st-commands', fmtNum(data.commands ? data.commands.total : 500));
+    setStat('st-guilds', fmtNum(data.guilds), data.guilds || 0);
+    setStat('st-members', fmtNum(data.members), data.members || 0);
+    setStat('st-used', fmtNum(data.usage ? data.usage.executed : 0), data.usage ? data.usage.executed : 0);
+    setStat('st-ping', ping === null ? '—' : ping + ' ms', ping || 0);
+
+    if (data.connection) {
+      $('ready-at').textContent = data.connection.lastReadyAt ? 'Connecté depuis ' + fmtAgo(data.connection.lastReadyAt).replace('il y a ', '') : 'En attente de Discord...';
+      $('conn-main').textContent = statusText(data.connection.main);
+      $('conn-reco').textContent = fmtNum(data.connection.reconnectCount || 0);
+      var ka = data.connection.keepalive && data.connection.keepalive.length ? data.connection.keepalive[data.connection.keepalive.length - 1] : null;
+      $('conn-keep').textContent = ka ? (ka.status ? 'OK ' + ka.ms + ' ms' : 'Échec') : 'Actif';
+      $('keepalive-state').textContent = ka && ka.status ? 'Keepalive OK' : 'Keepalive actif';
+    }
     if (data.commands && data.commands.categories) renderCats(data.commands.categories);
+    renderHosted(data.hosted);
+    renderFeed(data.activity);
+    renderBars(data.usage && data.usage.topCommands);
+
     if (data.bot && data.bot.id) {
-      var invite = $('invite-link');
-      if (invite) invite.href = 'https://discord.com/api/oauth2/authorize?client_id=' + data.bot.id + '&permissions=8&scope=bot%20applications.commands';
+      var url = 'https://discord.com/api/oauth2/authorize?client_id=' + data.bot.id + '&permissions=8&scope=bot%20applications.commands';
+      $('invite-link').href = url;
+      $('foot-invite').href = url;
     }
-    var srv = $('server-link');
-    if (srv) {
-      if (data.invite) {
-        var inv = String(data.invite);
-        srv.href = /^https?:\/\//i.test(inv) ? inv : 'https://' + inv.replace(/^\/+/, '');
-        srv.style.display = '';
-      } else {
-        srv.style.display = 'none';
-      }
+    if (data.invite) {
+      var inv = String(data.invite);
+      if (!/^https?:\/\//i.test(inv)) inv = 'https://' + inv.replace(/^\/+/, '');
+      ['server-link', 'foot-server'].forEach(function (id) {
+        var el = $(id);
+        if (el) { el.href = inv; el.style.display = id === 'foot-server' ? 'inline' : ''; }
+      });
     }
-    renderTop(data.usage && data.usage.topCommands);
   }
-  function renderTop(list) {
-    var el = $('top-commands');
-    if (!el) return;
-    if (!list || !list.length) {
-      el.innerHTML = '<span class="top-empty">Aucune commande exécutée pour l\'instant — tape <b>+help</b> dans Discord.</span>';
-      return;
-    }
-    el.innerHTML = list.map(function (item) {
-      return '<span class="top-pill"><b>+' + item.name + '</b> × ' + item.count + '</span>';
-    }).join('');
-  }
+
   function refresh() {
     fetch('/api/status', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(apply)
+      .then(function (data) { apply(data); })
       .catch(function () {
-        $('status-text').textContent = 'Connexion au bot...';
+        $('status-text').textContent = 'Reconnexion...';
+        $('status-pill').className = 'status-pill starting';
       });
   }
   refresh();
-  setInterval(refresh, 8000);
+  setInterval(refresh, 4000);
 })();
 </script>
 </body>

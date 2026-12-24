@@ -1,109 +1,96 @@
 # Supermacy — Bot Discord (500 commandes, préfixe `+`)
 
-Bot Discord en JavaScript (Node.js + discord.js v14) avec **exactement 500 commandes** uniques, des réponses en **embeds stylés** et un **dashboard web en direct**.
+Bot Discord en JavaScript (Node.js + discord.js v14) avec **500 commandes** uniques, des réponses en **embeds Supermacy**, un **dashboard web en direct** et un **hébergement multi-bots pour les acheteurs**. Préfixe par défaut : `+`.
 
-## ✨ Ce que fait le bot
+## Ce que fait le bot
 
-- **500 commandes** réparties en 7 catégories, toutes accessibles via le préfixe `+`.
-- **Embeds Supermacy** : chaque réponse a sa couleur de catégorie, son auteur, son footer, son timestamp.
-- **Menu d'aide interactif** : `+help` ouvre un menu déroulant pour explorer les catégories, des boutons `Accueil`, `Commande aléatoire` et `Inviter Supermacy`.
+- **500 commandes** réparties en 9 catégories (7 publiques + 2 privées), toutes accessibles via le préfixe `+`.
+- **Embeds Supermacy** : couleur par catégorie, auteur, footer, timestamp ; embed d'erreur et d'usage stylés.
+- **Menu d'aide interactif** : `+help` ouvre un menu déroulant pour explorer les catégories, avec boutons Accueil, Aléatoire et Inviter Supermacy.
 - **Sondages interactifs** : `+poll <question>` et `+quickpoll <question>` créent des sondages avec boutons cliquables et barre de progression en direct.
-- **Recherche & suggestions** : `+search-commands <mot>`, `+command-info`, `+random-command`, et si tu te trompes de commande le bot te propose la plus proche.
-- **Dashboard web live** (servi par le bot) : statut en ligne, latence, uptime, serveurs, membres, commandes exécutées, top commandes.
+- **Recherche & suggestions** : `+search-commands <mot>`, `+command-info`, `+random-command`, et suggestion de la commande la plus proche en cas de faute de frappe.
+- **Catégorie `owner`** : réservée à l'owner (`OWNER_ID`), gestion des bots hébergés (`+addbuyer`, `+removebuyer`, `+buyers`, `+buyer-info`, `+buyer-restart`, `+owner-stats`).
+- **Catégorie `buyer`** : réservée aux acheteurs disposant d'un bot hébergé (`+mybot`, `+mybot-restart`, `+mybot-invite`, `+buyer-guide`).
+- **Bots acheteurs hébergés 24h/24** : chaque acheteur ajouté obtient son propre client discord.js dans le même processus, avec les mêmes 500 commandes et le même préfixe, surveillance et reconnexion automatique.
+- **Dashboard web live** : statut en ligne, latence, uptime, serveurs, membres, bots hébergés, catégories, activité en direct, top commandes, état de la connexion et du keepalive.
 - **Présence Discord** : affiche l'invitation du serveur Discord (`Joue à discord.gg/...`), configurable via `invite` dans `config.json` ou `DISCORD_INVITE`.
-- **24/7 sur Render** : serveur HTTP sur `$PORT`, health check `/healthz`, et ping automatique toutes les 10 min pour garder l'instance gratuite éveillée.
+- **24/7 sur Render** : serveur HTTP sur `$PORT`, health check `/healthz`, ping interne toutes les 4 min et workflow GitHub Actions toutes les 10 min.
 
-## 📂 Catégories (500 commandes)
+## Catégories (500 commandes)
 
 | Catégorie | Commandes | Exemples |
 |---|---|---|
-| 🔤 Texte & Encodage (`text`) | 120 | `+upper`, `+base64`, `+morse` |
-| 🧮 Maths & Conversions (`math`) | 100 | `+add`, `+factorial`, `+roman-encode` |
-| 🎉 Fun & Jeux (`fun`) | 85 | `+8ball`, `+roll 2d20+3`, `+poll` |
-| 🛠️ Utilitaires (`utility`) | 80 | `+help`, `+userinfo`, `+serverinfo` |
-| 🛡️ Modération (`moderation`) | 41 | `+kick`, `+ban`, `+clear` |
-| 🎭 Rôles & Salons (`roles`) | 37 | `+role-create`, `+channel-create`, `+overwrite-deny` |
-| 💰 Économie (`economy`) | 37 | `+daily`, `+work`, `+balance` |
+| Texte & Encodage (`text`) | 120 | `+upper`, `+base64`, `+morse` |
+| Maths & Conversions (`math`) | 100 | `+add`, `+factorial`, `+roman-encode` |
+| Fun & Jeux (`fun`) | 80 | `+8ball`, `+roll 2d20+3`, `+poll` |
+| Utilitaires (`utility`) | 75 | `+help`, `+userinfo`, `+serverinfo` |
+| Modération (`moderation`) | 41 | `+kick`, `+ban`, `+clear` |
+| Rôles & Salons (`roles`) | 37 | `+role-create`, `+channel-create`, `+overwrite-deny` |
+| Économie (`economy`) | 37 | `+daily`, `+work`, `+balance` |
+| Propriétaire (`owner`, privée) | 6 | `+addbuyer`, `+buyers`, `+owner-stats` |
+| Acheteurs (`buyer`, privée) | 4 | `+mybot`, `+mybot-restart`, `+mybot-invite`, `+buyer-guide` |
 
-Total : **500** (vérifiable avec `npm run commands`).
+Total : **500** (vérifiable avec `node commands/index.js` ou `npm.cmd run commands`).
 
-## 🚀 Démarrage local
+## Owner et acheteurs (hébergement multi-bots)
+
+L'owner est défini par `OWNER_ID` (par défaut `1585745568842391673`).
+
+1. L'owner tape `+addbuyer <id utilisateur> <token du bot>` dans un salon où le bot principal est présent. Le message contenant le token est supprimé automatiquement, le token est validé auprès de Discord puis conservé uniquement côté serveur (jamais renvoyé dans les réponses, le dashboard ou `/api/status`).
+2. Le bot de l'acheteur se connecte immédiatement avec les mêmes 500 commandes, le préfixe `+` et se reconnecte automatiquement.
+3. L'acheteur dispose de `+mybot`, `+mybot-restart`, `+mybot-invite` et `+buyer-guide`. Les commandes `owner` sont toujours refusées aux clients hébergés.
+4. `+removebuyer <id utilisateur>` arrête le client et retire l'acheteur ; `+buyer-restart <id>` le redémarre ; `+buyers` et `+buyer-info <id>` affichent l'état.
+
+### Persistance
+
+Le disque Render gratuit est éphémère : en plus de `data/buyers.json`, le bot recopie automatiquement la liste (identifiants + tokens) dans un salon Discord privé `#supermacy-buyers` du serveur `BACKUP_GUILD_ID` (par défaut `1585743754474692720`), visible uniquement par le bot. Au démarrage, la sauvegarde la plus récente entre le fichier local et Discord est restaurée. Les tokens ne sont jamais exposés dans les réponses, le dashboard ou l'API.
+
+## Démarrage local
 
 ```powershell
 npm.cmd install
 npm.cmd start
 ```
 
-Le token se configure de deux façons (la variable d'environnement est prioritaire) :
+Configuration (la variable d'environnement est prioritaire) :
 
 1. `config.json` : `{ "token": "TON_TOKEN", "prefix": "+", "invite": "https://discord.gg/ton-invitation" }`
-2. Variables d'environnement : `DISCORD_TOKEN`, `PREFIX` et `DISCORD_INVITE`
+2. Variables d'environnement : `DISCORD_TOKEN`, `PREFIX`, `DISCORD_INVITE`, `OWNER_ID`, `BACKUP_GUILD_ID`, `KEEPALIVE_INTERVAL_MS`.
 
 Dashboard local : http://localhost:3000 (ou `PORT` si défini).
 
-## ☁️ Déploiement sur Render (24h/24)
+## Déploiement sur Render (24h/24)
 
 Le bot est **déjà déployé et en ligne** sur Render :
 
-- 🌐 Dashboard : https://ollie-bot-onhb.onrender.com
-- ❤️ Health check : https://ollie-bot-onhb.onrender.com/healthz
-- 📊 Statut JSON : https://ollie-bot-onhb.onrender.com/api/status
-- 📦 Dépôt GitHub : https://github.com/uhq1337uhb-collab/ollie-bot
-- ⚙️ Dashboard Render : https://dashboard.render.com/web/srv-dcmoddek1f9s73edgltg
+- Dashboard : https://ollie-bot-onhb.onrender.com
+- Health check : https://ollie-bot-onhb.onrender.com/healthz
+- Statut JSON : https://ollie-bot-onhb.onrender.com/api/status
+- Dépôt GitHub : https://github.com/uhq1337uhb-collab/ollie-bot
+- Dashboard Render : https://dashboard.render.com/web/srv-dcmoddek1f9s73edgltg
 
 Chaque `git push origin main` redéploie automatiquement le service (`render.yaml` + `autoDeploy: true`).
 Pour recréer le service ailleurs : **New +** → **Blueprint** → sélectionne le dépôt → renseigne `DISCORD_TOKEN` → **Apply**.
 
 ### Ce que fait `render.yaml`
 
-- Service web Node (`plan: free`, région `frankfurt`).
+- Service web Node (`plan: free`, région `frankfurt`), health check `/healthz`.
 - Build : `npm ci --omit=dev` — démarrage : `node index.js`.
-- Health check Render : `/healthz`.
-- Variables : `DISCORD_TOKEN` (secret, à saisir dans Render), `PREFIX=+`, `DISCORD_INVITE=https://discord.gg/7JxEv6mfKc`, `NODE_VERSION=22.12.0`, `KEEPALIVE_INTERVAL_MS=600000`.
+- Variables : `DISCORD_TOKEN` (secrète, à renseigner dans Render), `PREFIX`, `DISCORD_INVITE`, `OWNER_ID`, `BACKUP_GUILD_ID`, `KEEPALIVE_INTERVAL_MS`.
 
-### Rester connecté 24h/24
+### Connexion continue
 
-- Le bot écoute sur `process.env.PORT` et expose un serveur HTTP : Render peut donc l'héberger comme **Web Service**.
-- Le plan gratuit de Render met une instance en veille après **15 min sans trafic entrant**. Le bot s'auto-ping donc sur `RENDER_EXTERNAL_URL/healthz` toutes les **10 min** (`KEEPALIVE_INTERVAL_MS`), ce qui compte comme trafic entrant et le garde éveillé.
-- Pour un « always on » garanti sans dépendre du ping : passe le service en plan payant **Starter** dans Render (Settings → Instance Type). Sinon le plan gratuit suffit pour du 24/7 avec le keepalive.
-- Le bot se reconnecte tout seul à Discord (discord.js) et gère proprement `SIGTERM`/`SIGINT`.
+- Reconnexion automatique du client principal en cas d'échec de login (backoff jusqu'à 60 s) et des clients acheteurs (shard reconnect géré par discord.js, session invalidée marquée en erreur).
+- Ping HTTP interne toutes les 4 min vers `KEEPALIVE_URL` / `RENDER_EXTERNAL_URL` + `/healthz` pour garder l'instance gratuite éveillée.
+- Workflow GitHub Actions `.github/workflows/keepalive.yml` : ping externe toutes les 10 min vers `/healthz`.
 
-## 🔐 Sécurité
+## API HTTP
 
-- `config.json` et `data/` sont dans `.gitignore` : le token n'est **jamais** poussé sur GitHub.
-- Si le token a été partagé publiquement (chat, capture, etc.), régénère-le dans le Discord Developer Portal → Bot → Reset Token, puis mets-le à jour dans Render (Environment) et dans `config.json`.
+- `GET /` : dashboard Supermacy.
+- `GET /api/status` : état complet en JSON (bot, commandes, usage, bots hébergés, activité, connexion, keepalive) sans aucun token.
+- `GET /healthz` : `ok` si le bot principal est connecté, `starting` sinon.
+- `GET /emojis/<nom>.png|.gif` : emojis custom servis localement pour le dashboard.
 
-## 🗂️ Structure
+## Emojis custom
 
-```
-index.js                  Cœur du bot : client Discord, commandes, interactions, dashboard HTTP, keepalive
-commands/index.js         Registre des 500 commandes (doublons interdits)
-commands/_ui.js           Embeds Supermacy, menu d'aide, sondages interactifs
-commands/_util.js         Helpers partagés (couleurs, temps, résolveurs)
-commands/text.js         120 commandes texte / encodage / hash
-commands/math.js         100 commandes maths / conversions
-commands/fun.js          85 commandes fun / jeux / sondages
-commands/utility.js      80 commandes utilitaires (dont help)
-commands/moderation.js   41 commandes de modération
-commands/roles.js        37 commandes rôles / salons / threads / emojis
-commands/economy.js      37 commandes d'économie (persistance data/economy.json)
-commands/misc.js         Module réserve (0 commande, garde le total à 500)
-lib/dashboard.html       Dashboard web live (thème sombre, néon)
-lib/avatar.png           Avatar du bot
-emojis/                  472 emojis (PNG/GIF) issus de 26 packs emoji.gg + _manifest.json
-render.yaml              Blueprint Render
-config.example.json      Modèle de configuration
-```
-
-## 🎨 Collection d'emojis (emoji.gg)
-
-Le dossier `emojis/` contient **472 emojis** (374 PNG, 98 GIF, ~22 Mo) choisis pour un serveur/bot Discord, issus de 26 packs de [emoji.gg/packs](https://emoji.gg/packs/) :
-
-- **Utilitaires & rôles** : Crimson / Blurple / Silver / Gold / White Utility Icons, discord server utility, All Discord Needs, BASIC ESSENTIALS, Rose Server Utility Icons
-- **Modération / staff / admin** : Moderation members boosts, Discord Admin Staff Roles, Staff Pack, Developer & Staff Wrench, Pastel Staff/Mod Shield, Moderation, Color Shields, Pastel Owner Crown
-- **Badges & vérifiés** : Minimal Verified Checkmark, Colorful Verified Badge
-- **Flèches & onboarding** : Arrow Collection, For Your Discord Onboarding, Discord Welcome Decorations, Channel Emojis
-- **Bots & messagerie** : Clyde Pack, discord bot, discord bot pack, Messaging
-- **Réactions & fun** : Golden Chat Reactions, Cute Love Reactions, Animated Heart Emojis, Toshi Animated Reactions, Animated Cosmic Icons
-
-`emojis/_manifest.json` liste chaque fichier avec son nom, son pack d'origine et son URL source.
+Les emojis du bot et du dashboard sont des emojis personnalisés emoji.gg, centralisés dans `commands/_emojis.js` (identifiants d'application emojis) et servis par la route `/emojis/` depuis le dossier `emojis/`. Aucun emoji Unicode dans le bot ni dans le dashboard.

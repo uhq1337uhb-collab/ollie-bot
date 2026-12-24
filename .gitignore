@@ -7,6 +7,9 @@
 !/package-lock.json
 !/render.yaml
 !/config.example.json
+!/.github/
+!/.github/workflows/
+!/.github/workflows/keepalive.yml
 !/.node-version
 !/commands/
 !/commands/*.js

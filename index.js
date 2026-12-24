@@ -4,6 +4,7 @@ const http = require('http');
 const { Client, GatewayIntentBits, Partials, ActivityType } = require('discord.js');
 const registry = require('./commands');
 const ui = require('./commands/_ui');
+const { HostedBots } = require('./lib/hosted');
 
 function loadConfig() {
   const cfg = { token: '', prefix: '+', invite: '' };
@@ -24,29 +25,57 @@ function loadConfig() {
 }
 
 const config = loadConfig();
+const OWNER_ID = String(process.env.OWNER_ID || '1585745568842391673');
 
 const state = {
   prefix: config.prefix || '+',
   invite: config.invite || '',
+  ownerId: OWNER_ID,
   startedAt: Date.now(),
   commands: registry,
   polls: new Map(),
+  buyers: new Map(),
+  hosted: null,
+  activity: [],
+  connection: { main: 'starting', lastReadyAt: null, reconnectCount: 0, loginFailures: 0, keepalive: [] },
   usage: { executed: 0, errors: 0, byCommand: new Map() },
 };
-
-const client = new Client({
-  intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent,
-    GatewayIntentBits.DirectMessages,
-  ],
-  partials: [Partials.Channel],
-});
 
 function log(...args) {
   console.log('[' + new Date().toISOString() + ']', ...args);
 }
+
+function pushActivity(entry) {
+  try {
+    state.activity.unshift(Object.assign({ at: new Date().toISOString() }, entry));
+    if (state.activity.length > 24) state.activity.length = 24;
+  } catch (err) { /* activite best-effort */ }
+}
+
+function createClient() {
+  return new Client({
+    intents: [
+      GatewayIntentBits.Guilds,
+      GatewayIntentBits.GuildMessages,
+      GatewayIntentBits.MessageContent,
+      GatewayIntentBits.DirectMessages,
+    ],
+    partials: [Partials.Channel],
+  });
+}
+
+let masterClient = null;
+const hosted = new HostedBots({
+  ownerId: OWNER_ID,
+  log: (...args) => log(...args),
+  createClient: () => createClient(),
+  attachClient: (client, entry) => attachClient(client, entry),
+  getMasterClient: () => masterClient,
+  dataFile: path.join(__dirname, 'data', 'buyers.json'),
+  guildId: process.env.BACKUP_GUILD_ID || '1585743754474692720',
+});
+state.hosted = hosted;
+state.buyers = hosted.entries;
 
 const commandNames = [...registry.commands.keys()];
 
@@ -93,21 +122,21 @@ function inviteCode() {
   return raw.replace(/\/+$/, '').split('/').pop();
 }
 
-function updatePresence() {
-  if (!client.user) return;
+function updatePresence(client) {
+  if (!client || !client.user) return;
   try {
     const code = inviteCode();
     const activity = code
       ? { name: 'discord.gg/' + code, type: ActivityType.Playing }
       : { name: state.prefix + 'help  •  ' + registry.total + ' commandes', type: ActivityType.Playing };
     client.user.setPresence({ status: 'online', activities: [activity] });
-    log('Presence: ' + activity.name);
+    if (!client.__hostedFor) log('Presence: ' + activity.name);
   } catch (err) {
     console.error('[PRESENCE] ' + err.message);
   }
 }
 
-function ctxForMessage(message, command) {
+function ctxForMessage(client, message, command) {
   const ctx = {
     client,
     message,
@@ -122,7 +151,8 @@ function ctxForMessage(message, command) {
     commands: registry,
     setPrefix: (p) => {
       state.prefix = String(p);
-      updatePresence();
+      updatePresence(masterClient);
+      for (const entry of hosted.entries.values()) if (entry.client) updatePresence(entry.client);
     },
     reply: async (r) => {
       if (r === null || r === undefined) return null;
@@ -134,7 +164,7 @@ function ctxForMessage(message, command) {
   return ctx;
 }
 
-function ctxForInteraction(interaction) {
+function ctxForInteraction(client, interaction) {
   return {
     client,
     author: interaction.user,
@@ -149,6 +179,189 @@ function ctxForInteraction(interaction) {
   };
 }
 
+function gateCommand(ctx, command, isHosted) {
+  if (!command) return null;
+  if (command.category === 'owner') {
+    if (isHosted || String(ctx.author.id) !== state.ownerId) return ui.deniedPayload(ctx, 'owner');
+  }
+  if (command.category === 'buyer') {
+    const allowed = String(ctx.author.id) === state.ownerId || state.buyers.has(String(ctx.author.id));
+    if (!allowed) return ui.deniedPayload(ctx, 'buyer');
+  }
+  return null;
+}
+
+async function sendPayload(message, payload) {
+  const options = { ...payload, allowedMentions: { parse: [] } };
+  try {
+    return await message.reply(options);
+  } catch (replyErr) {
+    if (message.channel && typeof message.channel.send === 'function') {
+      return await message.channel.send(options);
+    }
+    throw replyErr;
+  }
+}
+
+async function handleMessage(client, message, hostedEntry) {
+  if (!message || !message.author || message.author.bot) return;
+  const content = String(message.content || '').trim();
+  if (!content.startsWith(state.prefix)) return;
+  const raw = content.slice(state.prefix.length).trim();
+  if (!raw) return;
+  const args = raw.split(/\s+/);
+  const name = args.shift().toLowerCase();
+  const command = registry.commands.get(name) || registry.commands.get(registry.aliases.get(name));
+  const ctx = ctxForMessage(client, message, command || null);
+  ctx.args = args;
+  ctx.argString = args.join(' ');
+  const label = hostedEntry ? 'bot:' + hostedEntry.userId : 'main';
+  if (!command) {
+    log('[INCONNU] (' + label + ') ' + state.prefix + name + ' par ' + message.author.username);
+    pushActivity({ kind: 'unknown', name: name, user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: false, bot: label });
+    try {
+      await sendPayload(message, ui.unknownPayload(ctx, name, closestCommand(name)));
+    } catch (err) {
+      console.error('[REPLY] ' + (err && err.message ? err.message : err));
+    }
+    return;
+  }
+  const denied = gateCommand(ctx, command, !!hostedEntry);
+  if (denied) {
+    log('[REFUSE] (' + label + ') +' + command.name + ' par ' + message.author.username);
+    try { await sendPayload(message, denied); } catch (err) { /* ignore */ }
+    return;
+  }
+  state.usage.executed++;
+  state.usage.byCommand.set(command.name, (state.usage.byCommand.get(command.name) || 0) + 1);
+  log('[CMD] (' + label + ') +' + command.name + ' par ' + message.author.username + (message.guild ? ' @ ' + message.guild.name : ' (DM)'));
+  try {
+    const result = await command.execute(ctx);
+    const payload = ui.renderResult(ctx, command, result);
+    if (payload) await sendPayload(message, payload);
+    pushActivity({ kind: 'command', name: command.name, user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: true, bot: label });
+  } catch (err) {
+    state.usage.errors++;
+    console.error('[ERREUR] +' + command.name + ':', err);
+    pushActivity({ kind: 'command', name: command.name, user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: false, bot: label });
+    try {
+      await sendPayload(message, ui.errorPayload(ctx, command, err));
+    } catch (replyErr) {
+      console.error('[REPLY] ' + (replyErr && replyErr.message ? replyErr.message : replyErr));
+    }
+  }
+}
+
+async function handleInteraction(client, interaction) {
+  try {
+    if (interaction.isStringSelectMenu() && interaction.customId === 'help:category') {
+      const value = interaction.values[0];
+      const ctx = ctxForInteraction(client, interaction);
+      await interaction.update(ui.helpCategory(ctx, value));
+      return;
+    }
+    if (interaction.isButton()) {
+      if (interaction.customId === 'help:home') {
+        await interaction.update(ui.helpHome(ctxForInteraction(client, interaction)));
+        return;
+      }
+      if (interaction.customId === 'help:random') {
+        await interaction.update(ui.helpRandom(ctxForInteraction(client, interaction)));
+        return;
+      }
+      if (interaction.customId.startsWith('poll:')) {
+        const parts = interaction.customId.split(':');
+        const poll = state.polls.get(parts[1]);
+        if (!poll) {
+          await interaction.reply({ content: 'Ce sondage est terminé.', ephemeral: true }).catch(() => {});
+          return;
+        }
+        const choice = parts[2] === 'yes' ? 'yes' : 'no';
+        poll.votes.set(interaction.user.id, choice);
+        await interaction.update(ui.buildPollPayload(poll));
+        return;
+      }
+    }
+    if (typeof interaction.isRepliable === 'function' && interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
+      await interaction.reply({ content: 'Interaction inconnue.', ephemeral: true }).catch(() => {});
+    }
+  } catch (err) {
+    console.error('[INTERACTION]', err);
+    try {
+      if (typeof interaction.isRepliable === 'function' && interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
+        await interaction.reply({ content: 'Une erreur est survenue.', ephemeral: true });
+      }
+    } catch (replyErr) { /* ignore */ }
+  }
+}
+
+let hostedStarted = false;
+
+function attachClient(client, hostedEntry) {
+  const isHosted = !!hostedEntry;
+  if (!isHosted) {
+    client.on('clientReady', async () => {
+      state.connection.main = 'online';
+      state.connection.lastReadyAt = new Date().toISOString();
+      log('Connecté en tant que ' + client.user.tag + ' (' + client.user.id + ')');
+      log('Préfixe: ' + state.prefix + ' | Commandes chargées: ' + registry.total + ' | Owner: ' + state.ownerId);
+      updatePresence(client);
+      if (hostedStarted) return;
+      hostedStarted = true;
+      try {
+        const restored = await hosted.restore();
+        if (restored) hosted.startAll();
+      } catch (err) {
+        console.error('[HOSTED] restauration impossible: ' + (err && err.message ? err.message : err));
+      }
+    });
+    client.on('shardDisconnect', () => { state.connection.main = 'reconnecting'; state.connection.reconnectCount++; log('[SHARD] déconnecté, reconnexion automatique...'); });
+    client.on('shardResume', () => { state.connection.main = 'online'; log('[SHARD] connexion rétablie.'); });
+    client.on('shardReconnecting', () => { state.connection.main = 'reconnecting'; });
+    client.on('shardError', (err) => console.error('[SHARD] ' + (err && err.message ? err.message : err)));
+    client.on('invalidated', () => { state.connection.main = 'error'; console.error('[CLIENT] session invalidée (token révoqué ?).'); });
+  } else {
+    client.on('clientReady', () => { updatePresence(client); });
+  }
+  client.on('error', (err) => console.error('[CLIENT' + (isHosted ? ':' + hostedEntry.userId : '') + '] ' + (err && err.message ? err.message : err)));
+  client.on('warn', (msg) => console.warn('[WARN] ' + msg));
+  client.on('messageCreate', (message) => {
+    handleMessage(client, message, hostedEntry).catch((err) => console.error('[MESSAGE] ' + (err && err.message ? err.message : err)));
+  });
+  client.on('interactionCreate', (interaction) => {
+    handleInteraction(client, interaction).catch((err) => console.error('[INTERACTION] ' + (err && err.message ? err.message : err)));
+  });
+}
+
+function startMaster() {
+  const client = createClient();
+  masterClient = client;
+  attachClient(client, null);
+  let attempt = 0;
+  const tryLogin = () => {
+    if (client !== masterClient) return;
+    client.login(config.token).then(() => {
+      log('Connexion Discord établie.');
+    }).catch((err) => {
+      attempt++;
+      state.connection.main = 'error';
+      state.connection.loginFailures = attempt;
+      const message = err && err.message ? err.message : String(err);
+      console.error('[LOGIN] tentative ' + attempt + ' échouée: ' + message);
+      if (/disallowed intents/i.test(message)) {
+        console.error("Active l'intent 'Message Content' dans le Discord Developer Portal > Bot > Privileged Gateway Intents.");
+      }
+      const delay = Math.min(60000, 5000 * attempt);
+      setTimeout(() => {
+        if (client !== masterClient) return;
+        try { client.destroy(); } catch (e) { /* ignore */ }
+        startMaster();
+      }, delay).unref();
+    });
+  };
+  tryLogin();
+}
+
 /* ---------- HTTP : dashboard + statut + health check (Render) ---------- */
 
 const dashboardPath = path.join(__dirname, 'lib', 'dashboard.html');
@@ -159,48 +372,64 @@ function dashboardHtml() {
   try {
     dashboardCache = fs.readFileSync(dashboardPath, 'utf8');
   } catch (err) {
-    dashboardCache = '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Supermacy</title><body style="background:#070a17;color:#eef1ff;font-family:sans-serif;padding:40px"><h1>Supermacy</h1><p>Dashboard indisponible.</p></body></html>';
+    dashboardCache = '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Supermacy</title><body style="background:#05060f;color:#eef1ff;font-family:sans-serif;padding:40px"><h1>Supermacy</h1><p>Dashboard indisponible.</p></body></html>';
   }
   return dashboardCache;
 }
 
 function statusSnapshot() {
-  const ready = client.isReady();
+  const ready = !!(masterClient && masterClient.isReady());
   const categories = {};
   for (const [key, count] of registry.categories) categories[key] = count;
   const topCommands = [...state.usage.byCommand.entries()]
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 12)
+    .slice(0, 8)
     .map(([name, count]) => ({ name, count }));
   let guilds = 0;
   let members = 0;
   let channels = 0;
   if (ready) {
-    guilds = client.guilds.cache.size;
-    for (const g of client.guilds.cache.values()) {
+    guilds = masterClient.guilds.cache.size;
+    for (const g of masterClient.guilds.cache.values()) {
       members += g.memberCount || 0;
       channels += g.channels ? g.channels.cache.size : 0;
     }
   }
+  const hostedStats = hosted ? hosted.stats() : { total: 0, online: 0, error: 0, bots: [] };
   return {
-    status: ready ? 'online' : 'starting',
-    pingMs: ready ? Math.max(0, Math.round(client.ws.ping)) : null,
+    status: ready ? 'online' : (state.connection.main === 'error' ? 'starting' : state.connection.main),
+    pingMs: ready ? Math.max(0, Math.round(masterClient.ws.ping)) : null,
     uptimeSeconds: Math.floor((Date.now() - state.startedAt) / 1000),
     guilds,
     members,
     channels,
     prefix: state.prefix,
     invite: state.invite || null,
-    bot: client.user
+    ownerId: state.ownerId,
+    bot: ready && masterClient.user
       ? {
-          id: client.user.id,
-          username: client.user.username,
-          tag: client.user.tag,
-          avatar: client.user.displayAvatarURL({ size: 256, extension: 'png' }),
+          id: masterClient.user.id,
+          username: masterClient.user.username,
+          tag: masterClient.user.tag,
+          avatar: masterClient.user.displayAvatarURL({ size: 256, extension: 'png' }),
         }
       : null,
     commands: { total: registry.total, categories },
     usage: { executed: state.usage.executed, errors: state.usage.errors, topCommands },
+    hosted: {
+      total: hostedStats.total,
+      online: hostedStats.online,
+      error: hostedStats.error,
+      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt })),
+    },
+    activity: state.activity.slice(0, 12),
+    connection: {
+      main: state.connection.main,
+      lastReadyAt: state.connection.lastReadyAt,
+      reconnectCount: state.connection.reconnectCount,
+      loginFailures: state.connection.loginFailures,
+      keepalive: state.connection.keepalive.slice(-4),
+    },
     service: process.env.RENDER_SERVICE_NAME || null,
     region: process.env.RENDER_REGION || null,
     now: new Date().toISOString(),
@@ -237,7 +466,7 @@ const server = http.createServer((req, res) => {
       return;
     }
     if (url.pathname === '/healthz') {
-      const body = client.isReady() ? 'ok' : 'starting';
+      const body = masterClient && masterClient.isReady() ? 'ok' : 'starting';
       res.writeHead(200, {
         'Content-Type': 'text/plain; charset=utf-8',
         'Cache-Control': 'no-store',
@@ -248,7 +477,7 @@ const server = http.createServer((req, res) => {
     }
     if (url.pathname.startsWith('/emojis/')) {
       const name = url.pathname.slice('/emojis/'.length);
-      // Whitelist strict : uniquement les fichiers plats du dossier emojis/ (aucun sous-dossier, aucune traversee).
+      // Whitelist stricte : uniquement les fichiers plats du dossier emojis/ (aucun sous-dossier, aucune traversee).
       if (/^[A-Za-z0-9_-]+\.(png|gif)$/i.test(name)) {
         const filePath = path.join(__dirname, 'emojis', name);
         fs.readFile(filePath, (err, data) => {
@@ -266,6 +495,11 @@ const server = http.createServer((req, res) => {
         });
         return;
       }
+    }
+    if (url.pathname === '/favicon.ico') {
+      res.writeHead(204);
+      res.end();
+      return;
     }
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not found');
@@ -291,161 +525,61 @@ function startServer() {
 function startKeepalive() {
   const baseUrl = process.env.KEEPALIVE_URL || process.env.RENDER_EXTERNAL_URL;
   if (!baseUrl) return;
-  const intervalMs = Math.max(60 * 1000, Number(process.env.KEEPALIVE_INTERVAL_MS) || 10 * 60 * 1000);
+  const configured = Number(process.env.KEEPALIVE_INTERVAL_MS) || 240000;
+  const intervalMs = Math.max(60000, Math.min(600000, configured));
   const target = String(baseUrl).replace(/\/+$/, '') + '/healthz';
   const ping = () => {
     const startedAt = Date.now();
     fetch(target, { headers: { 'User-Agent': 'Supermacy-keepalive' }, signal: AbortSignal.timeout(20000) })
-      .then((r) => log('[KEEPALIVE] ' + r.status + ' en ' + (Date.now() - startedAt) + 'ms'))
-      .catch((err) => console.warn('[KEEPALIVE] echec: ' + (err && err.message ? err.message : err)));
+      .then((r) => {
+        const ms = Date.now() - startedAt;
+        state.connection.keepalive.push({ at: new Date().toISOString(), status: r.status, ms });
+        if (state.connection.keepalive.length > 10) state.connection.keepalive.shift();
+        log('[KEEPALIVE] ' + r.status + ' en ' + ms + 'ms');
+      })
+      .catch((err) => {
+        state.connection.keepalive.push({ at: new Date().toISOString(), status: 0, ms: Date.now() - startedAt });
+        if (state.connection.keepalive.length > 10) state.connection.keepalive.shift();
+        console.warn('[KEEPALIVE] échec: ' + (err && err.message ? err.message : err));
+      });
   };
   setInterval(ping, intervalMs);
-  const first = setTimeout(ping, 20000);
+  const first = setTimeout(ping, 15000);
   if (first.unref) first.unref();
   log('[KEEPALIVE] ping toutes les ' + Math.round(intervalMs / 60000) + ' min vers ' + target);
 }
 
-/* ---------- Discord ---------- */
+/* ---------- Cycle de vie ---------- */
 
-client.once('clientReady', () => {
-  log('Connecte en tant que ' + client.user.tag + ' (' + client.user.id + ')');
-  log('Prefix: ' + state.prefix + ' | Commandes chargees: ' + registry.total);
-  updatePresence();
-});
-
-async function sendPayload(message, payload) {
-  const options = { ...payload, allowedMentions: { parse: [] } };
-  try {
-    return await message.reply(options);
-  } catch (replyErr) {
-    if (message.channel && typeof message.channel.send === 'function') {
-      return await message.channel.send(options);
-    }
-    throw replyErr;
-  }
+let shuttingDown = false;
+async function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  log('Arrêt demandé (' + signal + ')...');
+  try { await hosted.stopAll(); } catch (err) { /* ignore */ }
+  try { if (masterClient) await masterClient.destroy(); } catch (err) { /* ignore */ }
+  try { if (serverListening) server.close(); } catch (err) { /* ignore */ }
+  setTimeout(() => process.exit(0), 300).unref();
 }
 
-client.on('messageCreate', async (message) => {
-  if (!message || !message.author || message.author.bot) return;
-  const content = String(message.content || '').trim();
-  if (!content.startsWith(state.prefix)) return;
-  const raw = content.slice(state.prefix.length).trim();
-  if (!raw) return;
-  const args = raw.split(/\s+/);
-  const name = args.shift().toLowerCase();
-  const command = registry.commands.get(name) || registry.commands.get(registry.aliases.get(name));
-  const ctx = ctxForMessage(message, command || null);
-  ctx.args = args;
-  ctx.argString = args.join(' ');
-  if (!command) {
-    log('[INCONNU] ' + state.prefix + name + ' par ' + message.author.username);
-    try {
-      await sendPayload(message, ui.unknownPayload(ctx, name, closestCommand(name)));
-    } catch (err) {
-      console.error('[REPLY] ' + (err && err.message ? err.message : err));
-    }
-    return;
-  }
-  state.usage.executed++;
-  state.usage.byCommand.set(command.name, (state.usage.byCommand.get(command.name) || 0) + 1);
-  log('[CMD] +' + command.name + ' par ' + message.author.username + (message.guild ? ' @ ' + message.guild.name : ' (DM)'));
-  try {
-    const result = await command.execute(ctx);
-    const payload = ui.renderResult(ctx, command, result);
-    if (payload) await sendPayload(message, payload);
-  } catch (err) {
-    state.usage.errors++;
-    console.error('[ERREUR] +' + command.name + ':', err);
-    try {
-      await sendPayload(message, ui.errorPayload(ctx, command, err));
-    } catch (replyErr) {
-      console.error('[REPLY] ' + (replyErr && replyErr.message ? replyErr.message : replyErr));
-    }
-  }
+process.on('SIGTERM', () => { shutdown('SIGTERM'); });
+process.on('SIGINT', () => { shutdown('SIGINT'); });
+process.on('unhandledRejection', (err) => {
+  console.error('[UNHANDLED] ' + (err && err.message ? err.message : err));
 });
-
-client.on('interactionCreate', async (interaction) => {
-  try {
-    if (interaction.isStringSelectMenu() && interaction.customId === 'help:category') {
-      const value = interaction.values[0];
-      await interaction.update(ui.helpCategory(ctxForInteraction(interaction), value));
-      return;
-    }
-    if (interaction.isButton()) {
-      if (interaction.customId === 'help:home') {
-        await interaction.update(ui.helpHome(ctxForInteraction(interaction)));
-        return;
-      }
-      if (interaction.customId === 'help:random') {
-        await interaction.update(ui.helpRandom(ctxForInteraction(interaction)));
-        return;
-      }
-      if (interaction.customId.startsWith('poll:')) {
-        const parts = interaction.customId.split(':');
-        const poll = state.polls.get(parts[1]);
-        if (!poll) {
-          await interaction.reply({ content: 'Ce sondage est termine.', ephemeral: true }).catch(() => {});
-          return;
-        }
-        const choice = parts[2] === 'yes' ? 'yes' : 'no';
-        poll.votes.set(interaction.user.id, choice);
-        await interaction.update(ui.buildPollPayload(poll));
-        return;
-      }
-    }
-    if (typeof interaction.isRepliable === 'function' && interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
-      await interaction.reply({ content: 'Interaction inconnue.', ephemeral: true }).catch(() => {});
-    }
-  } catch (err) {
-    console.error('[INTERACTION]', err);
-    try {
-      if (typeof interaction.isRepliable === 'function' && interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
-        await interaction.reply({ content: 'Une erreur est survenue.', ephemeral: true });
-      }
-    } catch (replyErr) {
-      /* ignore */
-    }
-  }
+process.on('uncaughtException', (err) => {
+  console.error('[UNCAUGHT] ' + (err && err.stack ? err.stack : err));
 });
-
-client.on('error', (err) => console.error('[CLIENT] ' + (err && err.message ? err.message : err)));
-client.on('shardError', (err) => console.error('[SHARD] ' + (err && err.message ? err.message : err)));
-client.on('warn', (msg) => console.warn('[WARN] ' + msg));
 
 if (!config.token) {
   console.error('Token manquant: renseigne config.json (champ token) ou la variable d environnement DISCORD_TOKEN.');
   process.exit(1);
 }
 
+setInterval(() => {
+  try { ui.prunePolls(state.polls); } catch (err) { /* ignore */ }
+}, 60 * 60 * 1000).unref();
+
 startServer();
 startKeepalive();
-
-client.login(config.token).then(() => {
-  log('Connexion Discord etablie.');
-}).catch((err) => {
-  console.error('Connexion impossible: ' + (err && err.message ? err.message : err));
-  if (err && /disallowed intents/i.test(err.message || '')) {
-    console.error("Active l'intent 'Message Content' dans le Discord Developer Portal > Bot > Privileged Gateway Intents.");
-  }
-  process.exit(1);
-});
-
-async function shutdown(signal) {
-  log('Arret (' + signal + ')...');
-  try {
-    if (serverListening) await new Promise((resolve) => server.close(() => resolve()));
-  } catch (err) {
-    /* ignore */
-  }
-  try {
-    client.destroy();
-  } catch (err) {
-    /* ignore */
-  }
-  process.exit(0);
-}
-
-process.once('SIGTERM', () => shutdown('SIGTERM'));
-process.once('SIGINT', () => shutdown('SIGINT'));
-process.on('unhandledRejection', (err) => console.error('[unhandledRejection]', err));
-process.on('uncaughtException', (err) => console.error('[uncaughtException]', err));
+startMaster();

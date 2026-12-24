@@ -277,19 +277,9 @@ module.exports = (api) => {
     return { embed: { title, description, color: COLORS.purple } };
   });
 
-  U('guild-id', 'Affiche l ID du serveur', ctx => ctx.guild ? ctx.guild.id : needGuild(ctx));
-
   U('user-id', 'Affiche l ID d un utilisateur', async ctx => {
     const user = await resolveUser(ctx);
     return user ? user.id : 'Utilisateur introuvable.';
-  });
-
-  U('channel-id', 'Affiche l ID du salon', ctx => ctx.channel ? ctx.channel.id : 'Inconnu.');
-
-  U('role-id', 'Affiche l ID d un role', ctx => {
-    if (!ctx.guild) return needGuild(ctx);
-    const role = resolveRole(ctx, ctx.args[0]);
-    return role ? role.id : miss('role-id <nom du role>');
   });
 
   U('snowflake-time', 'Date de creation d un ID Discord (snowflake)', ctx => {
@@ -346,18 +336,6 @@ module.exports = (api) => {
   U('user-created', 'Date de creation du compte utilisateur', async ctx => {
     const user = await resolveUser(ctx);
     return user ? new Date(user.createdTimestamp).toISOString() : 'Utilisateur introuvable.';
-  });
-
-  U('channel-created', 'Date de creation du salon', ctx => {
-    if (!ctx.guild) return needGuild(ctx);
-    const ch = resolveChannel(ctx, ctx.args[0]);
-    return ch ? new Date(ch.createdTimestamp).toISOString() : 'Salon introuvable.';
-  });
-
-  U('role-created', 'Date de creation d un role', ctx => {
-    if (!ctx.guild) return needGuild(ctx);
-    const role = resolveRole(ctx, ctx.args[0]);
-    return role ? new Date(role.createdTimestamp).toISOString() : miss('role-created <nom du role>');
   });
 
   U('boost-count', 'Nombre de boosts du serveur', ctx => ctx.guild ? String(ctx.guild.premiumSubscriptionCount || 0) : needGuild(ctx));

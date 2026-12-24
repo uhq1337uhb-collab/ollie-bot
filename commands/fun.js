@@ -264,11 +264,6 @@ module.exports = (api) => {
     if (!ctx.args[0]) return miss('roll <XdY[+Z]>');
     return rollDice(ctx.args[0]) || 'Format invalide. Exemple: 2d20+3 (1-100 des, 2-1000000 faces).';
   });
-  F('roll-2d6', 'Lance 2 des a 6 faces', () => rollDice('2d6'));
-  F('roll-3d6', 'Lance 3 des a 6 faces', () => rollDice('3d6'));
-  F('roll-4d6', 'Lance 4 des a 6 faces', () => rollDice('4d6'));
-  F('roll-5d6', 'Lance 5 des a 6 faces', () => rollDice('5d6'));
-  F('roll-6d6', 'Lance 6 des a 6 faces', () => rollDice('6d6'));
   F('roll-2d20', 'Lance 2 des a 20 faces', () => rollDice('2d20'));
   F('flip3', 'Lance 3 pieces', () => Array.from({ length: 3 }, () => pick(['Pile', 'Face'])).join(', '));
   F('flip5', 'Lance 5 pieces', () => Array.from({ length: 5 }, () => pick(['Pile', 'Face'])).join(', '));
