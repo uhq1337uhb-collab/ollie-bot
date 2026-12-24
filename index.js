@@ -648,13 +648,14 @@ function statusSnapshot() {
         }
       : null,
     commands: { total: registry.total, categories, byCategory: sortedByCategory() },
+    emojis: ready && masterClient && masterClient.__emojiSync ? masterClient.__emojiSync : null,
     usage: { executed: state.usage.executed, errors: state.usage.errors, topCommands },
     hosted: {
       total: hostedStats.total,
       online: hostedStats.online,
       error: hostedStats.error,
       expired: hostedStats.expired || 0,
-      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt, expiresAt: b.expiresAt || null, expired: !!b.expired })),
+      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt, expiresAt: b.expiresAt || null, expired: !!b.expired, emojiSync: b.emojiSync || null })),
     },
     security: {
       antiraid: {
