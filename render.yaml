@@ -15,5 +15,7 @@ services:
         sync: false
       - key: PREFIX
         value: +
+      - key: DISCORD_INVITE
+        value: https://discord.gg/7JxEv6mfKc
       - key: KEEPALIVE_INTERVAL_MS
         value: "600000"

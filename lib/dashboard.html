@@ -91,6 +91,9 @@
     text-decoration: none; box-shadow: 0 14px 34px rgba(124, 92, 255, 0.35); transition: transform 0.2s ease, filter 0.2s ease;
   }
   .cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cta-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+  .cta-ghost:hover { background: rgba(255, 255, 255, 0.1); }
   .orb-card { display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
   .orb-card::before {
     content: ''; position: absolute; inset: -40% -20% auto auto; width: 260px; height: 260px; border-radius: 50%;
@@ -184,6 +187,7 @@
       </div>
       <div class="hero-actions">
         <a class="cta" id="invite-link" href="#" target="_blank" rel="noopener">✨ Ajouter OLLIE à ton serveur</a>
+        <a class="cta cta-ghost" id="server-link" href="#" target="_blank" rel="noopener" style="display:none">💬 Rejoindre le serveur Discord</a>
       </div>
     </div>
     <div class="card orb-card">
@@ -302,6 +306,16 @@
     if (data.bot && data.bot.id) {
       var invite = $('invite-link');
       if (invite) invite.href = 'https://discord.com/api/oauth2/authorize?client_id=' + data.bot.id + '&permissions=8&scope=bot%20applications.commands';
+    }
+    var srv = $('server-link');
+    if (srv) {
+      if (data.invite) {
+        var inv = String(data.invite);
+        srv.href = /^https?:\/\//i.test(inv) ? inv : 'https://' + inv.replace(/^\/+/, '');
+        srv.style.display = '';
+      } else {
+        srv.style.display = 'none';
+      }
     }
     renderTop(data.usage && data.usage.topCommands);
   }

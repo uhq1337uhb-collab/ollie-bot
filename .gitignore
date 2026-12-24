@@ -13,6 +13,10 @@
 !/lib/
 !/lib/dashboard.html
 !/lib/avatar.png
+!/emojis/
+!/emojis/*.png
+!/emojis/*.gif
+!/emojis/_manifest.json
 
 # Jamais de secrets ni de donnees locales dans git
 config.json

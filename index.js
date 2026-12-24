@@ -6,18 +6,20 @@ const registry = require('./commands');
 const ui = require('./commands/_ui');
 
 function loadConfig() {
-  const cfg = { token: '', prefix: '+' };
+  const cfg = { token: '', prefix: '+', invite: '' };
   try {
     const parsed = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
     if (parsed && typeof parsed === 'object') {
       if (typeof parsed.token === 'string' && parsed.token !== 'TON_TOKEN_ICI') cfg.token = parsed.token;
       if (typeof parsed.prefix === 'string' && parsed.prefix) cfg.prefix = parsed.prefix;
+      if (typeof parsed.invite === 'string' && parsed.invite) cfg.invite = parsed.invite;
     }
   } catch (err) {
     if (err && err.code !== 'ENOENT') console.error('config.json illisible, utilisation des variables d environnement.');
   }
   if (process.env.DISCORD_TOKEN) cfg.token = process.env.DISCORD_TOKEN;
   if (process.env.PREFIX) cfg.prefix = process.env.PREFIX;
+  if (process.env.DISCORD_INVITE) cfg.invite = process.env.DISCORD_INVITE;
   return cfg;
 }
 
@@ -25,6 +27,7 @@ const config = loadConfig();
 
 const state = {
   prefix: config.prefix || '+',
+  invite: config.invite || '',
   startedAt: Date.now(),
   commands: registry,
   polls: new Map(),
@@ -84,13 +87,21 @@ function closestCommand(name) {
   return best;
 }
 
+function inviteCode() {
+  const raw = String(state.invite || '').trim();
+  if (!raw) return '';
+  return raw.replace(/\/+$/, '').split('/').pop();
+}
+
 function updatePresence() {
   if (!client.user) return;
   try {
-    client.user.setPresence({
-      status: 'online',
-      activities: [{ name: state.prefix + 'help  •  ' + registry.total + ' commandes', type: ActivityType.Watching }],
-    });
+    const code = inviteCode();
+    const activity = code
+      ? { name: 'discord.gg/' + code, type: ActivityType.Playing }
+      : { name: state.prefix + 'help  •  ' + registry.total + ' commandes', type: ActivityType.Playing };
+    client.user.setPresence({ status: 'online', activities: [activity] });
+    log('Presence: ' + activity.name);
   } catch (err) {
     console.error('[PRESENCE] ' + err.message);
   }
@@ -179,6 +190,7 @@ function statusSnapshot() {
     members,
     channels,
     prefix: state.prefix,
+    invite: state.invite || null,
     bot: client.user
       ? {
           id: client.user.id,

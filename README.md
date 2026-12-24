@@ -10,7 +10,7 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **exactement 500 comma
 - **Sondages interactifs** : `+poll <question>` et `+quickpoll <question>` créent des sondages avec boutons cliquables et barre de progression en direct.
 - **Recherche & suggestions** : `+search-commands <mot>`, `+command-info`, `+random-command`, et si tu te trompes de commande le bot te propose la plus proche.
 - **Dashboard web live** (servi par le bot) : statut en ligne, latence, uptime, serveurs, membres, commandes exécutées, top commandes.
-- **Présence Discord** : « Regarde `+help • 500 commandes` ».
+- **Présence Discord** : affiche l'invitation du serveur Discord (`Joue à discord.gg/...`), configurable via `invite` dans `config.json` ou `DISCORD_INVITE`.
 - **24/7 sur Render** : serveur HTTP sur `$PORT`, health check `/healthz`, et ping automatique toutes les 10 min pour garder l'instance gratuite éveillée.
 
 ## 📂 Catégories (500 commandes)
@@ -36,8 +36,8 @@ npm.cmd start
 
 Le token se configure de deux façons (la variable d'environnement est prioritaire) :
 
-1. `config.json` : `{ "token": "TON_TOKEN", "prefix": "+" }`
-2. Variables d'environnement : `DISCORD_TOKEN` et `PREFIX`
+1. `config.json` : `{ "token": "TON_TOKEN", "prefix": "+", "invite": "https://discord.gg/ton-invitation" }`
+2. Variables d'environnement : `DISCORD_TOKEN`, `PREFIX` et `DISCORD_INVITE`
 
 Dashboard local : http://localhost:3000 (ou `PORT` si défini).
 
@@ -60,7 +60,7 @@ Le dépôt contient déjà `render.yaml` (Blueprint) et le code est prêt pour R
 - Service web Node (`plan: free`, région `frankfurt`).
 - Build : `npm ci --omit=dev` — démarrage : `node index.js`.
 - Health check Render : `/healthz`.
-- Variables : `DISCORD_TOKEN` (secret, à saisir dans Render), `PREFIX=+`, `NODE_VERSION=22.12.0`, `KEEPALIVE_INTERVAL_MS=600000`.
+- Variables : `DISCORD_TOKEN` (secret, à saisir dans Render), `PREFIX=+`, `DISCORD_INVITE=https://discord.gg/7JxEv6mfKc`, `NODE_VERSION=22.12.0`, `KEEPALIVE_INTERVAL_MS=600000`.
 
 ### Rester connecté 24h/24
 
@@ -91,6 +91,20 @@ commands/economy.js      37 commandes d'économie (persistance data/economy.json
 commands/misc.js         Module réserve (0 commande, garde le total à 500)
 lib/dashboard.html       Dashboard web live (thème sombre, néon)
 lib/avatar.png           Avatar du bot
+emojis/                  472 emojis (PNG/GIF) issus de 26 packs emoji.gg + _manifest.json
 render.yaml              Blueprint Render
 config.example.json      Modèle de configuration
 ```
+
+## 🎨 Collection d'emojis (emoji.gg)
+
+Le dossier `emojis/` contient **472 emojis** (374 PNG, 98 GIF, ~22 Mo) choisis pour un serveur/bot Discord, issus de 26 packs de [emoji.gg/packs](https://emoji.gg/packs/) :
+
+- **Utilitaires & rôles** : Crimson / Blurple / Silver / Gold / White Utility Icons, discord server utility, All Discord Needs, BASIC ESSENTIALS, Rose Server Utility Icons
+- **Modération / staff / admin** : Moderation members boosts, Discord Admin Staff Roles, Staff Pack, Developer & Staff Wrench, Pastel Staff/Mod Shield, Moderation, Color Shields, Pastel Owner Crown
+- **Badges & vérifiés** : Minimal Verified Checkmark, Colorful Verified Badge
+- **Flèches & onboarding** : Arrow Collection, For Your Discord Onboarding, Discord Welcome Decorations, Channel Emojis
+- **Bots & messagerie** : Clyde Pack, discord bot, discord bot pack, Messaging
+- **Réactions & fun** : Golden Chat Reactions, Cute Love Reactions, Animated Heart Emojis, Toshi Animated Reactions, Animated Cosmic Icons
+
+`emojis/_manifest.json` liste chaque fichier avec son nom, son pack d'origine et son URL source.

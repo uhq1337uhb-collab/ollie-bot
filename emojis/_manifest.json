@@ -1,0 +1,3968 @@
+{
+ "source": "https://emoji.gg/packs/",
+ "generatedAt": "2026-12-24T20:25:46.999Z",
+ "total": 472,
+ "totalBytes": 23514260,
+ "packs": [
+  {
+   "id": "90949",
+   "title": "Crimson Utility Icons Pack",
+   "url": "https://emoji.gg/pack/90949-crimson-utility-icons-pack",
+   "count": 30,
+   "folder": "emojis"
+  },
+  {
+   "id": "113359",
+   "title": "Blurple Utility Icons Pack",
+   "url": "https://emoji.gg/pack/113359-blurple-utility-icons-pack",
+   "count": 32,
+   "folder": "emojis"
+  },
+  {
+   "id": "677677",
+   "title": "discord server utility",
+   "url": "https://emoji.gg/pack/677677-discord-server-utility",
+   "count": 24,
+   "folder": "emojis"
+  },
+  {
+   "id": "567432",
+   "title": "Moderation, members, boosts",
+   "url": "https://emoji.gg/pack/567432-moderation-members-boosts",
+   "count": 6,
+   "folder": "emojis"
+  },
+  {
+   "id": "138113",
+   "title": "All Discord Needs",
+   "url": "https://emoji.gg/pack/138113-all-discord-needs",
+   "count": 14,
+   "folder": "emojis"
+  },
+  {
+   "id": "187769",
+   "title": "Staff Pack",
+   "url": "https://emoji.gg/pack/187769-staff-pack",
+   "count": 6,
+   "folder": "emojis"
+  },
+  {
+   "id": "28668",
+   "title": "Discord Admin Staff Roles",
+   "url": "https://emoji.gg/pack/28668-discord-admin-staff-roles",
+   "count": 19,
+   "folder": "emojis"
+  },
+  {
+   "id": "228026",
+   "title": "Minimal Verified Checkmark Role Icons",
+   "url": "https://emoji.gg/pack/228026-minimal-verified-checkmark-role-icons",
+   "count": 15,
+   "folder": "emojis"
+  },
+  {
+   "id": "348980",
+   "title": "Color Shields",
+   "url": "https://emoji.gg/pack/348980-color-shields",
+   "count": 13,
+   "folder": "emojis"
+  },
+  {
+   "id": "477166",
+   "title": "Pastel Staff/Mod Shield Role pack",
+   "url": "https://emoji.gg/pack/477166-pastel-staff-mod-shield-role-pack",
+   "count": 10,
+   "folder": "emojis"
+  },
+  {
+   "id": "501601",
+   "title": "Pastel Owner Crown Role Pack",
+   "url": "https://emoji.gg/pack/501601-pastel-owner-crown-role-pack",
+   "count": 11,
+   "folder": "emojis"
+  },
+  {
+   "id": "391443",
+   "title": "Developer and Staff Wrench Role Icons",
+   "url": "https://emoji.gg/pack/391443-developer-and-staff-wrench-role-icons",
+   "count": 15,
+   "folder": "emojis"
+  },
+  {
+   "id": "13238",
+   "title": "Arrow Collection",
+   "url": "https://emoji.gg/pack/13238-arrow-collection",
+   "count": 22,
+   "folder": "emojis"
+  },
+  {
+   "id": "19526",
+   "title": "For Your Discord Onborading",
+   "url": "https://emoji.gg/pack/19526-for-your-discord-onborading",
+   "count": 14,
+   "folder": "emojis"
+  },
+  {
+   "id": "48250",
+   "title": "Discord Welcome Decorations Red Black",
+   "url": "https://emoji.gg/pack/48250-discord-welcome-decorations-red-black",
+   "count": 9,
+   "folder": "emojis"
+  },
+  {
+   "id": "64196",
+   "title": "Channel Emojis",
+   "url": "https://emoji.gg/pack/64196-channel-emojis",
+   "count": 25,
+   "folder": "emojis"
+  },
+  {
+   "id": "324083",
+   "title": "Clyde Pack",
+   "url": "https://emoji.gg/pack/324083-clyde-pack",
+   "count": 9,
+   "folder": "emojis"
+  },
+  {
+   "id": "610605",
+   "title": "discord bot",
+   "url": "https://emoji.gg/pack/610605-discord-bot",
+   "count": 30,
+   "folder": "emojis"
+  },
+  {
+   "id": "941876",
+   "title": "discord bot pack",
+   "url": "https://emoji.gg/pack/941876-discord-bot-pack",
+   "count": 20,
+   "folder": "emojis"
+  },
+  {
+   "id": "47896",
+   "title": "BASIC ESSENTIALS",
+   "url": "https://emoji.gg/pack/47896-basic-essentials",
+   "count": 32,
+   "folder": "emojis"
+  },
+  {
+   "id": "8010",
+   "title": "Messaging",
+   "url": "https://emoji.gg/pack/8010-messaging",
+   "count": 10,
+   "folder": "emojis"
+  },
+  {
+   "id": "342762",
+   "title": "Toshi Animated Reactions",
+   "url": "https://emoji.gg/pack/342762-toshi-animated-reactions",
+   "count": 16,
+   "folder": "emojis"
+  },
+  {
+   "id": "418010",
+   "title": "Golden Chat Reactions",
+   "url": "https://emoji.gg/pack/418010-golden-chat-reactions",
+   "count": 20,
+   "folder": "emojis"
+  },
+  {
+   "id": "635451",
+   "title": "Cute Love Reactions",
+   "url": "https://emoji.gg/pack/635451-cute-love-reactions",
+   "count": 29,
+   "folder": "emojis"
+  },
+  {
+   "id": "527266",
+   "title": "Animated Cosmic Icons",
+   "url": "https://emoji.gg/pack/527266-animated-cosmic-icons",
+   "count": 20,
+   "folder": "emojis"
+  },
+  {
+   "id": "703896",
+   "title": "Animated Heart Emojis",
+   "url": "https://emoji.gg/pack/703896-animated-heart-emojis",
+   "count": 21,
+   "folder": "emojis"
+  }
+ ],
+ "emojis": [
+  {
+   "file": "1star-rating-ids.png",
+   "name": "1star rating ids",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/454422-1star-rating-ids.png",
+   "bytes": 5706
+  },
+  {
+   "file": "2star-rating-ids.png",
+   "name": "2star rating ids",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/872219-2star-rating-ids.png",
+   "bytes": 5829
+  },
+  {
+   "file": "3star-rating-ids.png",
+   "name": "3star rating ids",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/356885-3star-rating-ids.png",
+   "bytes": 5623
+  },
+  {
+   "file": "4star-rating-ids.png",
+   "name": "4star rating ids",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/649339-4star-rating-ids.png",
+   "bytes": 5726
+  },
+  {
+   "file": "5star-rating-ids.png",
+   "name": "5star rating ids",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/263780-5star-rating-ids.png",
+   "bytes": 5550
+  },
+  {
+   "file": "67.png",
+   "name": "67",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/887343-67.png",
+   "bytes": 22065
+  },
+  {
+   "file": "8033_partnership.gif",
+   "name": "8033_partnership",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/8033_partnership.gif",
+   "bytes": 16279
+  },
+  {
+   "file": "9333_androidlogo.png",
+   "name": "9333_androidlogo",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/9333_AndroidLogo.png",
+   "bytes": 39331
+  },
+  {
+   "file": "activ.png",
+   "name": "activ",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/8373-activ.png",
+   "bytes": 1930
+  },
+  {
+   "file": "add.png",
+   "name": "add",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/90099-add.png",
+   "bytes": 49210
+  },
+  {
+   "file": "administrator.png",
+   "name": "administrator",
+   "pack": "Moderation, members, boosts",
+   "packId": "567432",
+   "source": "https://cdn3.emoji.gg/emojis/249892-administrator.png",
+   "bytes": 14485
+  },
+  {
+   "file": "androidlogo.png",
+   "name": "androidlogo",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/1958-androidlogo.png",
+   "bytes": 78915
+  },
+  {
+   "file": "animated-arrow-red.gif",
+   "name": "animated arrow red",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/73288-animated-arrow-red.gif",
+   "bytes": 117958
+  },
+  {
+   "file": "apple-touchid.png",
+   "name": "apple touchid",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/73057-apple-touchid.png",
+   "bytes": 4749
+  },
+  {
+   "file": "applelogo.png",
+   "name": "applelogo",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/2554-applelogo.png",
+   "bytes": 3750
+  },
+  {
+   "file": "approve.png",
+   "name": "approve",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/93444-approve.png",
+   "bytes": 18335
+  },
+  {
+   "file": "arctictitaniumwrench.png",
+   "name": "arctictitaniumwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/707656-arctictitaniumwrench.png",
+   "bytes": 3170
+  },
+  {
+   "file": "arrow-orange.png",
+   "name": "arrow orange",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/5795-arrow-orange.png",
+   "bytes": 5282
+  },
+  {
+   "file": "arrowblue-left.png",
+   "name": "arrowblue left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/9442-arrowblue-left.png",
+   "bytes": 5341
+  },
+  {
+   "file": "arrowblue.png",
+   "name": "arrowblue",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/9189-arrowblue.png",
+   "bytes": 5212
+  },
+  {
+   "file": "arrowblurple.png",
+   "name": "arrowblurple",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/6225-arrowblurple.png",
+   "bytes": 5224
+  },
+  {
+   "file": "arrowbrown-left.png",
+   "name": "arrowbrown left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/9895-arrowbrown-left.png",
+   "bytes": 4329
+  },
+  {
+   "file": "arrowbrown.png",
+   "name": "arrowbrown",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/7319-arrowbrown.png",
+   "bytes": 4321
+  },
+  {
+   "file": "arrowgreen-left.png",
+   "name": "arrowgreen left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/7126-arrowgreen-left.png",
+   "bytes": 4975
+  },
+  {
+   "file": "arrowgreen.png",
+   "name": "arrowgreen",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/4350-arrowgreen.png",
+   "bytes": 5147
+  },
+  {
+   "file": "arrowgrey-left.png",
+   "name": "arrowgrey left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/5231-arrowgrey-left.png",
+   "bytes": 4094
+  },
+  {
+   "file": "arrowgrey.png",
+   "name": "arrowgrey",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/4036-arrowgrey.png",
+   "bytes": 4221
+  },
+  {
+   "file": "arrowlight-grey-left.png",
+   "name": "arrowlight grey left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/8757-arrowlight-grey-left.png",
+   "bytes": 5378
+  },
+  {
+   "file": "arrowlight-yellow.png",
+   "name": "arrowlight yellow",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/4726-arrowlight-yellow.png",
+   "bytes": 5255
+  },
+  {
+   "file": "arroworange-left.png",
+   "name": "arroworange left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/3569-arroworange-left.png",
+   "bytes": 5031
+  },
+  {
+   "file": "arroworange.png",
+   "name": "arroworange",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/9153-arroworange.png",
+   "bytes": 5198
+  },
+  {
+   "file": "arrowpink.png",
+   "name": "arrowpink",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/1698-arrowpink.png",
+   "bytes": 5080
+  },
+  {
+   "file": "arrowpurple-left.png",
+   "name": "arrowpurple left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/7784-arrowpurple-left.png",
+   "bytes": 5044
+  },
+  {
+   "file": "arrowpurple.png",
+   "name": "arrowpurple",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/4961-arrowpurple.png",
+   "bytes": 5185
+  },
+  {
+   "file": "arrowred.png",
+   "name": "arrowred",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/8274-arrowred.png",
+   "bytes": 5077
+  },
+  {
+   "file": "arrowturquoise-left.png",
+   "name": "arrowturquoise left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/9424-arrowturquoise-left.png",
+   "bytes": 4995
+  },
+  {
+   "file": "arrowturquoise.png",
+   "name": "arrowturquoise",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/1143-arrowturquoise.png",
+   "bytes": 5137
+  },
+  {
+   "file": "arrowwhite-left.png",
+   "name": "arrowwhite left",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/8552-arrowwhite-left.png",
+   "bytes": 3713
+  },
+  {
+   "file": "arrowwhite.png",
+   "name": "arrowwhite",
+   "pack": "Arrow Collection",
+   "packId": "13238",
+   "source": "https://cdn3.emoji.gg/emojis/5752-arrowwhite.png",
+   "bytes": 3652
+  },
+  {
+   "file": "back.png",
+   "name": "back",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/755819-back.png",
+   "bytes": 12966
+  },
+  {
+   "file": "baddie.png",
+   "name": "baddie",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/147423-baddie.png",
+   "bytes": 83352
+  },
+  {
+   "file": "ban.png",
+   "name": "ban",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/187302-ban.png",
+   "bytes": 18465
+  },
+  {
+   "file": "beatingheart.gif",
+   "name": "beatingheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/575342-beatingheart.gif",
+   "bytes": 115896
+  },
+  {
+   "file": "bell-944992.png",
+   "name": "bell",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/944992-bell.png",
+   "bytes": 11388
+  },
+  {
+   "file": "bell.png",
+   "name": "bell",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/944992-bell.png",
+   "bytes": 11388
+  },
+  {
+   "file": "bitinglip.gif",
+   "name": "bitinglip",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/89194-bitinglip.gif",
+   "bytes": 224142
+  },
+  {
+   "file": "blackarrow.png",
+   "name": "blackarrow",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/26204-blackarrow.png",
+   "bytes": 5140
+  },
+  {
+   "file": "blackheart.gif",
+   "name": "blackheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/58159-blackheart.gif",
+   "bytes": 193747
+  },
+  {
+   "file": "blackline.png",
+   "name": "blackline",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/57498-blackline.png",
+   "bytes": 6728
+  },
+  {
+   "file": "blackmeltingheart.png",
+   "name": "blackmeltingheart",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/607417-blackmeltingheart.png",
+   "bytes": 6194
+  },
+  {
+   "file": "blazingtangerinecheckmark.png",
+   "name": "blazingtangerinecheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/199847-blazingtangerinecheckmark.png",
+   "bytes": 2290
+  },
+  {
+   "file": "blueheart.gif",
+   "name": "blueheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/805367-blueheart.gif",
+   "bytes": 253155
+  },
+  {
+   "file": "blueprintelectricwrench.png",
+   "name": "blueprintelectricwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/589548-blueprintelectricwrench.png",
+   "bytes": 3736
+  },
+  {
+   "file": "bluerules.png",
+   "name": "bluerules",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/697669-bluerules.png",
+   "bytes": 5360
+  },
+  {
+   "file": "blurplecheckmarkshieldicon.png",
+   "name": "blurplecheckmarkshieldicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/237470-blurplecheckmarkshieldicon.png",
+   "bytes": 4163
+  },
+  {
+   "file": "blurplecodebracketsicon.png",
+   "name": "blurplecodebracketsicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/439506-blurplecodebracketsicon.png",
+   "bytes": 4832
+  },
+  {
+   "file": "blurplecompassicon.png",
+   "name": "blurplecompassicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/809868-blurplecompassicon.png",
+   "bytes": 8387
+  },
+  {
+   "file": "blurplecrownicon.png",
+   "name": "blurplecrownicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/726201-blurplecrownicon.png",
+   "bytes": 3629
+  },
+  {
+   "file": "blurplediscordlogoicon.png",
+   "name": "blurplediscordlogoicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/204988-blurplediscordlogoicon.png",
+   "bytes": 4526
+  },
+  {
+   "file": "blurpleeyeicon.png",
+   "name": "blurpleeyeicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/700955-blurpleeyeicon.png",
+   "bytes": 6079
+  },
+  {
+   "file": "blurplegamepadicon.png",
+   "name": "blurplegamepadicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/388945-blurplegamepadicon.png",
+   "bytes": 5864
+  },
+  {
+   "file": "blurplegavelicon.png",
+   "name": "blurplegavelicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/394906-blurplegavelicon.png",
+   "bytes": 6106
+  },
+  {
+   "file": "blurplegemicon.png",
+   "name": "blurplegemicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/286064-blurplegemicon.png",
+   "bytes": 4590
+  },
+  {
+   "file": "blurplegiftboxicon.png",
+   "name": "blurplegiftboxicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/529745-blurplegiftboxicon.png",
+   "bytes": 4946
+  },
+  {
+   "file": "blurplehashtagicon.png",
+   "name": "blurplehashtagicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/750726-blurplehashtagicon.png",
+   "bytes": 3452
+  },
+  {
+   "file": "blurpleheadseticon.png",
+   "name": "blurpleheadseticon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/642766-blurpleheadseticon.png",
+   "bytes": 5285
+  },
+  {
+   "file": "blurpleinformationcircleicon.png",
+   "name": "blurpleinformationcircleicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/764837-blurpleinformationcircleicon.png",
+   "bytes": 2940
+  },
+  {
+   "file": "blurplelightningbolticon.png",
+   "name": "blurplelightningbolticon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/215984-blurplelightningbolticon.png",
+   "bytes": 2374
+  },
+  {
+   "file": "blurplemegaphoneicon.png",
+   "name": "blurplemegaphoneicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/622185-blurplemegaphoneicon.png",
+   "bytes": 5334
+  },
+  {
+   "file": "blurplemicrophoneicon.png",
+   "name": "blurplemicrophoneicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/927714-blurplemicrophoneicon.png",
+   "bytes": 4020
+  },
+  {
+   "file": "blurplepadlockicon.png",
+   "name": "blurplepadlockicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/92623-blurplepadlockicon.png",
+   "bytes": 3118
+  },
+  {
+   "file": "blurplepuzzlepieceicon.png",
+   "name": "blurplepuzzlepieceicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/174146-blurplepuzzlepieceicon.png",
+   "bytes": 3447
+  },
+  {
+   "file": "blurplerightarrowicon.png",
+   "name": "blurplerightarrowicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/321719-blurplerightarrowicon.png",
+   "bytes": 1893
+  },
+  {
+   "file": "blurplerightchevronicon.png",
+   "name": "blurplerightchevronicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/50062-blurplerightchevronicon.png",
+   "bytes": 1788
+  },
+  {
+   "file": "blurplerocketicon.png",
+   "name": "blurplerocketicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/442404-blurplerocketicon.png",
+   "bytes": 3412
+  },
+  {
+   "file": "blurplescrollicon.png",
+   "name": "blurplescrollicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/175477-blurplescrollicon.png",
+   "bytes": 3876
+  },
+  {
+   "file": "blurplesettingsgearicon.png",
+   "name": "blurplesettingsgearicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/571728-blurplesettingsgearicon.png",
+   "bytes": 4244
+  },
+  {
+   "file": "blurplesparklesicon.png",
+   "name": "blurplesparklesicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/23699-blurplesparklesicon.png",
+   "bytes": 5906
+  },
+  {
+   "file": "blurplespeechbubblesicon.png",
+   "name": "blurplespeechbubblesicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/408248-blurplespeechbubblesicon.png",
+   "bytes": 3250
+  },
+  {
+   "file": "blurpleterminalicon.png",
+   "name": "blurpleterminalicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/211822-blurpleterminalicon.png",
+   "bytes": 2881
+  },
+  {
+   "file": "blurpleticketicon.png",
+   "name": "blurpleticketicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/571051-blurpleticketicon.png",
+   "bytes": 4222
+  },
+  {
+   "file": "blurpletrophyicon.png",
+   "name": "blurpletrophyicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/138155-blurpletrophyicon.png",
+   "bytes": 2744
+  },
+  {
+   "file": "blurpleverifiedbadgeicon.png",
+   "name": "blurpleverifiedbadgeicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/673901-blurpleverifiedbadgeicon.png",
+   "bytes": 3689
+  },
+  {
+   "file": "blurplewarningtriangleicon.png",
+   "name": "blurplewarningtriangleicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/780439-blurplewarningtriangleicon.png",
+   "bytes": 3671
+  },
+  {
+   "file": "blurplewrenchicon.png",
+   "name": "blurplewrenchicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/659397-blurplewrenchicon.png",
+   "bytes": 3735
+  },
+  {
+   "file": "blurplewumpusicon.png",
+   "name": "blurplewumpusicon",
+   "pack": "Blurple Utility Icons Pack",
+   "packId": "113359",
+   "source": "https://cdn3.emoji.gg/emojis/705732-blurplewumpusicon.png",
+   "bytes": 10112
+  },
+  {
+   "file": "brownheart.gif",
+   "name": "brownheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/121397-brownheart.gif",
+   "bytes": 255503
+  },
+  {
+   "file": "bunny-point-good-1.png",
+   "name": "bunny point good 1",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/434717-bunny-point-good-1.png",
+   "bytes": 178847
+  },
+  {
+   "file": "carbonforgedwrench.png",
+   "name": "carbonforgedwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/517637-carbonforgedwrench.png",
+   "bytes": 3595
+  },
+  {
+   "file": "cat-angry.gif",
+   "name": "cat angry",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/815279-cat-angry.gif",
+   "bytes": 208642
+  },
+  {
+   "file": "cat-crazy.gif",
+   "name": "cat crazy",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/20371-cat-crazy.gif",
+   "bytes": 1011
+  },
+  {
+   "file": "cat-meme.gif",
+   "name": "cat meme",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/973548-cat-meme.gif",
+   "bytes": 205317
+  },
+  {
+   "file": "cat-seal.png",
+   "name": "cat seal",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/104307-cat-seal.png",
+   "bytes": 203077
+  },
+  {
+   "file": "catchthesehands.png",
+   "name": "catchthesehands",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/140344-catchthesehands.png",
+   "bytes": 214192
+  },
+  {
+   "file": "catnoted.png",
+   "name": "catnoted",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/226280-catnoted.png",
+   "bytes": 219146
+  },
+  {
+   "file": "channel-forum-nsfw.png",
+   "name": "channel forum nsfw",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/5539-channel-forum-nsfw.png",
+   "bytes": 4739
+  },
+  {
+   "file": "channel-forum-post.png",
+   "name": "channel forum post",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/3977-channel-forum-post.png",
+   "bytes": 3081
+  },
+  {
+   "file": "channel-forum-private.png",
+   "name": "channel forum private",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/7302-channel-forum-private.png",
+   "bytes": 4079
+  },
+  {
+   "file": "channel-news-nsfw.png",
+   "name": "channel news nsfw",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/7684-channel-news-nsfw.png",
+   "bytes": 4050
+  },
+  {
+   "file": "channel-news-private.png",
+   "name": "channel news private",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/5979-channel-news-private.png",
+   "bytes": 3313
+  },
+  {
+   "file": "channel-news.png",
+   "name": "channel news",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/8176-channel-news.png",
+   "bytes": 2822
+  },
+  {
+   "file": "channel-private.png",
+   "name": "channel private",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/9245-channel-private.png",
+   "bytes": 2888
+  },
+  {
+   "file": "channel-rules.png",
+   "name": "channel rules",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/6127-channel-rules.png",
+   "bytes": 2475
+  },
+  {
+   "file": "channel-stage-active.png",
+   "name": "channel stage active",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/2698-channel-stage-active.png",
+   "bytes": 6344
+  },
+  {
+   "file": "channel-stage-private-active.png",
+   "name": "channel stage private active",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/6301-channel-stage-private-active.png",
+   "bytes": 6225
+  },
+  {
+   "file": "channel-stage-private.png",
+   "name": "channel stage private",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/5773-channel-stage-private.png",
+   "bytes": 6225
+  },
+  {
+   "file": "channel-stage.png",
+   "name": "channel stage",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/6528-channel-stage.png",
+   "bytes": 6344
+  },
+  {
+   "file": "channel-text-nsfw.png",
+   "name": "channel text nsfw",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/1927-channel-text-nsfw.png",
+   "bytes": 4188
+  },
+  {
+   "file": "channel-text-private.png",
+   "name": "channel text private",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/8336-channel-text-private.png",
+   "bytes": 3457
+  },
+  {
+   "file": "channel-text.png",
+   "name": "channel text",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/6139-channel-text.png",
+   "bytes": 3396
+  },
+  {
+   "file": "channel-voice-nsfw.png",
+   "name": "channel voice nsfw",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/6322-channel-voice-nsfw.png",
+   "bytes": 4335
+  },
+  {
+   "file": "channel-voice-private.png",
+   "name": "channel voice private",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/4650-channel-voice-private.png",
+   "bytes": 3717
+  },
+  {
+   "file": "channel-voice.png",
+   "name": "channel voice",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/6322-channel-voice.png",
+   "bytes": 3699
+  },
+  {
+   "file": "channels-and-roles.png",
+   "name": "channels and roles",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/3084-channels-and-roles.png",
+   "bytes": 5772
+  },
+  {
+   "file": "checkthepins.gif",
+   "name": "checkthepins",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/948688-checkthepins.gif",
+   "bytes": 27259
+  },
+  {
+   "file": "chiikawascuba.gif",
+   "name": "chiikawascuba",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/579440-chiikawascuba.gif",
+   "bytes": 84550
+  },
+  {
+   "file": "chromesteelwrench.png",
+   "name": "chromesteelwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/661720-chromesteelwrench.png",
+   "bytes": 3751
+  },
+  {
+   "file": "clover.png",
+   "name": "clover",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/23575-clover.png",
+   "bytes": 18587
+  },
+  {
+   "file": "clyde-bot.png",
+   "name": "clyde bot",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/276022-clyde-bot.png",
+   "bytes": 42418
+  },
+  {
+   "file": "clyde-cool.png",
+   "name": "clyde cool",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/103165-clyde-cool.png",
+   "bytes": 49424
+  },
+  {
+   "file": "clyde-happy.png",
+   "name": "clyde happy",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/617023-clyde-happy.png",
+   "bytes": 49074
+  },
+  {
+   "file": "clyde-love.png",
+   "name": "clyde love",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/996730-clyde-love.png",
+   "bytes": 44044
+  },
+  {
+   "file": "clyde-shocked.png",
+   "name": "clyde shocked",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/755732-clyde-shocked.png",
+   "bytes": 42652
+  },
+  {
+   "file": "clyde-terminal.png",
+   "name": "clyde terminal",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/279443-clyde-terminal.png",
+   "bytes": 39396
+  },
+  {
+   "file": "clyde-thinking.png",
+   "name": "clyde thinking",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/678984-clyde-thinking.png",
+   "bytes": 45473
+  },
+  {
+   "file": "clyde-wink.png",
+   "name": "clyde wink",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/631088-clyde-wink.png",
+   "bytes": 44087
+  },
+  {
+   "file": "clyde-zzz.png",
+   "name": "clyde zzz",
+   "pack": "Clyde Pack",
+   "packId": "324083",
+   "source": "https://cdn3.emoji.gg/emojis/458556-clyde-zzz.png",
+   "bytes": 41296
+  },
+  {
+   "file": "contributor.png",
+   "name": "contributor",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/78852-contributor.png",
+   "bytes": 198378
+  },
+  {
+   "file": "coolemoji.png",
+   "name": "coolemoji",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/70920-coolemoji.png",
+   "bytes": 48561
+  },
+  {
+   "file": "copperalloywrench.png",
+   "name": "copperalloywrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/628842-copperalloywrench.png",
+   "bytes": 3768
+  },
+  {
+   "file": "copy-id.png",
+   "name": "copy id",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/8254-copy-id.png",
+   "bytes": 2431
+  },
+  {
+   "file": "copypaste.png",
+   "name": "copypaste",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/891935-copypaste.png",
+   "bytes": 4991
+  },
+  {
+   "file": "crimsoncameraicon.png",
+   "name": "crimsoncameraicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/412717-crimsoncameraicon.png",
+   "bytes": 1866
+  },
+  {
+   "file": "crimsonclapperboardicon.png",
+   "name": "crimsonclapperboardicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/587013-crimsonclapperboardicon.png",
+   "bytes": 1496
+  },
+  {
+   "file": "crimsonclipboardicon.png",
+   "name": "crimsonclipboardicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/901191-crimsonclipboardicon.png",
+   "bytes": 1582
+  },
+  {
+   "file": "crimsoncompassicon.png",
+   "name": "crimsoncompassicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/660718-crimsoncompassicon.png",
+   "bytes": 1903
+  },
+  {
+   "file": "crimsoncrownicon.png",
+   "name": "crimsoncrownicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/556994-crimsoncrownicon.png",
+   "bytes": 1354
+  },
+  {
+   "file": "crimsonenvelopeicon.png",
+   "name": "crimsonenvelopeicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/941229-crimsonenvelopeicon.png",
+   "bytes": 1900
+  },
+  {
+   "file": "crimsoneyeicon.png",
+   "name": "crimsoneyeicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/779567-crimsoneyeicon.png",
+   "bytes": 2749
+  },
+  {
+   "file": "crimsonfoldericon.png",
+   "name": "crimsonfoldericon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/88199-crimsonfoldericon.png",
+   "bytes": 1035
+  },
+  {
+   "file": "crimsongavelicon.png",
+   "name": "crimsongavelicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/449740-crimsongavelicon.png",
+   "bytes": 3023
+  },
+  {
+   "file": "crimsonhashtagicon.png",
+   "name": "crimsonhashtagicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/419940-crimsonhashtagicon.png",
+   "bytes": 1789
+  },
+  {
+   "file": "crimsonheadphonesicon.png",
+   "name": "crimsonheadphonesicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/825169-crimsonheadphonesicon.png",
+   "bytes": 2247
+  },
+  {
+   "file": "crimsonheadseticon.png",
+   "name": "crimsonheadseticon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/893349-crimsonheadseticon.png",
+   "bytes": 1896
+  },
+  {
+   "file": "crimsoninformationcircleicon.png",
+   "name": "crimsoninformationcircleicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/784889-crimsoninformationcircleicon.png",
+   "bytes": 1749
+  },
+  {
+   "file": "crimsonlifebuoyicon.png",
+   "name": "crimsonlifebuoyicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/238428-crimsonlifebuoyicon.png",
+   "bytes": 3684
+  },
+  {
+   "file": "crimsonlightningbolticon.png",
+   "name": "crimsonlightningbolticon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/976597-crimsonlightningbolticon.png",
+   "bytes": 1198
+  },
+  {
+   "file": "crimsonlinkchainicon.png",
+   "name": "crimsonlinkchainicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/719463-crimsonlinkchainicon.png",
+   "bytes": 2025
+  },
+  {
+   "file": "crimsonmagnifyingglassicon.png",
+   "name": "crimsonmagnifyingglassicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/875213-crimsonmagnifyingglassicon.png",
+   "bytes": 2102
+  },
+  {
+   "file": "crimsonmicrophoneicon.png",
+   "name": "crimsonmicrophoneicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/563001-crimsonmicrophoneicon.png",
+   "bytes": 1887
+  },
+  {
+   "file": "crimsonmusicnoteicon.png",
+   "name": "crimsonmusicnoteicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/381778-crimsonmusicnoteicon.png",
+   "bytes": 917
+  },
+  {
+   "file": "crimsonpadlockicon.png",
+   "name": "crimsonpadlockicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/91211-crimsonpadlockicon.png",
+   "bytes": 1461
+  },
+  {
+   "file": "crimsonphotoframeicon.png",
+   "name": "crimsonphotoframeicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/236642-crimsonphotoframeicon.png",
+   "bytes": 1108
+  },
+  {
+   "file": "crimsonrightarrowicon.png",
+   "name": "crimsonrightarrowicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/61164-crimsonrightarrowicon.png",
+   "bytes": 1052
+  },
+  {
+   "file": "crimsonrightchevronicon.png",
+   "name": "crimsonrightchevronicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/590381-crimsonrightchevronicon.png",
+   "bytes": 1030
+  },
+  {
+   "file": "crimsonrubycheckmark.png",
+   "name": "crimsonrubycheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/180484-crimsonrubycheckmark.png",
+   "bytes": 2228
+  },
+  {
+   "file": "crimsonscrollicon.png",
+   "name": "crimsonscrollicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/692521-crimsonscrollicon.png",
+   "bytes": 1574
+  },
+  {
+   "file": "crimsonsettingsgearicon.png",
+   "name": "crimsonsettingsgearicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/710934-crimsonsettingsgearicon.png",
+   "bytes": 1784
+  },
+  {
+   "file": "crimsonshieldicon.png",
+   "name": "crimsonshieldicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/67711-crimsonshieldicon.png",
+   "bytes": 1683
+  },
+  {
+   "file": "crimsonsparklesicon.png",
+   "name": "crimsonsparklesicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/518108-crimsonsparklesicon.png",
+   "bytes": 2222
+  },
+  {
+   "file": "crimsonthumbtackicon.png",
+   "name": "crimsonthumbtackicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/118474-crimsonthumbtackicon.png",
+   "bytes": 1371
+  },
+  {
+   "file": "crimsontrophyicon.png",
+   "name": "crimsontrophyicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/242805-crimsontrophyicon.png",
+   "bytes": 1137
+  },
+  {
+   "file": "crimsonvideocameraicon.png",
+   "name": "crimsonvideocameraicon",
+   "pack": "Crimson Utility Icons Pack",
+   "packId": "90949",
+   "source": "https://cdn3.emoji.gg/emojis/472580-crimsonvideocameraicon.png",
+   "bytes": 944
+  },
+  {
+   "file": "cupid.gif",
+   "name": "cupid",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/943078-cupid.gif",
+   "bytes": 236646
+  },
+  {
+   "file": "cutepuppybark.gif",
+   "name": "cutepuppybark",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/737461-cutepuppybark.gif",
+   "bytes": 79948
+  },
+  {
+   "file": "cutesoftkittyheart.gif",
+   "name": "cutesoftkittyheart",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/311873-cutesoftkittyheart.gif",
+   "bytes": 16055
+  },
+  {
+   "file": "cyberterminalwrench.png",
+   "name": "cyberterminalwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/386419-cyberterminalwrench.png",
+   "bytes": 3356
+  },
+  {
+   "file": "cynical.png",
+   "name": "cynical",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/284303-cynical.png",
+   "bytes": 39927
+  },
+  {
+   "file": "dance.gif",
+   "name": "dance",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/508330-dance.gif",
+   "bytes": 161371
+  },
+  {
+   "file": "database.png",
+   "name": "database",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/664054-database.png",
+   "bytes": 12490
+  },
+  {
+   "file": "deny.png",
+   "name": "deny",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/11448-deny.png",
+   "bytes": 28624
+  },
+  {
+   "file": "developer-78852.png",
+   "name": "developer",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/78852-developer.png",
+   "bytes": 12533
+  },
+  {
+   "file": "developer.png",
+   "name": "developer",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/60330-developer.png",
+   "bytes": 5362
+  },
+  {
+   "file": "disactiv.png",
+   "name": "disactiv",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/6245-disactiv.png",
+   "bytes": 5866
+  },
+  {
+   "file": "discord-create-channel-white-2725.png",
+   "name": "discord create channel white",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/2725-discord-create-channel-white.png",
+   "bytes": 8217
+  },
+  {
+   "file": "discord-create-channel-white.png",
+   "name": "discord create channel white",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/6325-discord-create-channel-white.png",
+   "bytes": 2879
+  },
+  {
+   "file": "discord.png",
+   "name": "discord",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/4929-discord.png",
+   "bytes": 14551
+  },
+  {
+   "file": "discordblurplecheckmark.png",
+   "name": "discordblurplecheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/94550-discordblurplecheckmark.png",
+   "bytes": 2219
+  },
+  {
+   "file": "discordboost.png",
+   "name": "discordboost",
+   "pack": "Moderation, members, boosts",
+   "packId": "567432",
+   "source": "https://cdn3.emoji.gg/emojis/154620-discordboost.png",
+   "bytes": 6286
+  },
+  {
+   "file": "discorddeveloperwrench.png",
+   "name": "discorddeveloperwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/377582-discorddeveloperwrench.png",
+   "bytes": 3735
+  },
+  {
+   "file": "economy.png",
+   "name": "economy",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/74036-economy.png",
+   "bytes": 6294
+  },
+  {
+   "file": "edit.png",
+   "name": "edit",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/984149-edit.png",
+   "bytes": 14734
+  },
+  {
+   "file": "electriccyancheckmark.png",
+   "name": "electriccyancheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/940657-electriccyancheckmark.png",
+   "bytes": 2129
+  },
+  {
+   "file": "electricvoltwrench.png",
+   "name": "electricvoltwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/644558-electricvoltwrench.png",
+   "bytes": 3736
+  },
+  {
+   "file": "emeraldverifiedcheckmark.png",
+   "name": "emeraldverifiedcheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/633243-emeraldverifiedcheckmark.png",
+   "bytes": 2235
+  },
+  {
+   "file": "emwh1.png",
+   "name": "emwh1",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/675011-emwh1.png",
+   "bytes": 14364
+  },
+  {
+   "file": "ethernet.png",
+   "name": "ethernet",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/45844-ethernet.png",
+   "bytes": 2552
+  },
+  {
+   "file": "fax.png",
+   "name": "fax",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/168296-fax.png",
+   "bytes": 17211
+  },
+  {
+   "file": "fev-check.png",
+   "name": "fev check",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/32480-fev-check.png",
+   "bytes": 5362
+  },
+  {
+   "file": "fev-delete.png",
+   "name": "fev delete",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/438002-fev-delete.png",
+   "bytes": 8777
+  },
+  {
+   "file": "fev-edit.png",
+   "name": "fev edit",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/518758-fev-edit.png",
+   "bytes": 8982
+  },
+  {
+   "file": "fev-help.png",
+   "name": "fev help",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/466396-fev-help.png",
+   "bytes": 9794
+  },
+  {
+   "file": "fev-locked.png",
+   "name": "fev locked",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/103330-fev-locked.png",
+   "bytes": 6255
+  },
+  {
+   "file": "fev-pinned.png",
+   "name": "fev pinned",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/138870-fev-pinned.png",
+   "bytes": 9754
+  },
+  {
+   "file": "fev-report.png",
+   "name": "fev report",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/319071-fev-report.png",
+   "bytes": 4524
+  },
+  {
+   "file": "fev-rules.png",
+   "name": "fev rules",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/320496-fev-rules.png",
+   "bytes": 4930
+  },
+  {
+   "file": "fev-shield.png",
+   "name": "fev shield",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/383513-fev-shield.png",
+   "bytes": 10164
+  },
+  {
+   "file": "fireheart.gif",
+   "name": "fireheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/821527-fireheart.gif",
+   "bytes": 240966
+  },
+  {
+   "file": "flyinghearts-redx04.gif",
+   "name": "flyinghearts redx04",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/82062-flyinghearts-redx04.gif",
+   "bytes": 16576
+  },
+  {
+   "file": "flyingmaroonhearts.gif",
+   "name": "flyingmaroonhearts",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/404025-flyingmaroonhearts.gif",
+   "bytes": 4249
+  },
+  {
+   "file": "flyingpastelbluehearts.gif",
+   "name": "flyingpastelbluehearts",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/890350-flyingpastelbluehearts.gif",
+   "bytes": 4249
+  },
+  {
+   "file": "flyingpinkhearts.gif",
+   "name": "flyingpinkhearts",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/515791-flyingpinkhearts.gif",
+   "bytes": 4249
+  },
+  {
+   "file": "flyingrosehearts.gif",
+   "name": "flyingrosehearts",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/789057-flyingrosehearts.gif",
+   "bytes": 4249
+  },
+  {
+   "file": "forum.png",
+   "name": "forum",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/3938-forum.png",
+   "bytes": 2579
+  },
+  {
+   "file": "gifting-icon.png",
+   "name": "gifting icon",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/763237-gifting-icon.png",
+   "bytes": 21085
+  },
+  {
+   "file": "gifting-legend.png",
+   "name": "gifting legend",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/493187-gifting-legend.png",
+   "bytes": 22492
+  },
+  {
+   "file": "gifting-patron.png",
+   "name": "gifting patron",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/573564-gifting-patron.png",
+   "bytes": 5075
+  },
+  {
+   "file": "giveaway-14448.png",
+   "name": "giveaway",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/14448-giveaway.png",
+   "bytes": 46559
+  },
+  {
+   "file": "giveaway.png",
+   "name": "giveaway",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/250885-giveaway.png",
+   "bytes": 16868
+  },
+  {
+   "file": "glossyfacepalm.png",
+   "name": "glossyfacepalm",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/824253-glossyfacepalm.png",
+   "bytes": 87837
+  },
+  {
+   "file": "gold-admin.png",
+   "name": "gold admin",
+   "pack": "Staff Pack",
+   "packId": "187769",
+   "source": "https://cdn3.emoji.gg/emojis/63308-gold-admin.png",
+   "bytes": 67863
+  },
+  {
+   "file": "goodboy.png",
+   "name": "goodboy",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/91603-goodboy.png",
+   "bytes": 286963
+  },
+  {
+   "file": "googlepay.png",
+   "name": "googlepay",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/46992-googlepay.png",
+   "bytes": 32730
+  },
+  {
+   "file": "gradientarrowright.png",
+   "name": "gradientarrowright",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/493134-gradientarrowright.png",
+   "bytes": 9947
+  },
+  {
+   "file": "green-staff.png",
+   "name": "green staff",
+   "pack": "Staff Pack",
+   "packId": "187769",
+   "source": "https://cdn3.emoji.gg/emojis/35087-green-staff.png",
+   "bytes": 71193
+  },
+  {
+   "file": "greenblob.gif",
+   "name": "greenblob",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/21036-greenblob.gif",
+   "bytes": 95978
+  },
+  {
+   "file": "greencheckmark.gif",
+   "name": "greencheckmark",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/981358-greencheckmark.gif",
+   "bytes": 249214
+  },
+  {
+   "file": "greenheart.gif",
+   "name": "greenheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/176409-greenheart.gif",
+   "bytes": 219452
+  },
+  {
+   "file": "greenrules.png",
+   "name": "greenrules",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/81434-greenrules.png",
+   "bytes": 5360
+  },
+  {
+   "file": "grey-bot-v2.png",
+   "name": "grey bot v2",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/71391-grey-bot-v2.png",
+   "bytes": 24269
+  },
+  {
+   "file": "greyheart.gif",
+   "name": "greyheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/308302-greyheart.gif",
+   "bytes": 178577
+  },
+  {
+   "file": "happy-cat.png",
+   "name": "happy cat",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/589645-happy-cat.png",
+   "bytes": 64898
+  },
+  {
+   "file": "happydance.gif",
+   "name": "happydance",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/21306-happydance.gif",
+   "bytes": 76054
+  },
+  {
+   "file": "happynap.png",
+   "name": "happynap",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/600675-happynap.png",
+   "bytes": 27406
+  },
+  {
+   "file": "hazardconstructionwrench.png",
+   "name": "hazardconstructionwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/89554-hazardconstructionwrench.png",
+   "bytes": 3675
+  },
+  {
+   "file": "heart-445472.gif",
+   "name": "heart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/445472-heart.gif",
+   "bytes": 251057
+  },
+  {
+   "file": "heart.png",
+   "name": "heart",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/29050-heart.png",
+   "bytes": 24688
+  },
+  {
+   "file": "heartbloomflower.gif",
+   "name": "heartbloomflower",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/814323-heartbloomflower.gif",
+   "bytes": 340
+  },
+  {
+   "file": "heartexclamationpoint.gif",
+   "name": "heartexclamationpoint",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/946471-heartexclamationpoint.gif",
+   "bytes": 179761
+  },
+  {
+   "file": "heartgrow.gif",
+   "name": "heartgrow",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/934868-heartgrow.gif",
+   "bytes": 224156
+  },
+  {
+   "file": "hey-wumpus.png",
+   "name": "hey wumpus",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/75695-hey-wumpus.png",
+   "bytes": 94946
+  },
+  {
+   "file": "ilypink.gif",
+   "name": "ilypink",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/839969-ilypink.gif",
+   "bytes": 30247
+  },
+  {
+   "file": "im.png",
+   "name": "im",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/8906-im.png",
+   "bytes": 2951
+  },
+  {
+   "file": "imperialgoldcheckmark.png",
+   "name": "imperialgoldcheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/899347-imperialgoldcheckmark.png",
+   "bytes": 2223
+  },
+  {
+   "file": "industrialsafetywrench.png",
+   "name": "industrialsafetywrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/194881-industrialsafetywrench.png",
+   "bytes": 3700
+  },
+  {
+   "file": "ingame-moderator.png",
+   "name": "ingame moderator",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/5841-ingame-moderator.png",
+   "bytes": 555158
+  },
+  {
+   "file": "inlove.png",
+   "name": "inlove",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/371995-inlove.png",
+   "bytes": 16979
+  },
+  {
+   "file": "integrations-channels-followed.png",
+   "name": "integrations channels followed",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/8067-integrations-channels-followed.png",
+   "bytes": 4507
+  },
+  {
+   "file": "integrations-webhooks.png",
+   "name": "integrations webhooks",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/7970-integrations-webhooks.png",
+   "bytes": 10109
+  },
+  {
+   "file": "itstacky.png",
+   "name": "itstacky",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/53373-itstacky.png",
+   "bytes": 120970
+  },
+  {
+   "file": "justfah.gif",
+   "name": "justfah",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/384535-justfah.gif",
+   "bytes": 24179
+  },
+  {
+   "file": "lastpage.png",
+   "name": "lastpage",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/518471-lastpage.png",
+   "bytes": 4244
+  },
+  {
+   "file": "lavendermistcheckmark.png",
+   "name": "lavendermistcheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/543702-lavendermistcheckmark.png",
+   "bytes": 2204
+  },
+  {
+   "file": "light-pink-admin.png",
+   "name": "light pink admin",
+   "pack": "Staff Pack",
+   "packId": "187769",
+   "source": "https://cdn3.emoji.gg/emojis/56354-light-pink-admin.png",
+   "bytes": 65103
+  },
+  {
+   "file": "lightblueheart.gif",
+   "name": "lightblueheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/631628-lightblueheart.gif",
+   "bytes": 249181
+  },
+  {
+   "file": "lightorangecrown.png",
+   "name": "lightorangecrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/793333-lightorangecrown.png",
+   "bytes": 2929
+  },
+  {
+   "file": "lineaanimada.gif",
+   "name": "lineaanimada",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/406018-lineaanimada.gif",
+   "bytes": 15103
+  },
+  {
+   "file": "locked.png",
+   "name": "locked",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/184723-locked.png",
+   "bytes": 12597
+  },
+  {
+   "file": "mail-373988.png",
+   "name": "mail",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/373988-mail.png",
+   "bytes": 9380
+  },
+  {
+   "file": "mail.png",
+   "name": "mail",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/373988-mail.png",
+   "bytes": 9380
+  },
+  {
+   "file": "mainframeamethystwrench.png",
+   "name": "mainframeamethystwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/335713-mainframeamethystwrench.png",
+   "bytes": 3746
+  },
+  {
+   "file": "maketicket.gif",
+   "name": "maketicket",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/560905-maketicket.gif",
+   "bytes": 39840
+  },
+  {
+   "file": "manager.png",
+   "name": "manager",
+   "pack": "Moderation, members, boosts",
+   "packId": "567432",
+   "source": "https://cdn3.emoji.gg/emojis/810602-manager.png",
+   "bytes": 18240
+  },
+  {
+   "file": "matrixhackerwrench.png",
+   "name": "matrixhackerwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/482706-matrixhackerwrench.png",
+   "bytes": 3735
+  },
+  {
+   "file": "messaging-5939.png",
+   "name": "messaging",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/5939-messaging.png",
+   "bytes": 75412
+  },
+  {
+   "file": "messaging.png",
+   "name": "messaging",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/1869-messaging.png",
+   "bytes": 2211
+  },
+  {
+   "file": "moderation.png",
+   "name": "moderation",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/91532-moderation.png",
+   "bytes": 7510
+  },
+  {
+   "file": "moderator-2462.png",
+   "name": "moderator",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/2462-moderator.png",
+   "bytes": 76769
+  },
+  {
+   "file": "moderator.png",
+   "name": "moderator",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/16811-moderator.png",
+   "bytes": 308192
+  },
+  {
+   "file": "modshield.png",
+   "name": "modshield",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/369989-modshield.png",
+   "bytes": 2861
+  },
+  {
+   "file": "neonsynthwrench.png",
+   "name": "neonsynthwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/330873-neonsynthwrench.png",
+   "bytes": 3790
+  },
+  {
+   "file": "nextpage.png",
+   "name": "nextpage",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/858081-nextpage.png",
+   "bytes": 4157
+  },
+  {
+   "file": "nitro-boost.png",
+   "name": "nitro boost",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/93865-nitro-boost.png",
+   "bytes": 5804
+  },
+  {
+   "file": "nitro-boost1.png",
+   "name": "nitro boost1",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/4582-nitro-boost1.png",
+   "bytes": 5223
+  },
+  {
+   "file": "nitro-boost12.png",
+   "name": "nitro boost12",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/4463-nitro-boost12.png",
+   "bytes": 6346
+  },
+  {
+   "file": "nitro-boost2.png",
+   "name": "nitro boost2",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/7988-nitro-boost2.png",
+   "bytes": 5735
+  },
+  {
+   "file": "nitro-boost3.png",
+   "name": "nitro boost3",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/2675-nitro-boost3.png",
+   "bytes": 5864
+  },
+  {
+   "file": "nitro-boost6.png",
+   "name": "nitro boost6",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/7364-nitro-boost6.png",
+   "bytes": 6074
+  },
+  {
+   "file": "nitro-boost9.png",
+   "name": "nitro boost9",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/1228-nitro-boost9.png",
+   "bytes": 6278
+  },
+  {
+   "file": "nitro-key.png",
+   "name": "nitro key",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/4734-nitro-key.png",
+   "bytes": 3968
+  },
+  {
+   "file": "nitro-lootbox-cyberwave.png",
+   "name": "nitro lootbox cyberwave",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/862785-nitro-lootbox-cyberwave.png",
+   "bytes": 79805
+  },
+  {
+   "file": "nitro-lootbox-mixed.png",
+   "name": "nitro lootbox mixed",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/645133-nitro-lootbox-mixed.png",
+   "bytes": 81779
+  },
+  {
+   "file": "nitro-lootbox-nebula.png",
+   "name": "nitro lootbox nebula",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/645133-nitro-lootbox-nebula.png",
+   "bytes": 82752
+  },
+  {
+   "file": "nitrofuchsiacheckmark.png",
+   "name": "nitrofuchsiacheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/494606-nitrofuchsiacheckmark.png",
+   "bytes": 2255
+  },
+  {
+   "file": "obsidianblackcheckmark.png",
+   "name": "obsidianblackcheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/883614-obsidianblackcheckmark.png",
+   "bytes": 2235
+  },
+  {
+   "file": "obsidianblackcrown.png",
+   "name": "obsidianblackcrown",
+   "pack": "Moderation, members, boosts",
+   "packId": "567432",
+   "source": "https://cdn3.emoji.gg/emojis/668780-obsidianblackcrown.png",
+   "bytes": 3535
+  },
+  {
+   "file": "olocyanverifiedbadge.png",
+   "name": "olocyanverifiedbadge",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/732155-olocyanverifiedbadge.png",
+   "bytes": 3994
+  },
+  {
+   "file": "omgwhy.png",
+   "name": "omgwhy",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/921780-omgwhy.png",
+   "bytes": 72117
+  },
+  {
+   "file": "open-the-door.png",
+   "name": "open the door",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/5361-open-the-door.png",
+   "bytes": 32059
+  },
+  {
+   "file": "orangeheart.gif",
+   "name": "orangeheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/417207-orangeheart.gif",
+   "bytes": 240420
+  },
+  {
+   "file": "partner.png",
+   "name": "partner",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/981353-partner.png",
+   "bytes": 16054
+  },
+  {
+   "file": "pastelblackcrown.png",
+   "name": "pastelblackcrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/159619-pastelblackcrown.png",
+   "bytes": 3602
+  },
+  {
+   "file": "pastelblackusershield-933700.png",
+   "name": "pastelblackusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/933700-pastelblackusershield.png",
+   "bytes": 4785
+  },
+  {
+   "file": "pastelblackusershield.png",
+   "name": "pastelblackusershield",
+   "pack": "Moderation, members, boosts",
+   "packId": "567432",
+   "source": "https://cdn3.emoji.gg/emojis/933700-pastelblackusershield.png",
+   "bytes": 4785
+  },
+  {
+   "file": "pastelbluecrown.png",
+   "name": "pastelbluecrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/403305-pastelbluecrown.png",
+   "bytes": 3488
+  },
+  {
+   "file": "pastelcrown.png",
+   "name": "pastelcrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/430341-pastelcrown.png",
+   "bytes": 3568
+  },
+  {
+   "file": "pastelgreencrown.png",
+   "name": "pastelgreencrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/154448-pastelgreencrown.png",
+   "bytes": 3562
+  },
+  {
+   "file": "pastelgreenusershield.png",
+   "name": "pastelgreenusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/233175-pastelgreenusershield.png",
+   "bytes": 4669
+  },
+  {
+   "file": "pastelmintcrown.png",
+   "name": "pastelmintcrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/368742-pastelmintcrown.png",
+   "bytes": 3629
+  },
+  {
+   "file": "pastelmintusershield.png",
+   "name": "pastelmintusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/184009-pastelmintusershield.png",
+   "bytes": 4755
+  },
+  {
+   "file": "pastelpeachcrown.png",
+   "name": "pastelpeachcrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/86463-pastelpeachcrown.png",
+   "bytes": 3408
+  },
+  {
+   "file": "pastelpeachusershield.png",
+   "name": "pastelpeachusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/323368-pastelpeachusershield.png",
+   "bytes": 4539
+  },
+  {
+   "file": "pastelpinkcrown.png",
+   "name": "pastelpinkcrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/309169-pastelpinkcrown.png",
+   "bytes": 3385
+  },
+  {
+   "file": "pastelpinkusershield.png",
+   "name": "pastelpinkusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/65473-pastelpinkusershield.png",
+   "bytes": 4510
+  },
+  {
+   "file": "pastelpurplecrown.png",
+   "name": "pastelpurplecrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/277727-pastelpurplecrown.png",
+   "bytes": 3601
+  },
+  {
+   "file": "pastelpurpleusershield.png",
+   "name": "pastelpurpleusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/218718-pastelpurpleusershield.png",
+   "bytes": 4780
+  },
+  {
+   "file": "pastelredcrown.png",
+   "name": "pastelredcrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/820708-pastelredcrown.png",
+   "bytes": 3308
+  },
+  {
+   "file": "pastelredusershield.png",
+   "name": "pastelredusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/281781-pastelredusershield.png",
+   "bytes": 4409
+  },
+  {
+   "file": "pastelwhitecirclecheck.png",
+   "name": "pastelwhitecirclecheck",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/570737-pastelwhitecirclecheck.png",
+   "bytes": 4550
+  },
+  {
+   "file": "pastelwhitecrown.png",
+   "name": "pastelwhitecrown",
+   "pack": "Pastel Owner Crown Role Pack",
+   "packId": "501601",
+   "source": "https://cdn3.emoji.gg/emojis/706601-pastelwhitecrown.png",
+   "bytes": 3487
+  },
+  {
+   "file": "pastelwhitemegaphone.png",
+   "name": "pastelwhitemegaphone",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/703642-pastelwhitemegaphone.png",
+   "bytes": 3109
+  },
+  {
+   "file": "pastelwhiteticket.png",
+   "name": "pastelwhiteticket",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/350180-pastelwhiteticket.png",
+   "bytes": 3300
+  },
+  {
+   "file": "pastelwhiteusershield.png",
+   "name": "pastelwhiteusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/547781-pastelwhiteusershield.png",
+   "bytes": 4656
+  },
+  {
+   "file": "pastelyellowusershield.png",
+   "name": "pastelyellowusershield",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/692880-pastelyellowusershield.png",
+   "bytes": 4508
+  },
+  {
+   "file": "person.png",
+   "name": "person",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/148501-person.png",
+   "bytes": 16173
+  },
+  {
+   "file": "ping.png",
+   "name": "ping",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/26304-ping.png",
+   "bytes": 8301
+  },
+  {
+   "file": "pink-admin.png",
+   "name": "pink admin",
+   "pack": "Staff Pack",
+   "packId": "187769",
+   "source": "https://cdn3.emoji.gg/emojis/37118-pink-admin.png",
+   "bytes": 72248
+  },
+  {
+   "file": "pinkemoticon2.gif",
+   "name": "pinkemoticon2",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/20479-pinkemoticon2.gif",
+   "bytes": 1423
+  },
+  {
+   "file": "pinkheart.gif",
+   "name": "pinkheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/74860-pinkheart.gif",
+   "bytes": 237616
+  },
+  {
+   "file": "pinkheartwings.gif",
+   "name": "pinkheartwings",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/652561-pinkheartwings.gif",
+   "bytes": 5301
+  },
+  {
+   "file": "pinkiewink-715792.png",
+   "name": "pinkiewink",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/715792-pinkiewink.png",
+   "bytes": 21506
+  },
+  {
+   "file": "pinkiewink.png",
+   "name": "pinkiewink",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/715792-pinkiewink.png",
+   "bytes": 21506
+  },
+  {
+   "file": "pinkrules.png",
+   "name": "pinkrules",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/881793-pinkrules.png",
+   "bytes": 5360
+  },
+  {
+   "file": "pinkscribblehearts.gif",
+   "name": "pinkscribblehearts",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/963479-pinkscribblehearts.gif",
+   "bytes": 516
+  },
+  {
+   "file": "pirlchat.png",
+   "name": "pirlchat",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/9173-pirlchat.png",
+   "bytes": 62532
+  },
+  {
+   "file": "platinumsilvercheckmark.png",
+   "name": "platinumsilvercheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/637209-platinumsilvercheckmark.png",
+   "bytes": 2249
+  },
+  {
+   "file": "point-simp.png",
+   "name": "point simp",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/64925-point-simp.png",
+   "bytes": 6388
+  },
+  {
+   "file": "pointingnerd.png",
+   "name": "pointingnerd",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/86871-pointingnerd.png",
+   "bytes": 144492
+  },
+  {
+   "file": "prettyarrowr.gif",
+   "name": "prettyarrowr",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/95849-prettyarrowr.gif",
+   "bytes": 3176
+  },
+  {
+   "file": "puppydogtailwag.gif",
+   "name": "puppydogtailwag",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/146294-puppydogtailwag.gif",
+   "bytes": 6172
+  },
+  {
+   "file": "purewhitecheckmark.png",
+   "name": "purewhitecheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/480923-purewhitecheckmark.png",
+   "bytes": 2121
+  },
+  {
+   "file": "purple-staff.png",
+   "name": "purple staff",
+   "pack": "Staff Pack",
+   "packId": "187769",
+   "source": "https://cdn3.emoji.gg/emojis/16883-purple-staff.png",
+   "bytes": 71755
+  },
+  {
+   "file": "purpleheart.gif",
+   "name": "purpleheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/41367-purpleheart.gif",
+   "bytes": 225349
+  },
+  {
+   "file": "purplerules.png",
+   "name": "purplerules",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/769602-purplerules.png",
+   "bytes": 5360
+  },
+  {
+   "file": "question.png",
+   "name": "question",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/977720-question.png",
+   "bytes": 14334
+  },
+  {
+   "file": "rainbowwemoji.gif",
+   "name": "rainbowwemoji",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/674059-rainbowwemoji.gif",
+   "bytes": 31419
+  },
+  {
+   "file": "red-alert.gif",
+   "name": "red alert",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/14224-red-alert.gif",
+   "bytes": 98070
+  },
+  {
+   "file": "red-fire.gif",
+   "name": "red fire",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/5038-red-fire.gif",
+   "bytes": 5664
+  },
+  {
+   "file": "red-staff.png",
+   "name": "red staff",
+   "pack": "Staff Pack",
+   "packId": "187769",
+   "source": "https://cdn3.emoji.gg/emojis/92776-red-staff.png",
+   "bytes": 68512
+  },
+  {
+   "file": "red.gif",
+   "name": "red",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/86774-red.gif",
+   "bytes": 211229
+  },
+  {
+   "file": "redarrow.png",
+   "name": "redarrow",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/36802-redarrow.png",
+   "bytes": 6457
+  },
+  {
+   "file": "redheart.gif",
+   "name": "redheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/760599-redheart.gif",
+   "bytes": 248803
+  },
+  {
+   "file": "redlinecrimsonwrench.png",
+   "name": "redlinecrimsonwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/691707-redlinecrimsonwrench.png",
+   "bytes": 3753
+  },
+  {
+   "file": "redrules.png",
+   "name": "redrules",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/827263-redrules.png",
+   "bytes": 5360
+  },
+  {
+   "file": "redtick.gif",
+   "name": "redtick",
+   "pack": "Discord Welcome Decorations Red Black",
+   "packId": "48250",
+   "source": "https://cdn3.emoji.gg/emojis/67197-redtick.gif",
+   "bytes": 190263
+  },
+  {
+   "file": "remove.png",
+   "name": "remove",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/82293-remove.png",
+   "bytes": 47483
+  },
+  {
+   "file": "report-message.png",
+   "name": "report message",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/4645-report-message.png",
+   "bytes": 3519
+  },
+  {
+   "file": "retiredstaff.png",
+   "name": "retiredstaff",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/27933-retiredstaff.png",
+   "bytes": 117975
+  },
+  {
+   "file": "revolvinghearts.gif",
+   "name": "revolvinghearts",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/550682-revolvinghearts.gif",
+   "bytes": 178203
+  },
+  {
+   "file": "rexeyes.png",
+   "name": "rexeyes",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/825594-rexeyes.png",
+   "bytes": 29327
+  },
+  {
+   "file": "roblox.png",
+   "name": "roblox",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/923154-roblox.png",
+   "bytes": 14019
+  },
+  {
+   "file": "rosebloomsparkle.gif",
+   "name": "rosebloomsparkle",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/549596-rosebloomsparkle.gif",
+   "bytes": 4388
+  },
+  {
+   "file": "rosegavel.png",
+   "name": "rosegavel",
+   "pack": "Moderation, members, boosts",
+   "packId": "567432",
+   "source": "https://cdn3.emoji.gg/emojis/701367-rosegavel.png",
+   "bytes": 3129
+  },
+  {
+   "file": "rosegoldanodizedwrench.png",
+   "name": "rosegoldanodizedwrench",
+   "pack": "Developer and Staff Wrench Role Icons",
+   "packId": "391443",
+   "source": "https://cdn3.emoji.gg/emojis/66071-rosegoldanodizedwrench.png",
+   "bytes": 3713
+  },
+  {
+   "file": "rosegoldcheckmark.png",
+   "name": "rosegoldcheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/198056-rosegoldcheckmark.png",
+   "bytes": 2237
+  },
+  {
+   "file": "royalamethystcheckmark.png",
+   "name": "royalamethystcheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/101604-royalamethystcheckmark.png",
+   "bytes": 2266
+  },
+  {
+   "file": "rules.png",
+   "name": "rules",
+   "pack": "Channel Emojis",
+   "packId": "64196",
+   "source": "https://cdn3.emoji.gg/emojis/9733-rules.png",
+   "bytes": 3638
+  },
+  {
+   "file": "sakura-redbull.png",
+   "name": "sakura redbull",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/67586-sakura-redbull.png",
+   "bytes": 46367
+  },
+  {
+   "file": "sakurapastelpinkcheckmark.png",
+   "name": "sakurapastelpinkcheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/84872-sakurapastelpinkcheckmark.png",
+   "bytes": 2296
+  },
+  {
+   "file": "scubbacat.gif",
+   "name": "scubbacat",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/3516-scubbacat.gif",
+   "bytes": 62899
+  },
+  {
+   "file": "search.png",
+   "name": "search",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/808239-search.png",
+   "bytes": 15076
+  },
+  {
+   "file": "security-filter.png",
+   "name": "security filter",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/86717-security-filter.png",
+   "bytes": 5270
+  },
+  {
+   "file": "security-mobile-d.png",
+   "name": "security mobile d",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/8500-security-mobile-d.png",
+   "bytes": 5467
+  },
+  {
+   "file": "seniormoderator-2462.png",
+   "name": "seniormoderator",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/2462-seniormoderator.png",
+   "bytes": 103230
+  },
+  {
+   "file": "seniormoderator.png",
+   "name": "seniormoderator",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/87536-seniormoderator.png",
+   "bytes": 376522
+  },
+  {
+   "file": "settings-white.png",
+   "name": "settings white",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/9256-settings-white.png",
+   "bytes": 4873
+  },
+  {
+   "file": "sheild.png",
+   "name": "sheild",
+   "pack": "Pastel Staff/Mod Shield Role pack",
+   "packId": "477166",
+   "source": "https://cdn3.emoji.gg/emojis/354258-sheild.png",
+   "bytes": 4722
+  },
+  {
+   "file": "shield-161087.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/161087-shield.png",
+   "bytes": 11185
+  },
+  {
+   "file": "shield-285242.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/285242-shield.png",
+   "bytes": 11271
+  },
+  {
+   "file": "shield-378160.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/378160-shield.png",
+   "bytes": 11260
+  },
+  {
+   "file": "shield-445951.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/445951-shield.png",
+   "bytes": 11365
+  },
+  {
+   "file": "shield-531742.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/531742-shield.png",
+   "bytes": 11591
+  },
+  {
+   "file": "shield-583155.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/583155-shield.png",
+   "bytes": 11584
+  },
+  {
+   "file": "shield-679006.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/679006-shield.png",
+   "bytes": 11106
+  },
+  {
+   "file": "shield-701996.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/701996-shield.png",
+   "bytes": 11332
+  },
+  {
+   "file": "shield-814815.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/814815-shield.png",
+   "bytes": 11554
+  },
+  {
+   "file": "shield-867767.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/867767-shield.png",
+   "bytes": 11206
+  },
+  {
+   "file": "shield-908804.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/908804-shield.png",
+   "bytes": 11158
+  },
+  {
+   "file": "shield-961182.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/961182-shield.png",
+   "bytes": 11225
+  },
+  {
+   "file": "shield.png",
+   "name": "shield",
+   "pack": "Color Shields",
+   "packId": "348980",
+   "source": "https://cdn3.emoji.gg/emojis/379414-shield.png",
+   "bytes": 11592
+  },
+  {
+   "file": "sip.png",
+   "name": "sip",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/655065-sip.png",
+   "bytes": 14928
+  },
+  {
+   "file": "slay.png",
+   "name": "slay",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/900868-slay.png",
+   "bytes": 191414
+  },
+  {
+   "file": "sleeping.png",
+   "name": "sleeping",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/8478-sleeping.png",
+   "bytes": 5145
+  },
+  {
+   "file": "sleepybeauty.png",
+   "name": "sleepybeauty",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/355527-sleepybeauty.png",
+   "bytes": 89502
+  },
+  {
+   "file": "smush-aww.gif",
+   "name": "smush aww",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/144119-smush-aww.gif",
+   "bytes": 151862
+  },
+  {
+   "file": "sparklingheart.gif",
+   "name": "sparklingheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/967185-sparklingheart.gif",
+   "bytes": 249546
+  },
+  {
+   "file": "speakinghead.gif",
+   "name": "speakinghead",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/129091-speakinghead.gif",
+   "bytes": 97873
+  },
+  {
+   "file": "ssstarfish.png",
+   "name": "ssstarfish",
+   "pack": "All Discord Needs",
+   "packId": "138113",
+   "source": "https://cdn3.emoji.gg/emojis/21288-ssstarfish.png",
+   "bytes": 197092
+  },
+  {
+   "file": "staff-294025.png",
+   "name": "staff",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/294025-staff.png",
+   "bytes": 11929
+  },
+  {
+   "file": "staff.png",
+   "name": "staff",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/861752-staff.png",
+   "bytes": 14504
+  },
+  {
+   "file": "stats-icon-white.png",
+   "name": "stats icon white",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/5173-stats-icon-white.png",
+   "bytes": 2190
+  },
+  {
+   "file": "student.png",
+   "name": "student",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/945027-student.png",
+   "bytes": 14513
+  },
+  {
+   "file": "subtract.png",
+   "name": "subtract",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/793645-subtract.png",
+   "bytes": 2041
+  },
+  {
+   "file": "supporter.png",
+   "name": "supporter",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/68961-supporter.png",
+   "bytes": 62379
+  },
+  {
+   "file": "talktomedoja.gif",
+   "name": "talktomedoja",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/471399-talktomedoja.gif",
+   "bytes": 218758
+  },
+  {
+   "file": "tepki-aglamak.png",
+   "name": "tepki aglamak",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/752032-tepki-aglamak.png",
+   "bytes": 134722
+  },
+  {
+   "file": "tepki-dogru.png",
+   "name": "tepki dogru",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/160217-tepki-dogru.png",
+   "bytes": 112598
+  },
+  {
+   "file": "tepki-dusunuyor.png",
+   "name": "tepki dusunuyor",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/793215-tepki-dusunuyor.png",
+   "bytes": 124411
+  },
+  {
+   "file": "tepki-eriyen.png",
+   "name": "tepki eriyen",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/229156-tepki-eriyen.png",
+   "bytes": 111023
+  },
+  {
+   "file": "tepki-goz-devirme.png",
+   "name": "tepki goz devirme",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/822878-tepki-goz-devirme.png",
+   "bytes": 114001
+  },
+  {
+   "file": "tepki-goz-kirpma.png",
+   "name": "tepki goz kirpma",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/550579-tepki-goz-kirpma.png",
+   "bytes": 107685
+  },
+  {
+   "file": "tepki-gulumseme.png",
+   "name": "tepki gulumseme",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/292671-tepki-gulumseme.png",
+   "bytes": 106137
+  },
+  {
+   "file": "tepki-havali.png",
+   "name": "tepki havali",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/756203-tepki-havali.png",
+   "bytes": 113845
+  },
+  {
+   "file": "tepki-hayir.png",
+   "name": "tepki hayir",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/887372-tepki-hayir.png",
+   "bytes": 121458
+  },
+  {
+   "file": "tepki-kahkaha.png",
+   "name": "tepki kahkaha",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/499649-tepki-kahkaha.png",
+   "bytes": 100681
+  },
+  {
+   "file": "tepki-kalp-goz.png",
+   "name": "tepki kalp goz",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/734874-tepki-kalp-goz.png",
+   "bytes": 123239
+  },
+  {
+   "file": "tepki-kutlama.png",
+   "name": "tepki kutlama",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/901356-tepki-kutlama.png",
+   "bytes": 113187
+  },
+  {
+   "file": "tepki-sasirma.png",
+   "name": "tepki sasirma",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/313798-tepki-sasirma.png",
+   "bytes": 114815
+  },
+  {
+   "file": "tepki-saskin-bakis.png",
+   "name": "tepki saskin bakis",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/376664-tepki-saskin-bakis.png",
+   "bytes": 111480
+  },
+  {
+   "file": "tepki-sinirli.png",
+   "name": "tepki sinirli",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/850537-tepki-sinirli.png",
+   "bytes": 107388
+  },
+  {
+   "file": "tepki-siritma.png",
+   "name": "tepki siritma",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/191050-tepki-siritma.png",
+   "bytes": 121650
+  },
+  {
+   "file": "tepki-utanmis.png",
+   "name": "tepki utanmis",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/987128-tepki-utanmis.png",
+   "bytes": 114575
+  },
+  {
+   "file": "tepki-uykulu.png",
+   "name": "tepki uykulu",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/306547-tepki-uykulu.png",
+   "bytes": 114596
+  },
+  {
+   "file": "tepki-yalvaris.png",
+   "name": "tepki yalvaris",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/966696-tepki-yalvaris.png",
+   "bytes": 124330
+  },
+  {
+   "file": "tepki-yan-bakis.png",
+   "name": "tepki yan bakis",
+   "pack": "Golden Chat Reactions",
+   "packId": "418010",
+   "source": "https://cdn3.emoji.gg/emojis/52163-tepki-yan-bakis.png",
+   "bytes": 115446
+  },
+  {
+   "file": "tester.png",
+   "name": "tester",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/67414-tester.png",
+   "bytes": 105868
+  },
+  {
+   "file": "thank-you.png",
+   "name": "thank you",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/7877-thank-you.png",
+   "bytes": 104384
+  },
+  {
+   "file": "ticket.png",
+   "name": "ticket",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/392749-ticket.png",
+   "bytes": 15710
+  },
+  {
+   "file": "tiktok-logo.png",
+   "name": "tiktok logo",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/4281-tiktok-logo.png",
+   "bytes": 9166
+  },
+  {
+   "file": "tiktok.png",
+   "name": "tiktok",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/86410-tiktok.png",
+   "bytes": 22332
+  },
+  {
+   "file": "toshi-cuddle-coupon.gif",
+   "name": "toshi cuddle coupon",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/814396-toshi-cuddle-coupon.gif",
+   "bytes": 99114
+  },
+  {
+   "file": "toshi-deadpan.gif",
+   "name": "toshi deadpan",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/512739-toshi-deadpan.gif",
+   "bytes": 141591
+  },
+  {
+   "file": "toshi-dinner.gif",
+   "name": "toshi dinner",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/318443-toshi-dinner.gif",
+   "bytes": 139454
+  },
+  {
+   "file": "toshi-dream-breakfast.gif",
+   "name": "toshi dream breakfast",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/695222-toshi-dream-breakfast.gif",
+   "bytes": 84909
+  },
+  {
+   "file": "toshi-excited.gif",
+   "name": "toshi excited",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/253465-toshi-excited.gif",
+   "bytes": 44246
+  },
+  {
+   "file": "toshi-i-can-sense-it.gif",
+   "name": "toshi i can sense it",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/567820-toshi-i-can-sense-it.gif",
+   "bytes": 239690
+  },
+  {
+   "file": "toshi-just-breathe.gif",
+   "name": "toshi just breathe",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/719101-toshi-just-breathe.gif",
+   "bytes": 98463
+  },
+  {
+   "file": "toshi-locked-in.gif",
+   "name": "toshi locked in",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/792932-toshi-locked-in.gif",
+   "bytes": 144564
+  },
+  {
+   "file": "toshi-newspaper.gif",
+   "name": "toshi newspaper",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/572820-toshi-newspaper.gif",
+   "bytes": 204783
+  },
+  {
+   "file": "toshi-oh-dear.gif",
+   "name": "toshi oh dear",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/961550-toshi-oh-dear.gif",
+   "bytes": 130824
+  },
+  {
+   "file": "toshi-social-battery.gif",
+   "name": "toshi social battery",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/621507-toshi-social-battery.gif",
+   "bytes": 9097
+  },
+  {
+   "file": "toshi-staying-calm.gif",
+   "name": "toshi staying calm",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/395312-toshi-staying-calm.gif",
+   "bytes": 191295
+  },
+  {
+   "file": "toshi-terrific.gif",
+   "name": "toshi terrific",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/54499-toshi-terrific.gif",
+   "bytes": 243122
+  },
+  {
+   "file": "toshi-time-out.gif",
+   "name": "toshi time out",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/690716-toshi-time-out.gif",
+   "bytes": 228743
+  },
+  {
+   "file": "toshi-vacuuming.gif",
+   "name": "toshi vacuuming",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/672631-toshi-vacuuming.gif",
+   "bytes": 243588
+  },
+  {
+   "file": "toshi-waiting-at-table.gif",
+   "name": "toshi waiting at table",
+   "pack": "Toshi Animated Reactions",
+   "packId": "342762",
+   "source": "https://cdn3.emoji.gg/emojis/284834-toshi-waiting-at-table.gif",
+   "bytes": 53687
+  },
+  {
+   "file": "trash.png",
+   "name": "trash",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/4949-trash.png",
+   "bytes": 88724
+  },
+  {
+   "file": "trialmoderator-92235.png",
+   "name": "trialmoderator",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/92235-trialmoderator.png",
+   "bytes": 85966
+  },
+  {
+   "file": "trialmoderator.png",
+   "name": "trialmoderator",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/50265-trialmoderator.png",
+   "bytes": 376543
+  },
+  {
+   "file": "troll.png",
+   "name": "troll",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/4152-troll.png",
+   "bytes": 97109
+  },
+  {
+   "file": "twohearts.gif",
+   "name": "twohearts",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/848967-twohearts.gif",
+   "bytes": 233765
+  },
+  {
+   "file": "unlocked.png",
+   "name": "unlocked",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/116444-unlocked.png",
+   "bytes": 12460
+  },
+  {
+   "file": "utilities.png",
+   "name": "utilities",
+   "pack": "discord bot pack",
+   "packId": "941876",
+   "source": "https://cdn3.emoji.gg/emojis/2716-utilities.png",
+   "bytes": 4080
+  },
+  {
+   "file": "uzay-ay-modulu-anim.gif",
+   "name": "uzay ay modulu anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/8868-uzay-ay-modulu-anim.gif",
+   "bytes": 99122
+  },
+  {
+   "file": "uzay-ay-tasi-anim.gif",
+   "name": "uzay ay tasi anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/434073-uzay-ay-tasi-anim.gif",
+   "bytes": 127520
+  },
+  {
+   "file": "uzay-dolunay-anim.gif",
+   "name": "uzay dolunay anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/60345-uzay-dolunay-anim.gif",
+   "bytes": 128927
+  },
+  {
+   "file": "uzay-dunya-anim.gif",
+   "name": "uzay dunya anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/63138-uzay-dunya-anim.gif",
+   "bytes": 135456
+  },
+  {
+   "file": "uzay-halkali-gezegen-anim.gif",
+   "name": "uzay halkali gezegen anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/348594-uzay-halkali-gezegen-anim.gif",
+   "bytes": 96340
+  },
+  {
+   "file": "uzay-hilal-anim.gif",
+   "name": "uzay hilal anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/953737-uzay-hilal-anim.gif",
+   "bytes": 103893
+  },
+  {
+   "file": "uzay-isaret-cubugu-anim.gif",
+   "name": "uzay isaret cubugu anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/632083-uzay-isaret-cubugu-anim.gif",
+   "bytes": 72630
+  },
+  {
+   "file": "uzay-kara-delik-anim.gif",
+   "name": "uzay kara delik anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/789887-uzay-kara-delik-anim.gif",
+   "bytes": 87725
+  },
+  {
+   "file": "uzay-kuyruklu-yildiz-anim.gif",
+   "name": "uzay kuyruklu yildiz anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/314273-uzay-kuyruklu-yildiz-anim.gif",
+   "bytes": 75810
+  },
+  {
+   "file": "uzay-mini-gunes-anim.gif",
+   "name": "uzay mini gunes anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/184860-uzay-mini-gunes-anim.gif",
+   "bytes": 100706
+  },
+  {
+   "file": "uzay-mini-uydu-anim.gif",
+   "name": "uzay mini uydu anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/721688-uzay-mini-uydu-anim.gif",
+   "bytes": 96261
+  },
+  {
+   "file": "uzay-minik-roket-anim.gif",
+   "name": "uzay minik roket anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/258012-uzay-minik-roket-anim.gif",
+   "bytes": 82580
+  },
+  {
+   "file": "uzay-mor-gezegen-anim.gif",
+   "name": "uzay mor gezegen anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/126239-uzay-mor-gezegen-anim.gif",
+   "bytes": 130844
+  },
+  {
+   "file": "uzay-nebula-anim.gif",
+   "name": "uzay nebula anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/283281-uzay-nebula-anim.gif",
+   "bytes": 127707
+  },
+  {
+   "file": "uzay-teleskop-anim.gif",
+   "name": "uzay teleskop anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/231088-uzay-teleskop-anim.gif",
+   "bytes": 97463
+  },
+  {
+   "file": "uzay-ufo-anim.gif",
+   "name": "uzay ufo anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/300775-uzay-ufo-anim.gif",
+   "bytes": 82062
+  },
+  {
+   "file": "uzay-uzay-kaski-anim.gif",
+   "name": "uzay uzay kaski anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/504551-uzay-uzay-kaski-anim.gif",
+   "bytes": 124396
+  },
+  {
+   "file": "uzay-uzay-kristali-anim.gif",
+   "name": "uzay uzay kristali anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/997295-uzay-uzay-kristali-anim.gif",
+   "bytes": 82469
+  },
+  {
+   "file": "uzay-yildiz-kumesi-anim.gif",
+   "name": "uzay yildiz kumesi anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/540759-uzay-yildiz-kumesi-anim.gif",
+   "bytes": 67778
+  },
+  {
+   "file": "uzay-yildiz-tozu-anim.gif",
+   "name": "uzay yildiz tozu anim",
+   "pack": "Animated Cosmic Icons",
+   "packId": "527266",
+   "source": "https://cdn3.emoji.gg/emojis/38904-uzay-yildiz-tozu-anim.gif",
+   "bytes": 107665
+  },
+  {
+   "file": "verified-green.png",
+   "name": "verified green",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/766839-verified-green.png",
+   "bytes": 34238
+  },
+  {
+   "file": "verifiedskybluecheckmark.png",
+   "name": "verifiedskybluecheckmark",
+   "pack": "Minimal Verified Checkmark Role Icons",
+   "packId": "228026",
+   "source": "https://cdn3.emoji.gg/emojis/680456-verifiedskybluecheckmark.png",
+   "bytes": 2213
+  },
+  {
+   "file": "warning-33036.png",
+   "name": "warning",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/33036-warning.png",
+   "bytes": 66724
+  },
+  {
+   "file": "warning.png",
+   "name": "warning",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/11781-warning.png",
+   "bytes": 8065
+  },
+  {
+   "file": "warnings-12754.png",
+   "name": "warnings",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/12754-warnings.png",
+   "bytes": 130103
+  },
+  {
+   "file": "warnings.png",
+   "name": "warnings",
+   "pack": "Discord Admin Staff Roles",
+   "packId": "28668",
+   "source": "https://cdn3.emoji.gg/emojis/19247-warnings.png",
+   "bytes": 112726
+  },
+  {
+   "file": "website.png",
+   "name": "website",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/926683-website.png",
+   "bytes": 17363
+  },
+  {
+   "file": "whiteheart.gif",
+   "name": "whiteheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/947601-whiteheart.gif",
+   "bytes": 252590
+  },
+  {
+   "file": "whiterules.png",
+   "name": "whiterules",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/416168-whiterules.png",
+   "bytes": 5360
+  },
+  {
+   "file": "whitetick.png",
+   "name": "whitetick",
+   "pack": "discord server utility",
+   "packId": "677677",
+   "source": "https://cdn3.emoji.gg/emojis/411785-whitetick.png",
+   "bytes": 10379
+  },
+  {
+   "file": "windows10.png",
+   "name": "windows10",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/401511-windows10.png",
+   "bytes": 24644
+  },
+  {
+   "file": "winkingroyalty.png",
+   "name": "winkingroyalty",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/567015-winkingroyalty.png",
+   "bytes": 22864
+  },
+  {
+   "file": "wtfrick.gif",
+   "name": "wtfrick",
+   "pack": "BASIC ESSENTIALS",
+   "packId": "47896",
+   "source": "https://cdn3.emoji.gg/emojis/450086-wtfrick.gif",
+   "bytes": 70624
+  },
+  {
+   "file": "yapping.gif",
+   "name": "yapping",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/77643-yapping.gif",
+   "bytes": 166198
+  },
+  {
+   "file": "yellowheart.gif",
+   "name": "yellowheart",
+   "pack": "Animated Heart Emojis",
+   "packId": "703896",
+   "source": "https://cdn3.emoji.gg/emojis/301501-yellowheart.gif",
+   "bytes": 239302
+  },
+  {
+   "file": "yellowrules.png",
+   "name": "yellowrules",
+   "pack": "discord bot",
+   "packId": "610605",
+   "source": "https://cdn3.emoji.gg/emojis/638275-yellowrules.png",
+   "bytes": 5360
+  },
+  {
+   "file": "yes-sir.png",
+   "name": "yes sir",
+   "pack": "Messaging",
+   "packId": "8010",
+   "source": "https://cdn3.emoji.gg/emojis/7465-yes-sir.png",
+   "bytes": 92757
+  },
+  {
+   "file": "yippeee.png",
+   "name": "yippeee",
+   "pack": "Cute Love Reactions",
+   "packId": "635451",
+   "source": "https://cdn3.emoji.gg/emojis/276933-yippeee.png",
+   "bytes": 210084
+  },
+  {
+   "file": "youtube.png",
+   "name": "youtube",
+   "pack": "For Your Discord Onborading",
+   "packId": "19526",
+   "source": "https://cdn3.emoji.gg/emojis/562823-youtube.png",
+   "bytes": 51338
+  }
+ ]
+}
