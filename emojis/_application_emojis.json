@@ -1,0 +1,360 @@
+{
+ "appId": "1585749168658317435",
+ "updatedAt": "2026-12-24T20:49:25.067Z",
+ "emojis": {
+  "blurplecodebracketsicon": {
+   "id": "1585761045514031175",
+   "name": "blurplecodebracketsicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761045514031175.png"
+  },
+  "blurplepuzzlepieceicon": {
+   "id": "1585761048047259880",
+   "name": "blurplepuzzlepieceicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761048047259880.png"
+  },
+  "blurplegamepadicon": {
+   "id": "1585761050534613082",
+   "name": "blurplegamepadicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761050534613082.png"
+  },
+  "blurplecompassicon": {
+   "id": "1585761053004931174",
+   "name": "blurplecompassicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761053004931174.png"
+  },
+  "modshield": {
+   "id": "1585761055320183014",
+   "name": "modshield",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761055320183014.png"
+  },
+  "blurplecrownicon": {
+   "id": "1585761057656545361",
+   "name": "blurplecrownicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761057656545361.png"
+  },
+  "economy": {
+   "id": "1585760988223901866",
+   "name": "economy",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585760988223901866.png"
+  },
+  "blurplesparklesicon": {
+   "id": "1585761059912814735",
+   "name": "blurplesparklesicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761059912814735.png"
+  },
+  "blurplewarningtriangleicon": {
+   "id": "1585761062333194341",
+   "name": "blurplewarningtriangleicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761062333194341.png"
+  },
+  "red-alert": {
+   "id": "1585761065449554141",
+   "name": "red_alert",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761065449554141.gif"
+  },
+  "blurpleinformationcircleicon": {
+   "id": "1585761067689312346",
+   "name": "blurpleinformationcircleicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761067689312346.png"
+  },
+  "fev-help": {
+   "id": "1585761070386249938",
+   "name": "fev_help",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761070386249938.png"
+  },
+  "back": {
+   "id": "1585761073607213077",
+   "name": "back",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761073607213077.png"
+  },
+  "giveaway": {
+   "id": "1585761076190904332",
+   "name": "giveaway",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761076190904332.png"
+  },
+  "blurplerocketicon": {
+   "id": "1585761078544179376",
+   "name": "blurplerocketicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761078544179376.png"
+  },
+  "activ": {
+   "id": "1585761080557309967",
+   "name": "activ",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761080557309967.png"
+  },
+  "disactiv": {
+   "id": "1585761083468292099",
+   "name": "disactiv",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761083468292099.png"
+  },
+  "blurplelightningbolticon": {
+   "id": "1585761085733081091",
+   "name": "blurplelightningbolticon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761085733081091.png"
+  },
+  "person": {
+   "id": "1585761088388079748",
+   "name": "person",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761088388079748.png"
+  },
+  "crimsonlinkchainicon": {
+   "id": "1585761090959052830",
+   "name": "crimsonlinkchainicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761090959052830.png"
+  },
+  "stats-icon-white": {
+   "id": "1585761093199069275",
+   "name": "stats_icon_white",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761093199069275.png"
+  },
+  "tepki-dogru": {
+   "id": "1585761095879106661",
+   "name": "tepki_dogru",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761095879106661.png"
+  },
+  "tepki-hayir": {
+   "id": "1585761100488769628",
+   "name": "tepki_hayir",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761100488769628.png"
+  },
+  "ticket": {
+   "id": "1585761102426415178",
+   "name": "ticket",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761102426415178.png"
+  },
+  "blurplespeechbubblesicon": {
+   "id": "1585761104632619019",
+   "name": "blurplespeechbubblesicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761104632619019.png"
+  },
+  "fev-rules": {
+   "id": "1585761107203858494",
+   "name": "fev_rules",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761107203858494.png"
+  },
+  "crimsonfoldericon": {
+   "id": "1585761109778894969",
+   "name": "crimsonfoldericon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761109778894969.png"
+  },
+  "crimsonclipboardicon": {
+   "id": "1585761111917989902",
+   "name": "crimsonclipboardicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761111917989902.png"
+  },
+  "tepki-kutlama": {
+   "id": "1585761115000807545",
+   "name": "tepki_kutlama",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761115000807545.png"
+  },
+  "clyde-happy": {
+   "id": "1585761117337165874",
+   "name": "clyde_happy",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761117337165874.png"
+  },
+  "clyde-cool": {
+   "id": "1585761119627386962",
+   "name": "clyde_cool",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761119627386962.png"
+  },
+  "clyde-love": {
+   "id": "1585761122508607618",
+   "name": "clyde_love",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761122508607618.png"
+  },
+  "clyde-wink": {
+   "id": "1585761125033709658",
+   "name": "clyde_wink",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761125033709658.png"
+  },
+  "clyde-shocked": {
+   "id": "1585761127634042951",
+   "name": "clyde_shocked",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761127634042951.png"
+  },
+  "clyde-thinking": {
+   "id": "1585761129932521603",
+   "name": "clyde_thinking",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761129932521603.png"
+  },
+  "clyde-zzz": {
+   "id": "1585761132268752937",
+   "name": "clyde_zzz",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761132268752937.png"
+  },
+  "clyde-bot": {
+   "id": "1585761134529618062",
+   "name": "clyde_bot",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761134529618062.png"
+  },
+  "clyde-terminal": {
+   "id": "1585761136865706121",
+   "name": "clyde_terminal",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761136865706121.png"
+  },
+  "toshi-excited": {
+   "id": "1585761139520970892",
+   "name": "toshi_excited",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761139520970892.gif"
+  },
+  "toshi-locked-in": {
+   "id": "1585761142674825358",
+   "name": "toshi_locked_in",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761142674825358.gif"
+  },
+  "toshi-terrific": {
+   "id": "1585761145669558295",
+   "name": "toshi_terrific",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761145669558295.gif"
+  },
+  "toshi-cuddle-coupon": {
+   "id": "1585761149297893376",
+   "name": "toshi_cuddle_coupon",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761149297893376.gif"
+  },
+  "toshi-deadpan": {
+   "id": "1585761152002957405",
+   "name": "toshi_deadpan",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761152002957405.gif"
+  },
+  "toshi-oh-dear": {
+   "id": "1585761154565673021",
+   "name": "toshi_oh_dear",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761154565673021.gif"
+  },
+  "tepki-kahkaha": {
+   "id": "1585761157107679243",
+   "name": "tepki_kahkaha",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761157107679243.png"
+  },
+  "tepki-kalp-goz": {
+   "id": "1585761159842369709",
+   "name": "tepki_kalp_goz",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761159842369709.png"
+  },
+  "tepki-gulumseme": {
+   "id": "1585761162090516604",
+   "name": "tepki_gulumseme",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761162090516604.png"
+  },
+  "tepki-havali": {
+   "id": "1585761165315809280",
+   "name": "tepki_havali",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761165315809280.png"
+  },
+  "tepki-sasirma": {
+   "id": "1585761167882592426",
+   "name": "tepki_sasirma",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761167882592426.png"
+  },
+  "cat-seal": {
+   "id": "1585761175478476891",
+   "name": "cat_seal",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761175478476891.png"
+  },
+  "happy-cat": {
+   "id": "1585761178100043898",
+   "name": "happy_cat",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761178100043898.png"
+  },
+  "slay": {
+   "id": "1585761182093152448",
+   "name": "slay",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761182093152448.png"
+  },
+  "dance": {
+   "id": "1585761185696055326",
+   "name": "dance",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761185696055326.gif"
+  },
+  "inlove": {
+   "id": "1585761187675639929",
+   "name": "inlove",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761187675639929.png"
+  },
+  "pinkheart": {
+   "id": "1585761191480004719",
+   "name": "pinkheart",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761191480004719.gif"
+  },
+  "clover": {
+   "id": "1585761195367862384",
+   "name": "clover",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761195367862384.png"
+  },
+  "red-fire": {
+   "id": "1585761197469470894",
+   "name": "red_fire",
+   "animated": true,
+   "url": "https://cdn.discordapp.com/emojis/1585761197469470894.gif"
+  },
+  "verified-green": {
+   "id": "1585761199688122528",
+   "name": "verified_green",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761199688122528.png"
+  },
+  "blurplediscordlogoicon": {
+   "id": "1585761344479559741",
+   "name": "blurplediscordlogoicon",
+   "animated": false,
+   "url": "https://cdn.discordapp.com/emojis/1585761344479559741.png"
+  }
+ }
+}

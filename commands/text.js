@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { emoji } = require('./_emojis');
 
 const MORSE = {
   A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....',
@@ -67,7 +68,7 @@ module.exports = (api) => {
     if (!s) return miss('sponge <texte>');
     return [...s].map(c => (/\p{L}/u.test(c) ? (Math.random() < 0.5 ? c.toLowerCase() : c.toUpperCase()) : c)).join('');
   });
-  T('clap', 'Separe chaque mot par un clap', ctx => { const s = get(ctx); return s ? s.trim().split(/\s+/).join(' 👏 ') : miss('clap <texte>'); });
+  T('clap', 'Separe chaque mot par un clap', ctx => { const s = get(ctx); return s ? s.trim().split(/\s+/).join(' ' + emoji.clap + ' ') : miss('clap <texte>'); });
   T('vaporwave', 'Convertit le texte en fullwidth vaporwave', ctx => {
     const s = get(ctx);
     if (!s) return miss('vaporwave <texte>');

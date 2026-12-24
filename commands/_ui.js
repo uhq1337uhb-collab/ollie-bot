@@ -1,17 +1,18 @@
 const { EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const { emoji } = require('./_emojis');
 
 const CATEGORY_META = {
-  text: { label: 'Texte & Encodage', short: 'Texte', color: 0x7C5CFF, emoji: '🔤', examples: ['upper', 'base64', 'morse'] },
-  math: { label: 'Maths & Conversions', short: 'Maths', color: 0x06B6D4, emoji: '🧮', examples: ['add', 'factorial', 'roman-encode'] },
-  fun: { label: 'Fun & Jeux', short: 'Fun', color: 0xEC4899, emoji: '🎉', examples: ['8ball', 'roll', 'ship'] },
-  utility: { label: 'Utilitaires', short: 'Utilitaires', color: 0x22C55E, emoji: '🛠️', examples: ['help', 'userinfo', 'serverinfo'] },
-  moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: '🛡️', examples: ['kick', 'ban', 'clear'] },
-  roles: { label: 'Rôles & Salons', short: 'Rôles', color: 0xF59E0B, emoji: '🎭', examples: ['role-create', 'channel-create', 'overwrite-deny'] },
-  economy: { label: 'Économie', short: 'Économie', color: 0xFBBF24, emoji: '💰', examples: ['daily', 'work', 'balance'] },
+  text: { label: 'Texte & Encodage', short: 'Texte', color: 0x7C5CFF, emoji: emoji.text, examples: ['upper', 'base64', 'morse'] },
+  math: { label: 'Maths & Conversions', short: 'Maths', color: 0x06B6D4, emoji: emoji.math, examples: ['add', 'factorial', 'roman-encode'] },
+  fun: { label: 'Fun & Jeux', short: 'Fun', color: 0xEC4899, emoji: emoji.fun, examples: ['8ball', 'roll', 'ship'] },
+  utility: { label: 'Utilitaires', short: 'Utilitaires', color: 0x22C55E, emoji: emoji.utility, examples: ['help', 'userinfo', 'serverinfo'] },
+  moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: emoji.moderation, examples: ['kick', 'ban', 'clear'] },
+  roles: { label: 'Rôles & Salons', short: 'Rôles', color: 0xF59E0B, emoji: emoji.roles, examples: ['role-create', 'channel-create', 'overwrite-deny'] },
+  economy: { label: 'Économie', short: 'Économie', color: 0xFBBF24, emoji: emoji.economy, examples: ['daily', 'work', 'balance'] },
 };
 
 function metaFor(category) {
-  return CATEGORY_META[category] || { label: 'Général', short: 'Général', color: 0x7C5CFF, emoji: '✨', examples: [] };
+  return CATEGORY_META[category] || { label: 'Général', short: 'Général', color: 0x7C5CFF, emoji: emoji.general, examples: [] };
 }
 
 function plural(n, singular, pluralForm) {
@@ -125,7 +126,7 @@ function renderString(ctx, command, text, components) {
     if (info) {
       return toEmbedBuilder(brandEmbed(ctx, {
         color: info.color,
-        author: { name: '⚠️  OLLIE  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
+        author: { name: emoji.warning + '  OLLIE  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
         title: info.title,
         description: chunk,
       }, { category: command ? command.category : undefined }));
@@ -165,7 +166,7 @@ function errorPayload(ctx, command, err) {
   const message = String(err && err.message ? err.message : err).replace(/\`/g, "'").slice(0, 400);
   const data = brandEmbed(ctx, {
     color: 0xEF4444,
-    author: { name: "❌  OLLIE  •  Erreur d'exécution", iconURL: avatarOf(ctx) },
+    author: { name: emoji.error + "  OLLIE  •  Erreur d'exécution", iconURL: avatarOf(ctx) },
     title: 'Oups, quelque chose a coincé',
     description: '> **Commande :** \`' + ctx.prefix + (command ? command.name : '?') + '\`\n> **Erreur :** \`' + message + '\`\n\nRéessaie ou vérifie l\'utilisation avec \`' + ctx.prefix + 'help ' + (command ? command.name : 'help') + '\`.',
   }, {});
@@ -174,16 +175,16 @@ function errorPayload(ctx, command, err) {
 
 function unknownPayload(ctx, name, suggestion) {
   const desc = 'La commande \`' + ctx.prefix + String(name).slice(0, 60) + '\` n\'existe pas.' +
-    (suggestion ? '\n\n💡 Tu voulais peut-être dire \`' + ctx.prefix + suggestion + '\` ?' : '') +
+    (suggestion ? '\n\n' + emoji.info + ' Tu voulais peut-être dire \`' + ctx.prefix + suggestion + '\` ?' : '') +
     '\n\nTape \`' + ctx.prefix + 'help\` pour explorer les ' + ctx.commands.total + ' commandes.';
   const data = brandEmbed(ctx, {
     color: 0xF59E0B,
-    author: { name: '🧭  OLLIE  •  Navigation', iconURL: avatarOf(ctx) },
+    author: { name: emoji.utility + '  OLLIE  •  Navigation', iconURL: avatarOf(ctx) },
     title: 'Commande inconnue',
     description: desc,
   }, {});
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('help:home').setLabel("Ouvrir l'aide").setEmoji('📖').setStyle(ButtonStyle.Primary)
+    new ButtonBuilder().setCustomId('help:home').setLabel("Ouvrir l'aide").setEmoji(emoji.help).setStyle(ButtonStyle.Primary)
   );
   return { embeds: [toEmbedBuilder(data)], components: [row] };
 }
@@ -206,17 +207,17 @@ function helpComponents(ctx, selected) {
   }
   const select = new StringSelectMenuBuilder()
     .setCustomId('help:category')
-    .setPlaceholder('📂  Explorer une catégorie...')
+    .setPlaceholder('Explorer une catégorie...')
     .addOptions(options);
   const row1 = new ActionRowBuilder().addComponents(select);
   const buttons = [
-    new ButtonBuilder().setCustomId('help:home').setLabel('Accueil').setEmoji('🏠').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId('help:random').setLabel('Commande aléatoire').setEmoji('🎲').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId('help:home').setLabel('Accueil').setEmoji(emoji.home).setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId('help:random').setLabel('Commande aléatoire').setEmoji(emoji.random).setStyle(ButtonStyle.Success),
   ];
   if (ctx.client && ctx.client.user) {
     buttons.push(new ButtonBuilder()
       .setLabel('Inviter OLLIE')
-      .setEmoji('✨')
+      .setEmoji(emoji.sparkles)
       .setStyle(ButtonStyle.Link)
       .setURL('https://discord.com/api/oauth2/authorize?client_id=' + ctx.client.user.id + '&permissions=8&scope=bot%20applications.commands'));
   }
@@ -241,15 +242,15 @@ function helpHome(ctx) {
     });
   }
   fields.push({
-    name: '🚀  Démarrage rapide',
+    name: emoji.rocket + '  Démarrage rapide',
     value: '\`\`\`\n' + ctx.prefix + 'help <catégorie>\n' + ctx.prefix + 'help <commande>\n' + ctx.prefix + 'search-commands <mot-clé>\n\`\`\`',
     inline: false,
   });
   const data = {
     color: 0x7C5CFF,
-    author: { name: "✨  OLLIE  •  Centre d'aide", iconURL: avatarOf(ctx) },
+    author: { name: emoji.sparkles + "  OLLIE  •  Centre d'aide", iconURL: avatarOf(ctx) },
     title: "Bienvenue dans l'univers OLLIE",
-    description: '> **' + total + ' commandes. Un seul préfixe : \`' + ctx.prefix + '\`.**\n\nExplore les catégories ci-dessous ou tape \`' + ctx.prefix + 'help <commande>\` pour une fiche détaillée.\n\n🟢 **En ligne**  •  ⚡ **' + ping + ' ms**  •  🏠 **' + guilds + ' ' + plural(guilds, 'serveur') + '**  •  👥 **' + members + ' ' + plural(members, 'membre') + '**',
+    description: '> **' + total + ' commandes. Un seul préfixe : \`' + ctx.prefix + '\`.**\n\nExplore les catégories ci-dessous ou tape \`' + ctx.prefix + 'help <commande>\` pour une fiche détaillée.\n\n' + emoji.online + ' **En ligne**  •  ' + emoji.ping + ' **' + ping + ' ms**  •  ' + emoji.server + ' **' + guilds + ' ' + plural(guilds, 'serveur') + '**  •  ' + emoji.members + ' **' + members + ' ' + plural(members, 'membre') + '**',
     thumbnail: avatarOf(ctx),
     fields,
     footer: 'OLLIE  •  Préfixe ' + ctx.prefix + '  •  ' + total + ' commandes  •  Demandé par ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
@@ -269,8 +270,8 @@ function helpCategory(ctx, key) {
     title: meta.emoji + '  ' + meta.label + '  •  ' + cmds.length + ' commandes',
     description: '> **' + cmds.length + ' commandes** dans cette catégorie.\n\n' + names,
     fields: [
-      { name: '💡  Astuce', value: 'Tape \`' + ctx.prefix + 'help <commande>\` pour afficher la fiche détaillée et les alias.', inline: false },
-      { name: '✨  Exemples', value: meta.examples.map(function (e) { return '\`' + ctx.prefix + e + '\`'; }).join('  '), inline: false },
+      { name: emoji.info + '  Astuce', value: 'Tape \`' + ctx.prefix + 'help <commande>\` pour afficher la fiche détaillée et les alias.', inline: false },
+      { name: emoji.sparkles + '  Exemples', value: meta.examples.map(function (e) { return '\`' + ctx.prefix + e + '\`'; }).join('  '), inline: false },
     ],
     footer: 'OLLIE  •  Préfixe ' + ctx.prefix + '  •  ' + cmds.length + ' commandes  •  ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
     timestamp: new Date().toISOString(),
@@ -282,9 +283,9 @@ function helpCommand(ctx, cmd) {
   const meta = metaFor(cmd.category);
   const usage = ctx.prefix + cmd.name + (cmd.usage ? ' ' + cmd.usage : '');
   const fields = [
-    { name: '📂  Catégorie', value: meta.emoji + '  ' + meta.label + '  (\`' + ctx.prefix + 'help ' + cmd.category + '\`)', inline: false },
-    { name: '⌨️  Utilisation', value: '\`\`\`\n' + usage + '\n\`\`\`', inline: false },
-    { name: '🔗  Alias', value: cmd.aliases && cmd.aliases.length ? cmd.aliases.map(function (a) { return '\`' + ctx.prefix + a + '\`'; }).join('  ') : 'Aucun', inline: false },
+    { name: emoji.folder + '  Catégorie', value: meta.emoji + '  ' + meta.label + '  (\`' + ctx.prefix + 'help ' + cmd.category + '\`)', inline: false },
+    { name: emoji.clipboard + '  Utilisation', value: '\`\`\`\n' + usage + '\n\`\`\`', inline: false },
+    { name: emoji.link + '  Alias', value: cmd.aliases && cmd.aliases.length ? cmd.aliases.map(function (a) { return '\`' + ctx.prefix + a + '\`'; }).join('  ') : 'Aucun', inline: false },
   ];
   const data = {
     color: meta.color,
@@ -326,18 +327,18 @@ function buildPollPayload(poll) {
   const noPct = total ? 100 - yesPct : 0;
   const barLen = 18;
   const yesBars = total ? Math.round(barLen * yes / total) : 0;
-  const bar = '🟩'.repeat(yesBars) + '⬛'.repeat(barLen - yesBars);
+  const bar = emoji.online.repeat(yesBars) + emoji.offline.repeat(barLen - yesBars);
   const data = {
     color: poll.kind === 'quick' ? 0x22D3EE : 0xEC4899,
-    author: { name: '📊  OLLIE  •  Sondage en direct', iconURL: poll.avatar },
-    title: poll.kind === 'quick' ? '⚡  Vrai ou faux ?' : '📊  Sondage',
-    description: '> **' + poll.question + '**\n\n' + bar + '\n\n✅ **' + poll.yesLabel + '**  •  ' + yes + ' ' + plural(yes, 'vote') + '  (' + yesPct + '%)\n❌ **' + poll.noLabel + '**  •  ' + no + ' ' + plural(no, 'vote') + '  (' + noPct + '%)',
-    footer: '🗳️  Clique sur un bouton pour voter  •  ' + total + ' ' + plural(total, 'vote') + '  •  Proposé par ' + poll.authorName,
+    author: { name: emoji.stats + '  OLLIE  •  Sondage en direct', iconURL: poll.avatar },
+    title: poll.kind === 'quick' ? emoji.ping + '  Vrai ou faux ?' : emoji.stats + '  Sondage',
+    description: '> **' + poll.question + '**\n\n' + bar + '\n\n' + emoji.check + ' **' + poll.yesLabel + '**  •  ' + yes + ' ' + plural(yes, 'vote') + '  (' + yesPct + '%)\n' + emoji.cross + ' **' + poll.noLabel + '**  •  ' + no + ' ' + plural(no, 'vote') + '  (' + noPct + '%)',
+    footer: emoji.vote + '  Clique sur un bouton pour voter  •  ' + total + ' ' + plural(total, 'vote') + '  •  Proposé par ' + poll.authorName,
     timestamp: new Date().toISOString(),
   };
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('poll:' + poll.id + ':yes').setLabel(poll.yesLabel + ' • ' + yes).setEmoji('✅').setStyle(ButtonStyle.Success),
-    new ButtonBuilder().setCustomId('poll:' + poll.id + ':no').setLabel(poll.noLabel + ' • ' + no).setEmoji('❌').setStyle(ButtonStyle.Danger)
+    new ButtonBuilder().setCustomId('poll:' + poll.id + ':yes').setLabel(poll.yesLabel + ' • ' + yes).setEmoji(emoji.check).setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId('poll:' + poll.id + ':no').setLabel(poll.noLabel + ' • ' + no).setEmoji(emoji.cross).setStyle(ButtonStyle.Danger)
   );
   return { embeds: [toEmbedBuilder(data)], components: [row] };
 }

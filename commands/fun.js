@@ -1,5 +1,6 @@
 const { rand, pick, shuffle } = require('./_util');
 const ui = require('./_ui');
+const { random: RANDOM_EMOJIS } = require('./_emojis');
 
 const JOKES = [
   'Pourquoi les plongeurs plongent-ils toujours en arriere et jamais en avant ? Parce que sinon ils tombent dans le bateau.',
@@ -193,7 +194,7 @@ function rollDice(expr) {
   return expr + ' -> [' + rolls.join(', ') + ']' + bonusTxt + ' = ' + total;
 }
 
-const EMOJIS = ['😀','😂','😎','🥳','😴','🤔','😇','🥵','😭','🤯','👀','🔥','✨','💀','🤡','👻','🐸','🐙','🦊','🐼','🍕','🍔','🍟','🌮','🍩','🍎','⚡','🌍','🌙','⭐'];
+const EMOJIS = RANDOM_EMOJIS;
 const TAROT = [
   ['Le Mat', 'nouveau depart, liberte, spontaneite'],
   ['Le Bateleur', 'initiative, talent, creation'],

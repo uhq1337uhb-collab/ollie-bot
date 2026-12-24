@@ -17,6 +17,7 @@
 !/emojis/*.png
 !/emojis/*.gif
 !/emojis/_manifest.json
+!/emojis/_application_emojis.json
 
 # Jamais de secrets ni de donnees locales dans git
 config.json

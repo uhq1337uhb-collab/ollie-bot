@@ -125,7 +125,9 @@
   }
   .cat:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.2); }
   .cat .glow { position: absolute; width: 110px; height: 110px; border-radius: 50%; filter: blur(38px); opacity: 0.35; right: -30px; top: -40px; background: var(--c); }
-  .cat .emoji { font-size: 22px; }
+  .cat .emoji { width: 32px; height: 32px; display: flex; align-items: center; }
+  .cat .emoji img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+  .cta img { width: 18px; height: 18px; object-fit: contain; }
   .cat .name { margin-top: 10px; font-weight: 700; font-size: 14px; }
   .cat .count { margin-top: 4px; color: var(--muted); font-size: 12px; }
   .cat .count b { color: var(--c); font-size: 14px; }
@@ -186,8 +188,8 @@
         <div class="chip"><b>+ship</b> compatibilité</div>
       </div>
       <div class="hero-actions">
-        <a class="cta" id="invite-link" href="#" target="_blank" rel="noopener">✨ Ajouter OLLIE à ton serveur</a>
-        <a class="cta cta-ghost" id="server-link" href="#" target="_blank" rel="noopener" style="display:none">💬 Rejoindre le serveur Discord</a>
+        <a class="cta" id="invite-link" href="#" target="_blank" rel="noopener"><img src="/emojis/blurplediscordlogoicon.png" alt=""> Ajouter OLLIE à ton serveur</a>
+        <a class="cta cta-ghost" id="server-link" href="#" target="_blank" rel="noopener" style="display:none"><img src="/emojis/blurplespeechbubblesicon.png" alt=""> Rejoindre le serveur Discord</a>
       </div>
     </div>
     <div class="card orb-card">
@@ -249,13 +251,13 @@
 <script>
 (function () {
   var META = {
-    text: ['🔤', 'Texte & Encodage', '#7C5CFF'],
-    math: ['🧮', 'Maths & Conversions', '#06B6D4'],
-    fun: ['🎉', 'Fun & Jeux', '#EC4899'],
-    utility: ['🛠️', 'Utilitaires', '#22C55E'],
-    moderation: ['🛡️', 'Modération', '#EF4444'],
-    roles: ['🎭', 'Rôles & Salons', '#F59E0B'],
-    economy: ['💰', 'Économie', '#FBBF24']
+    text: ['blurplecodebracketsicon.png', 'Texte & Encodage', '#7C5CFF'],
+    math: ['blurplepuzzlepieceicon.png', 'Maths & Conversions', '#06B6D4'],
+    fun: ['blurplegamepadicon.png', 'Fun & Jeux', '#EC4899'],
+    utility: ['blurplecompassicon.png', 'Utilitaires', '#22C55E'],
+    moderation: ['modshield.png', 'Modération', '#EF4444'],
+    roles: ['blurplecrownicon.png', 'Rôles & Salons', '#F59E0B'],
+    economy: ['economy.png', 'Économie', '#FBBF24']
   };
   var $ = function (id) { return document.getElementById(id); };
   function fmtNum(n) {
@@ -279,7 +281,7 @@
       var count = categories[key];
       if (count === undefined) continue;
       var meta = META[key];
-      html += '<div class="cat" style="--c:' + meta[2] + '"><div class="glow"></div><div class="emoji">' + meta[0] + '</div><div class="name">' + meta[1] + '</div><div class="count"><b>' + count + '</b> commandes</div></div>';
+      html += '<div class="cat" style="--c:' + meta[2] + '"><div class="glow"></div><div class="emoji"><img src="/emojis/' + meta[0] + '" alt="" loading="lazy"></div><div class="name">' + meta[1] + '</div><div class="count"><b>' + count + '</b> commandes</div></div>';
     }
     el.innerHTML = html;
     catsBuilt = true;

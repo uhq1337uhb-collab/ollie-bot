@@ -246,6 +246,27 @@ const server = http.createServer((req, res) => {
       res.end(head ? undefined : body);
       return;
     }
+    if (url.pathname.startsWith('/emojis/')) {
+      const name = url.pathname.slice('/emojis/'.length);
+      // Whitelist strict : uniquement les fichiers plats du dossier emojis/ (aucun sous-dossier, aucune traversee).
+      if (/^[A-Za-z0-9_-]+\.(png|gif)$/i.test(name)) {
+        const filePath = path.join(__dirname, 'emojis', name);
+        fs.readFile(filePath, (err, data) => {
+          if (err) {
+            res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+            res.end('Not found');
+            return;
+          }
+          res.writeHead(200, {
+            'Content-Type': /\.gif$/i.test(name) ? 'image/gif' : 'image/png',
+            'Cache-Control': 'public, max-age=86400',
+            'Content-Length': data.length,
+          });
+          res.end(head ? undefined : data);
+        });
+        return;
+      }
+    }
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not found');
   } catch (err) {
