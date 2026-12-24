@@ -2,7 +2,7 @@
   "name": "ezz-discord-bot-500",
   "version": "1.0.0",
   "private": true,
-  "description": "Bot Discord prefix + avec 500 commandes",
+  "description": "Bot Discord prefix + avec 518 commandes",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
