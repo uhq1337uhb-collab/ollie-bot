@@ -23,7 +23,7 @@ function targetError(ctx, target) {
   return null;
 }
 
-async function purgeWhere(ctx, count, predicate) {
+async function clearWhere(ctx, count, predicate) {
   const n = Math.min(100, Math.max(1, Math.floor(Number(count) || 50)));
   const fetched = await ctx.channel.messages.fetch({ limit: n });
   const targets = fetched.filter(predicate);
@@ -33,7 +33,7 @@ async function purgeWhere(ctx, count, predicate) {
 }
 
 module.exports = (api) => {
-  const M = (name, desc, fn) => api.add(name, 'moderation', desc, fn);
+  const M = (name, desc, fn, opts) => api.add(name, 'moderation', desc, fn, opts || {});
   const miss = (u) => 'Utilisation: +' + u;
 
   M('kick', 'Expulse un membre', async ctx => {
@@ -171,51 +171,51 @@ module.exports = (api) => {
     return 'Avertissement supprime: ' + removed.reason;
   });
 
-  M('purge', 'Supprime les N derniers messages du salon (1-100)', async ctx => {
+  M('clear', 'Efface les N derniers messages du salon (1-100)', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
     const n = Math.floor(Number(ctx.args[0]));
-    if (!Number.isFinite(n) || n < 1 || n > 100) return miss('purge <1-100>');
+    if (!Number.isFinite(n) || n < 1 || n > 100) return miss('clear <1-100>');
     const deleted = await ctx.channel.bulkDelete(n, true);
     return 'Messages supprimes: ' + deleted.size;
-  });
+  }, { usage: '<1-100>' });
 
-  M('purge-user', 'Supprime les N derniers messages d un membre', async ctx => {
+  M('clear-user', 'Supprime les N derniers messages d un membre', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
     const target = await resolveMember(ctx.message, ctx.args[0]);
-    if (!target) return miss('purge-user <membre> [nombre 1-100]');
-    return purgeWhere(ctx, ctx.args[1] || 50, m => m.author.id === target.id);
+    if (!target) return miss('clear-user <membre> [nombre 1-100]');
+    return clearWhere(ctx, ctx.args[1] || 50, m => m.author.id === target.id);
   });
 
-  M('purge-bots', 'Supprime les messages des bots', async ctx => {
+  M('clear-bots', 'Supprime les messages des bots', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
-    return purgeWhere(ctx, ctx.args[0] || 50, m => m.author.bot);
+    return clearWhere(ctx, ctx.args[0] || 50, m => m.author.bot);
   });
 
-  M('purge-embeds', 'Supprime les messages contenant un embed', async ctx => {
+  M('clear-embeds', 'Supprime les messages contenant un embed', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
-    return purgeWhere(ctx, ctx.args[0] || 50, m => m.embeds && m.embeds.length > 0);
+    return clearWhere(ctx, ctx.args[0] || 50, m => m.embeds && m.embeds.length > 0);
   });
 
-  M('purge-text', 'Supprime les messages contenant un texte: +purge-text <texte> [nombre]', async ctx => {
+  M('clear-text', 'Supprime les messages contenant un texte: +clear-text <texte> [nombre]', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
     const needle = (ctx.args[0] || '').toLowerCase();
-    if (!needle) return miss('purge-text <texte> [nombre]');
-    return purgeWhere(ctx, ctx.args[1] || 50, m => (m.content || '').toLowerCase().includes(needle));
+    if (!needle) return miss('clear-text <texte> [nombre]');
+    return clearWhere(ctx, ctx.args[1] || 50, m => (m.content || '').toLowerCase().includes(needle));
   });
 
-  M('purge-links', 'Supprime les messages contenant un lien', async ctx => {
+  M('clear-links', 'Supprime les messages contenant un lien', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
-    return purgeWhere(ctx, ctx.args[0] || 50, m => /https?:\/\//i.test(m.content || ''));
+    return clearWhere(ctx, ctx.args[0] || 50, m => /https?:\/\//i.test(m.content || ''));
   });
 
-  M('purge-invites', 'Supprime les messages contenant une invitation Discord', async ctx => {
+  M('clear-invites', 'Supprime les messages contenant une invitation Discord', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
-    return purgeWhere(ctx, ctx.args[0] || 50, m => /(discord\.gg|discord\.com\/invite)\//i.test(m.content || ''));
+    return clearWhere(ctx, ctx.args[0] || 50, m => /(discord\.gg|discord\.com\/invite)\//i.test(m.content || ''));
   });
 
-  M('purge-mentions', 'Supprime les messages contenant des mentions', async ctx => {
+  M('clear-mentions', 'Supprime les messages contenant des mentions', async ctx => {
     if (!hasPerm(ctx, 'ManageMessages')) return 'Permission Gerer les messages requise.';
-    return purgeWhere(ctx, ctx.args[0] || 50, m => {
+    return clearWhere(ctx, ctx.args[0] || 50, m => {
       if (!m.mentions) return false;
       if (m.mentions.everyone) return true;
       return !!((m.mentions.users && m.mentions.users.size) || (m.mentions.roles && m.mentions.roles.size));

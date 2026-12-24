@@ -5,7 +5,7 @@ const CATEGORY_META = {
   math: { label: 'Maths & Conversions', short: 'Maths', color: 0x06B6D4, emoji: '🧮', examples: ['add', 'factorial', 'roman-encode'] },
   fun: { label: 'Fun & Jeux', short: 'Fun', color: 0xEC4899, emoji: '🎉', examples: ['8ball', 'roll', 'ship'] },
   utility: { label: 'Utilitaires', short: 'Utilitaires', color: 0x22C55E, emoji: '🛠️', examples: ['help', 'userinfo', 'serverinfo'] },
-  moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: '🛡️', examples: ['kick', 'ban', 'purge'] },
+  moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: '🛡️', examples: ['kick', 'ban', 'clear'] },
   roles: { label: 'Rôles & Salons', short: 'Rôles', color: 0xF59E0B, emoji: '🎭', examples: ['role-create', 'channel-create', 'overwrite-deny'] },
   economy: { label: 'Économie', short: 'Économie', color: 0xFBBF24, emoji: '💰', examples: ['daily', 'work', 'balance'] },
 };

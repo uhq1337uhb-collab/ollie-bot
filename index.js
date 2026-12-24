@@ -292,9 +292,21 @@ client.once('clientReady', () => {
   updatePresence();
 });
 
+async function sendPayload(message, payload) {
+  const options = { ...payload, allowedMentions: { parse: [] } };
+  try {
+    return await message.reply(options);
+  } catch (replyErr) {
+    if (message.channel && typeof message.channel.send === 'function') {
+      return await message.channel.send(options);
+    }
+    throw replyErr;
+  }
+}
+
 client.on('messageCreate', async (message) => {
   if (!message || !message.author || message.author.bot) return;
-  const content = message.content || '';
+  const content = String(message.content || '').trim();
   if (!content.startsWith(state.prefix)) return;
   const raw = content.slice(state.prefix.length).trim();
   if (!raw) return;
@@ -305,8 +317,9 @@ client.on('messageCreate', async (message) => {
   ctx.args = args;
   ctx.argString = args.join(' ');
   if (!command) {
+    log('[INCONNU] ' + state.prefix + name + ' par ' + message.author.username);
     try {
-      await message.reply({ ...ui.unknownPayload(ctx, name, closestCommand(name)), allowedMentions: { parse: [] } });
+      await sendPayload(message, ui.unknownPayload(ctx, name, closestCommand(name)));
     } catch (err) {
       console.error('[REPLY] ' + (err && err.message ? err.message : err));
     }
@@ -314,19 +327,18 @@ client.on('messageCreate', async (message) => {
   }
   state.usage.executed++;
   state.usage.byCommand.set(command.name, (state.usage.byCommand.get(command.name) || 0) + 1);
+  log('[CMD] +' + command.name + ' par ' + message.author.username + (message.guild ? ' @ ' + message.guild.name : ' (DM)'));
   try {
     const result = await command.execute(ctx);
     const payload = ui.renderResult(ctx, command, result);
-    if (payload) await message.reply({ ...payload, allowedMentions: { parse: [] } });
+    if (payload) await sendPayload(message, payload);
   } catch (err) {
     state.usage.errors++;
     console.error('[ERREUR] +' + command.name + ':', err);
     try {
-      await message.reply({ ...ui.errorPayload(ctx, command, err), allowedMentions: { parse: [] } });
+      await sendPayload(message, ui.errorPayload(ctx, command, err));
     } catch (replyErr) {
-      if (message.channel && typeof message.channel.send === 'function') {
-        await message.channel.send({ ...ui.errorPayload(ctx, command, err), allowedMentions: { parse: [] } }).catch(() => {});
-      }
+      console.error('[REPLY] ' + (replyErr && replyErr.message ? replyErr.message : replyErr));
     }
   }
 });

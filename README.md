@@ -21,7 +21,7 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **exactement 500 comma
 | 🧮 Maths & Conversions (`math`) | 100 | `+add`, `+factorial`, `+roman-encode` |
 | 🎉 Fun & Jeux (`fun`) | 85 | `+8ball`, `+roll 2d20+3`, `+poll` |
 | 🛠️ Utilitaires (`utility`) | 80 | `+help`, `+userinfo`, `+serverinfo` |
-| 🛡️ Modération (`moderation`) | 41 | `+kick`, `+ban`, `+purge` |
+| 🛡️ Modération (`moderation`) | 41 | `+kick`, `+ban`, `+clear` |
 | 🎭 Rôles & Salons (`roles`) | 37 | `+role-create`, `+channel-create`, `+overwrite-deny` |
 | 💰 Économie (`economy`) | 37 | `+daily`, `+work`, `+balance` |
 
