@@ -39,6 +39,7 @@ L'owner est défini par `OWNER_ID` (par défaut `1585745568842391673`).
 1. L'owner tape `+addbuyer <id utilisateur> <token du bot>` dans un salon où le bot principal est présent. Le message contenant le token est supprimé automatiquement, le token est validé auprès de Discord puis conservé uniquement côté serveur (jamais renvoyé dans les réponses, le dashboard ou `/api/status`).
 2. Le bot de l'acheteur se connecte immédiatement avec les mêmes 500 commandes, le préfixe `+` et se reconnecte automatiquement.
 3. L'acheteur dispose de `+mybot`, `+mybot-restart`, `+mybot-invite` et `+buyer-guide`. Les commandes `owner` sont toujours refusées aux clients hébergés.
+   Le bot acheteur doit avoir l'option **Message Content Intent** activée dans son portail développeur (Bot > Privileged Gateway Intents) ; sinon `+addbuyer` indique précisément quoi activer.
 4. `+removebuyer <id utilisateur>` arrête le client et retire l'acheteur ; `+buyer-restart <id>` le redémarre ; `+buyers` et `+buyer-info <id>` affichent l'état.
 
 ### Persistance
