@@ -1,0 +1,22 @@
+# Le depot ne contient que le bot OLLIE (le dossier de travail contient aussi d'autres projets)
+/*
+!/.gitignore
+!/README.md
+!/index.js
+!/package.json
+!/package-lock.json
+!/render.yaml
+!/config.example.json
+!/.node-version
+!/commands/
+!/commands/*.js
+!/lib/
+!/lib/dashboard.html
+!/lib/avatar.png
+
+# Jamais de secrets ni de donnees locales dans git
+config.json
+data/
+node_modules/
+.env
+*.log

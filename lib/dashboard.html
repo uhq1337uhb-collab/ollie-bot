@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLLIE • Bot Discord — 500 commandes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #070a17;
+    --panel: rgba(18, 23, 46, 0.72);
+    --panel-2: rgba(255, 255, 255, 0.045);
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #eef1ff;
+    --muted: #8e97bd;
+    --violet: #7c5cff;
+    --cyan: #22d3ee;
+    --pink: #ec4899;
+    --green: #22c55e;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+  .aurora {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(124, 92, 255, 0.32), transparent 60%),
+      radial-gradient(900px 520px at 88% 8%, rgba(34, 211, 238, 0.20), transparent 60%),
+      radial-gradient(900px 620px at 55% 110%, rgba(236, 72, 153, 0.18), transparent 60%);
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; animation: float 16s ease-in-out infinite; }
+  .orb.a { width: 380px; height: 380px; background: #7c5cff; top: -120px; left: -80px; }
+  .orb.b { width: 320px; height: 320px; background: #22d3ee; top: 18%; right: -100px; animation-delay: -5s; }
+  .orb.c { width: 360px; height: 360px; background: #ec4899; bottom: -160px; left: 35%; animation-delay: -9s; }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(18px, -24px, 0) scale(1.08); }
+  }
+  .grid-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse at 50% 10%, black 20%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 10%, black 20%, transparent 72%);
+  }
+  .shell { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 56px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0 30px; }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--violet), var(--cyan)); color: white; font-weight: 800; font-size: 22px;
+    box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+  }
+  .brand-name { font-size: 20px; font-weight: 800; letter-spacing: 0.14em; }
+  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px;
+    background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.32); color: #86efac; font-weight: 600; font-size: 13px;
+  }
+  .status-pill.starting { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.32); color: #fde68a; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.55); } 70% { box-shadow: 0 0 0 9px rgba(134, 239, 172, 0); } 100% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0); } }
+  .hero {
+    display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; align-items: stretch; margin-bottom: 22px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
+  }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #b9b0ff; font-weight: 700; margin-bottom: 16px; }
+  .eyebrow span { padding: 5px 10px; border-radius: 999px; background: rgba(124, 92, 255, 0.16); border: 1px solid rgba(124, 92, 255, 0.3); letter-spacing: 0.08em; }
+  h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.03em; font-weight: 800; }
+  .grad { background: linear-gradient(100deg, #b7a6ff 0%, #7c5cff 35%, #22d3ee 70%, #ec4899 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: #b7bfe0; font-size: 16px; line-height: 1.7; margin: 0 0 22px; max-width: 56ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,0.055); border: 1px solid var(--line); color: #dfe4ff; }
+  .chip b { color: var(--cyan); font-weight: 600; }
+  .hero-actions { margin-top: 20px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #06081a; font-weight: 800; font-size: 14px;
+    text-decoration: none; box-shadow: 0 14px 34px rgba(124, 92, 255, 0.35); transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .orb-card { display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .orb-card::before {
+    content: ''; position: absolute; inset: -40% -20% auto auto; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.55), transparent 68%); filter: blur(8px);
+  }
+  .orb-top { display: flex; align-items: center; gap: 12px; position: relative; }
+  .avatar { width: 50px; height: 50px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: linear-gradient(135deg, var(--violet), var(--cyan)); object-fit: cover; }
+  .bot-name { font-weight: 700; font-size: 16px; }
+  .bot-tag { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .ping-big { margin-top: 28px; position: relative; }
+  .ping-val { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .ping-label { color: var(--muted); font-size: 12px; margin-top: 7px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pulse-line { display: flex; align-items: flex-end; gap: 4px; height: 44px; margin-top: 18px; position: relative; }
+  .pulse-line i { display: block; flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--cyan), rgba(34, 211, 238, 0.1)); opacity: 0.8; animation: wave 2.4s ease-in-out infinite; }
+  .pulse-line i:nth-child(2n) { animation-delay: -0.6s; opacity: 0.55; }
+  .pulse-line i:nth-child(3n) { animation-delay: -1.2s; opacity: 0.7; }
+  @keyframes wave { 0%, 100% { height: 32%; } 50% { height: 100%; } }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 22px; }
+  .stat { padding: 18px 16px; border-radius: 18px; background: var(--panel-2); border: 1px solid var(--line); min-width: 0; }
+  .stat .v { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; margin-top: 6px; }
+  .section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+  .section-title h2 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+  .section-title span { color: var(--muted); font-size: 12px; }
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+  .cat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; position: relative; overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .cat:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.2); }
+  .cat .glow { position: absolute; width: 110px; height: 110px; border-radius: 50%; filter: blur(38px); opacity: 0.35; right: -30px; top: -40px; background: var(--c); }
+  .cat .emoji { font-size: 22px; }
+  .cat .name { margin-top: 10px; font-weight: 700; font-size: 14px; }
+  .cat .count { margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .cat .count b { color: var(--c); font-size: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .step .num { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: rgba(124, 92, 255, 0.18); color: #cfc5ff; margin-bottom: 12px; }
+  .step h3 { margin: 0 0 7px; font-size: 15px; }
+  .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .top-list { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .top-empty { color: var(--muted); font-size: 13px; }
+  .top-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 999px; background: rgba(124, 92, 255, 0.13); border: 1px solid rgba(124, 92, 255, 0.3); font-size: 13px; color: #e4e0ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .top-pill b { color: var(--cyan); }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #6f789d; font-size: 12px; padding: 26px 4px 0; }
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .cats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .shell { width: calc(100% - 26px); padding-top: 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+    .card { padding: 22px; border-radius: 20px; }
+    .cats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora">
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+</div>
+<div class="grid-bg"></div>
+
+<div class="shell">
+  <header>
+    <div class="brand">
+      <div class="logo">O</div>
+      <div>
+        <div class="brand-name">OLLIE</div>
+        <div class="brand-sub">Bot Discord • 500 commandes • préfixe +</div>
+      </div>
+    </div>
+    <div class="status-pill starting" id="status-pill"><span class="dot"></span><span id="status-text">Connexion...</span></div>
+  </header>
+
+  <div class="hero">
+    <div class="card">
+      <div class="eyebrow"><span>LIVE</span> 500 commandes, une seule âme</div>
+      <h1>Ton serveur mérite un bot <span class="grad">vraiment stylé.</span></h1>
+      <p class="lead">Texte, maths, fun, modération, rôles, économie : 500 commandes orchestrées avec des embeds soignés, des menus interactifs et des sondages en direct. Un seul préfixe : <b style="color:#eef1ff">+</b>.</p>
+      <div class="chips">
+        <div class="chip"><b>+help</b> menu interactif</div>
+        <div class="chip"><b>+daily</b> économie</div>
+        <div class="chip"><b>+roll</b> 2d20+3</div>
+        <div class="chip"><b>+poll</b> sondage live</div>
+        <div class="chip"><b>+ship</b> compatibilité</div>
+      </div>
+      <div class="hero-actions">
+        <a class="cta" id="invite-link" href="#" target="_blank" rel="noopener">✨ Ajouter OLLIE à ton serveur</a>
+      </div>
+    </div>
+    <div class="card orb-card">
+      <div class="orb-top">
+        <img class="avatar" id="bot-avatar" alt="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E">
+        <div>
+          <div class="bot-name" id="bot-name">OLLIE</div>
+          <div class="bot-tag" id="bot-tag">en attente de connexion</div>
+        </div>
+      </div>
+      <div class="ping-big">
+        <div class="ping-val" id="ping-big">— ms</div>
+        <div class="ping-label">Latence WebSocket en temps réel</div>
+      </div>
+      <div class="pulse-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="st-commands">500</div><div class="k">Commandes</div></div>
+    <div class="stat"><div class="v" id="st-guilds">—</div><div class="k">Serveurs</div></div>
+    <div class="stat"><div class="v" id="st-members">—</div><div class="k">Membres</div></div>
+    <div class="stat"><div class="v" id="st-used">—</div><div class="k">Commandes exécutées</div></div>
+    <div class="stat"><div class="v" id="st-ping">— ms</div><div class="k">Ping</div></div>
+    <div class="stat"><div class="v" id="st-uptime">—</div><div class="k">Uptime</div></div>
+  </div>
+
+  <div class="section-title"><h2>Explorer les catégories</h2><span>mises à jour en direct</span></div>
+  <div class="cats" id="cats"></div>
+
+  <div class="section-title"><h2>Simple comme un préfixe</h2><span>+help pour commencer</span></div>
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>Invite OLLIE</h3>
+      <p>Ajoute le bot à ton serveur avec les permissions nécessaires, puis tape <b>+help</b> pour ouvrir le menu interactif.</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>Explore les 500 commandes</h3>
+      <p>Choisis une catégorie dans le menu déroulant, tape <b>+help &lt;commande&gt;</b> ou cherche avec <b>+search-commands</b>.</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>Profite</h3>
+      <p>Modération, rôles, salons, économie, sondages, jeux et transformations de texte : tout est prêt, stylé et instantané.</p>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>Top commandes</h2><span>classement en direct</span></div>
+  <div class="top-list" id="top-commands"><span class="top-empty">Aucune commande exécutée pour l'instant — tape <b>+help</b> dans Discord.</span></div>
+
+  <footer>
+    <span>OLLIE • Bot Discord — 500 commandes — préfixe +</span>
+    <span>discord.js • hébergé sur Render • dashboard live</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var META = {
+    text: ['🔤', 'Texte & Encodage', '#7C5CFF'],
+    math: ['🧮', 'Maths & Conversions', '#06B6D4'],
+    fun: ['🎉', 'Fun & Jeux', '#EC4899'],
+    utility: ['🛠️', 'Utilitaires', '#22C55E'],
+    moderation: ['🛡️', 'Modération', '#EF4444'],
+    roles: ['🎭', 'Rôles & Salons', '#F59E0B'],
+    economy: ['💰', 'Économie', '#FBBF24']
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function fmtNum(n) {
+    if (n === null || n === undefined) return '—';
+    return Number(n).toLocaleString('fr-FR');
+  }
+  function fmtUptime(s) {
+    if (s === null || s === undefined) return '—';
+    var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+    if (d > 0) return d + 'j ' + h + 'h';
+    if (h > 0) return h + 'h ' + m + 'm';
+    return m + 'm ' + (s % 60) + 's';
+  }
+  var catsBuilt = false;
+  function renderCats(categories) {
+    var el = $('cats');
+    if (!categories) return;
+    var html = '';
+    for (var key in META) {
+      if (!Object.prototype.hasOwnProperty.call(META, key)) continue;
+      var count = categories[key];
+      if (count === undefined) continue;
+      var meta = META[key];
+      html += '<div class="cat" style="--c:' + meta[2] + '"><div class="glow"></div><div class="emoji">' + meta[0] + '</div><div class="name">' + meta[1] + '</div><div class="count"><b>' + count + '</b> commandes</div></div>';
+    }
+    el.innerHTML = html;
+    catsBuilt = true;
+  }
+  function apply(data) {
+    var pill = $('status-pill');
+    var online = data.status === 'online';
+    pill.className = 'status-pill' + (online ? '' : ' starting');
+    $('status-text').textContent = online ? 'En ligne 24/7' : 'Démarrage...';
+    if (data.bot) {
+      $('bot-name').textContent = data.bot.username || 'OLLIE';
+      $('bot-tag').textContent = '#' + (data.bot.id || '') + ' • préfixe ' + data.prefix;
+      if (data.bot.avatar) $('bot-avatar').src = data.bot.avatar;
+    }
+    var ping = data.pingMs === null || data.pingMs === undefined ? null : Math.round(data.pingMs);
+    $('ping-big').textContent = (ping === null ? '—' : ping) + ' ms';
+    $('st-commands').textContent = fmtNum(data.commands ? data.commands.total : 500);
+    $('st-guilds').textContent = fmtNum(data.guilds);
+    $('st-members').textContent = fmtNum(data.members);
+    $('st-used').textContent = fmtNum(data.usage ? data.usage.executed : 0);
+    $('st-ping').textContent = (ping === null ? '—' : ping) + ' ms';
+    $('st-uptime').textContent = fmtUptime(data.uptimeSeconds);
+    if (data.commands && data.commands.categories) renderCats(data.commands.categories);
+    if (data.bot && data.bot.id) {
+      var invite = $('invite-link');
+      if (invite) invite.href = 'https://discord.com/api/oauth2/authorize?client_id=' + data.bot.id + '&permissions=8&scope=bot%20applications.commands';
+    }
+    renderTop(data.usage && data.usage.topCommands);
+  }
+  function renderTop(list) {
+    var el = $('top-commands');
+    if (!el) return;
+    if (!list || !list.length) {
+      el.innerHTML = '<span class="top-empty">Aucune commande exécutée pour l\'instant — tape <b>+help</b> dans Discord.</span>';
+      return;
+    }
+    el.innerHTML = list.map(function (item) {
+      return '<span class="top-pill"><b>+' + item.name + '</b> × ' + item.count + '</span>';
+    }).join('');
+  }
+  function refresh() {
+    fetch('/api/status', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(apply)
+      .catch(function () {
+        $('status-text').textContent = 'Connexion au bot...';
+      });
+  }
+  refresh();
+  setInterval(refresh, 8000);
+})();
+</script>
+</body>
+</html>
