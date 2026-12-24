@@ -1,12 +1,12 @@
-# OLLIE — Bot Discord (500 commandes, préfixe `+`)
+# Supermacy — Bot Discord (500 commandes, préfixe `+`)
 
 Bot Discord en JavaScript (Node.js + discord.js v14) avec **exactement 500 commandes** uniques, des réponses en **embeds stylés** et un **dashboard web en direct**.
 
 ## ✨ Ce que fait le bot
 
 - **500 commandes** réparties en 7 catégories, toutes accessibles via le préfixe `+`.
-- **Embeds OLLIE** : chaque réponse a sa couleur de catégorie, son auteur, son footer, son timestamp.
-- **Menu d'aide interactif** : `+help` ouvre un menu déroulant pour explorer les catégories, des boutons `Accueil`, `Commande aléatoire` et `Inviter OLLIE`.
+- **Embeds Supermacy** : chaque réponse a sa couleur de catégorie, son auteur, son footer, son timestamp.
+- **Menu d'aide interactif** : `+help` ouvre un menu déroulant pour explorer les catégories, des boutons `Accueil`, `Commande aléatoire` et `Inviter Supermacy`.
 - **Sondages interactifs** : `+poll <question>` et `+quickpoll <question>` créent des sondages avec boutons cliquables et barre de progression en direct.
 - **Recherche & suggestions** : `+search-commands <mot>`, `+command-info`, `+random-command`, et si tu te trompes de commande le bot te propose la plus proche.
 - **Dashboard web live** (servi par le bot) : statut en ligne, latence, uptime, serveurs, membres, commandes exécutées, top commandes.
@@ -78,7 +78,7 @@ Pour recréer le service ailleurs : **New +** → **Blueprint** → sélectionne
 ```
 index.js                  Cœur du bot : client Discord, commandes, interactions, dashboard HTTP, keepalive
 commands/index.js         Registre des 500 commandes (doublons interdits)
-commands/_ui.js           Embeds OLLIE, menu d'aide, sondages interactifs
+commands/_ui.js           Embeds Supermacy, menu d'aide, sondages interactifs
 commands/_util.js         Helpers partagés (couleurs, temps, résolveurs)
 commands/text.js         120 commandes texte / encodage / hash
 commands/math.js         100 commandes maths / conversions

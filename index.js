@@ -159,7 +159,7 @@ function dashboardHtml() {
   try {
     dashboardCache = fs.readFileSync(dashboardPath, 'utf8');
   } catch (err) {
-    dashboardCache = '<!doctype html><html lang="fr"><meta charset="utf-8"><title>OLLIE</title><body style="background:#070a17;color:#eef1ff;font-family:sans-serif;padding:40px"><h1>OLLIE</h1><p>Dashboard indisponible.</p></body></html>';
+    dashboardCache = '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Supermacy</title><body style="background:#070a17;color:#eef1ff;font-family:sans-serif;padding:40px"><h1>Supermacy</h1><p>Dashboard indisponible.</p></body></html>';
   }
   return dashboardCache;
 }
@@ -295,7 +295,7 @@ function startKeepalive() {
   const target = String(baseUrl).replace(/\/+$/, '') + '/healthz';
   const ping = () => {
     const startedAt = Date.now();
-    fetch(target, { headers: { 'User-Agent': 'OLLIE-keepalive' }, signal: AbortSignal.timeout(20000) })
+    fetch(target, { headers: { 'User-Agent': 'Supermacy-keepalive' }, signal: AbortSignal.timeout(20000) })
       .then((r) => log('[KEEPALIVE] ' + r.status + ' en ' + (Date.now() - startedAt) + 'ms'))
       .catch((err) => console.warn('[KEEPALIVE] echec: ' + (err && err.message ? err.message : err)));
   };

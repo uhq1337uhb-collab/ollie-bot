@@ -24,7 +24,7 @@ function avatarOf(ctx) {
 }
 
 function footerFor(ctx, extra) {
-  const parts = ['OLLIE', 'Préfixe ' + ctx.prefix];
+  const parts = ['Supermacy', 'Préfixe ' + ctx.prefix];
   if (extra) parts.push(extra);
   if (ctx.author && ctx.author.username) parts.push(ctx.author.username);
   return parts.join('  •  ');
@@ -51,7 +51,7 @@ function toEmbedBuilder(data) {
   if (data.image) e.setImage(typeof data.image === 'string' ? data.image : data.image.url);
   if (data.author) {
     if (typeof data.author === 'string') e.setAuthor({ name: data.author.slice(0, 256) });
-    else e.setAuthor({ name: String(data.author.name || 'OLLIE').slice(0, 256), iconURL: data.author.iconURL || data.author.icon_url || undefined, url: data.author.url || undefined });
+    else e.setAuthor({ name: String(data.author.name || 'Supermacy').slice(0, 256), iconURL: data.author.iconURL || data.author.icon_url || undefined, url: data.author.url || undefined });
   }
   return e;
 }
@@ -63,7 +63,7 @@ function brandEmbed(ctx, data, opts) {
   if (out.color == null) out.color = meta.color;
   if (!out.author) {
     out.author = {
-      name: (meta.emoji ? meta.emoji + '  ' : '') + 'OLLIE  •  ' + (options.command ? options.command.name + '  •  ' + meta.label : meta.label),
+      name: (meta.emoji ? meta.emoji + '  ' : '') + 'Supermacy  •  ' + (options.command ? options.command.name + '  •  ' + meta.label : meta.label),
       iconURL: avatarOf(ctx),
     };
   }
@@ -126,7 +126,7 @@ function renderString(ctx, command, text, components) {
     if (info) {
       return toEmbedBuilder(brandEmbed(ctx, {
         color: info.color,
-        author: { name: emoji.warning + '  OLLIE  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
+        author: { name: emoji.warning + '  Supermacy  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
         title: info.title,
         description: chunk,
       }, { category: command ? command.category : undefined }));
@@ -134,7 +134,7 @@ function renderString(ctx, command, text, components) {
     const footer = footerFor(ctx, page);
     return toEmbedBuilder(brandEmbed(ctx, {
       color: meta.color,
-      author: { name: meta.emoji + '  OLLIE  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
+      author: { name: meta.emoji + '  Supermacy  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
       description: chunk,
       footer,
     }, { category: command ? command.category : undefined }));
@@ -166,7 +166,7 @@ function errorPayload(ctx, command, err) {
   const message = String(err && err.message ? err.message : err).replace(/\`/g, "'").slice(0, 400);
   const data = brandEmbed(ctx, {
     color: 0xEF4444,
-    author: { name: emoji.error + "  OLLIE  •  Erreur d'exécution", iconURL: avatarOf(ctx) },
+    author: { name: emoji.error + "  Supermacy  •  Erreur d'exécution", iconURL: avatarOf(ctx) },
     title: 'Oups, quelque chose a coincé',
     description: '> **Commande :** \`' + ctx.prefix + (command ? command.name : '?') + '\`\n> **Erreur :** \`' + message + '\`\n\nRéessaie ou vérifie l\'utilisation avec \`' + ctx.prefix + 'help ' + (command ? command.name : 'help') + '\`.',
   }, {});
@@ -179,7 +179,7 @@ function unknownPayload(ctx, name, suggestion) {
     '\n\nTape \`' + ctx.prefix + 'help\` pour explorer les ' + ctx.commands.total + ' commandes.';
   const data = brandEmbed(ctx, {
     color: 0xF59E0B,
-    author: { name: emoji.utility + '  OLLIE  •  Navigation', iconURL: avatarOf(ctx) },
+    author: { name: emoji.utility + '  Supermacy  •  Navigation', iconURL: avatarOf(ctx) },
     title: 'Commande inconnue',
     description: desc,
   }, {});
@@ -216,7 +216,7 @@ function helpComponents(ctx, selected) {
   ];
   if (ctx.client && ctx.client.user) {
     buttons.push(new ButtonBuilder()
-      .setLabel('Inviter OLLIE')
+      .setLabel('Inviter Supermacy')
       .setEmoji(emoji.sparkles)
       .setStyle(ButtonStyle.Link)
       .setURL('https://discord.com/api/oauth2/authorize?client_id=' + ctx.client.user.id + '&permissions=8&scope=bot%20applications.commands'));
@@ -248,12 +248,12 @@ function helpHome(ctx) {
   });
   const data = {
     color: 0x7C5CFF,
-    author: { name: emoji.sparkles + "  OLLIE  •  Centre d'aide", iconURL: avatarOf(ctx) },
-    title: "Bienvenue dans l'univers OLLIE",
+    author: { name: emoji.sparkles + "  Supermacy  •  Centre d'aide", iconURL: avatarOf(ctx) },
+    title: "Bienvenue dans l'univers Supermacy",
     description: '> **' + total + ' commandes. Un seul préfixe : \`' + ctx.prefix + '\`.**\n\nExplore les catégories ci-dessous ou tape \`' + ctx.prefix + 'help <commande>\` pour une fiche détaillée.\n\n' + emoji.online + ' **En ligne**  •  ' + emoji.ping + ' **' + ping + ' ms**  •  ' + emoji.server + ' **' + guilds + ' ' + plural(guilds, 'serveur') + '**  •  ' + emoji.members + ' **' + members + ' ' + plural(members, 'membre') + '**',
     thumbnail: avatarOf(ctx),
     fields,
-    footer: 'OLLIE  •  Préfixe ' + ctx.prefix + '  •  ' + total + ' commandes  •  Demandé par ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
+    footer: 'Supermacy  •  Préfixe ' + ctx.prefix + '  •  ' + total + ' commandes  •  Demandé par ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
     timestamp: new Date().toISOString(),
   };
   return { embeds: [toEmbedBuilder(data)], components: helpComponents(ctx, null) };
@@ -266,14 +266,14 @@ function helpCategory(ctx, key) {
   const names = cmds.map(function (c) { return '\`' + ctx.prefix + c.name + '\`'; }).join('  ');
   const data = {
     color: meta.color,
-    author: { name: meta.emoji + '  OLLIE  •  ' + meta.label, iconURL: avatarOf(ctx) },
+    author: { name: meta.emoji + '  Supermacy  •  ' + meta.label, iconURL: avatarOf(ctx) },
     title: meta.emoji + '  ' + meta.label + '  •  ' + cmds.length + ' commandes',
     description: '> **' + cmds.length + ' commandes** dans cette catégorie.\n\n' + names,
     fields: [
       { name: emoji.info + '  Astuce', value: 'Tape \`' + ctx.prefix + 'help <commande>\` pour afficher la fiche détaillée et les alias.', inline: false },
       { name: emoji.sparkles + '  Exemples', value: meta.examples.map(function (e) { return '\`' + ctx.prefix + e + '\`'; }).join('  '), inline: false },
     ],
-    footer: 'OLLIE  •  Préfixe ' + ctx.prefix + '  •  ' + cmds.length + ' commandes  •  ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
+    footer: 'Supermacy  •  Préfixe ' + ctx.prefix + '  •  ' + cmds.length + ' commandes  •  ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
     timestamp: new Date().toISOString(),
   };
   return { embeds: [toEmbedBuilder(data)], components: helpComponents(ctx, key) };
@@ -289,12 +289,12 @@ function helpCommand(ctx, cmd) {
   ];
   const data = {
     color: meta.color,
-    author: { name: meta.emoji + '  OLLIE  •  ' + meta.label + '  •  Guide de commande', iconURL: avatarOf(ctx) },
+    author: { name: meta.emoji + '  Supermacy  •  ' + meta.label + '  •  Guide de commande', iconURL: avatarOf(ctx) },
     title: meta.emoji + '  ' + ctx.prefix + cmd.name,
     description: '> ' + cmd.description,
     thumbnail: avatarOf(ctx),
     fields,
-    footer: 'OLLIE  •  Préfixe ' + ctx.prefix + '  •  ' + cmd.category + '  •  ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
+    footer: 'Supermacy  •  Préfixe ' + ctx.prefix + '  •  ' + cmd.category + '  •  ' + (ctx.author && ctx.author.username ? ctx.author.username : 'toi'),
     timestamp: new Date().toISOString(),
   };
   return { embeds: [toEmbedBuilder(data)], components: helpComponents(ctx, cmd.category) };
@@ -330,7 +330,7 @@ function buildPollPayload(poll) {
   const bar = emoji.online.repeat(yesBars) + emoji.offline.repeat(barLen - yesBars);
   const data = {
     color: poll.kind === 'quick' ? 0x22D3EE : 0xEC4899,
-    author: { name: emoji.stats + '  OLLIE  •  Sondage en direct', iconURL: poll.avatar },
+    author: { name: emoji.stats + '  Supermacy  •  Sondage en direct', iconURL: poll.avatar },
     title: poll.kind === 'quick' ? emoji.ping + '  Vrai ou faux ?' : emoji.stats + '  Sondage',
     description: '> **' + poll.question + '**\n\n' + bar + '\n\n' + emoji.check + ' **' + poll.yesLabel + '**  •  ' + yes + ' ' + plural(yes, 'vote') + '  (' + yesPct + '%)\n' + emoji.cross + ' **' + poll.noLabel + '**  •  ' + no + ' ' + plural(no, 'vote') + '  (' + noPct + '%)',
     footer: emoji.vote + '  Clique sur un bouton pour voter  •  ' + total + ' ' + plural(total, 'vote') + '  •  Proposé par ' + poll.authorName,

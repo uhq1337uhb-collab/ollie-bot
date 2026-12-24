@@ -1,4 +1,4 @@
-// Emojis personnalises OLLIE issus de la collection emoji.gg (emojis/).
+// Emojis personnalises Supermacy issus de la collection emoji.gg (emojis/).
 // Uploades comme application emojis Discord — ne pas modifier les IDs a la main.
 module.exports = {
   emoji: {
