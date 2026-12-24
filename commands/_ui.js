@@ -15,6 +15,18 @@ const CATEGORY_META = {
   buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.random, examples: ['mybot', 'mybot-restart', 'mybot-invite'], access: 'buyer' },
 };
 
+const CATEGORY_EMOJI_KEYS = {
+  text: 'text', math: 'math', fun: 'fun', utility: 'utility', moderation: 'moderation',
+  roles: 'roles', economy: 'economy', antiraid: 'moderation', perms: 'rules',
+  owner: 'rules', buyer: 'random',
+};
+for (const [cat, key] of Object.entries(CATEGORY_EMOJI_KEYS)) {
+  const meta = CATEGORY_META[cat];
+  if (meta) {
+    Object.defineProperty(meta, 'emoji', { enumerable: true, configurable: true, get() { return emoji[key]; } });
+  }
+}
+
 const ACCESS_DEFAULTS = {
   moderation: 'Modérateur (par défaut)',
   roles: 'Modérateur (par défaut)',

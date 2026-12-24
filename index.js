@@ -4,11 +4,16 @@ const http = require('http');
 const { Client, GatewayIntentBits, Partials, ActivityType } = require('discord.js');
 const registry = require('./commands');
 const ui = require('./commands/_ui');
+const { emoji } = require('./commands/_emojis');
 const permissions = require('./lib/permissions');
 const { HostedBots } = require('./lib/hosted');
 const { GuildStore } = require('./lib/store');
 const { AntiRaid } = require('./lib/antiraid');
 const { VanityLock } = require('./lib/lockurl');
+const { KickallManager } = require('./lib/kickall');
+const { ensureApplicationEmojis } = require('./lib/emoji-sync');
+const { runWithClientEmojis } = require('./lib/emoji-context');
+const { sendGuildLog, handleMemberJoin } = require('./lib/server-config');
 
 function loadConfig() {
   const cfg = { token: '', prefix: '+', invite: '' };
@@ -67,6 +72,7 @@ const state = {
   store: null,
   antiraid: null,
   lockurl: null,
+  kickall: null,
   activity: [],
   connection: { main: 'starting', lastReadyAt: null, reconnectCount: 0, loginFailures: 0, keepalive: [] },
   usage: { executed: 0, errors: 0, byCommand: new Map() },
@@ -103,6 +109,7 @@ const hosted = new HostedBots({
   createClient: () => createClient(),
   attachClient: (client, entry) => attachClient(client, entry),
   getMasterClient: () => masterClient,
+  syncEmojis: (client) => ensureApplicationEmojis(client, { log: (...args) => log(...args) }),
   dataFile: path.join(__dirname, 'data', 'buyers.json'),
   guildId: process.env.BACKUP_GUILD_ID || '1585743754474692720',
 });
@@ -122,6 +129,9 @@ state.antiraid = antiraid;
 
 const vanityLock = new VanityLock({ store, log: (...args) => log(...args) });
 state.lockurl = vanityLock;
+
+const kickall = new KickallManager({ log: (...args) => log(...args) });
+state.kickall = kickall;
 
 const commandNames = [...registry.commands.keys()];
 
@@ -255,6 +265,80 @@ async function sendPayload(message, payload) {
   }
 }
 
+function waitForClientEmojis(client) {
+  const ready = client && client.__emojiReady;
+  if (!ready || typeof ready.then !== 'function') return Promise.resolve();
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, 25000);
+    if (timer.unref) timer.unref();
+    Promise.resolve(ready).catch(() => null).then(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+}
+
+function describeCommandResult(result) {
+  let text = '';
+  if (typeof result === 'string') text = result;
+  else if (result && typeof result === 'object') {
+    if (typeof result.content === 'string') text = result.content;
+    else if (result.embed) text = result.embed.title || result.embed.description || '';
+    else if (Array.isArray(result.embeds) && result.embeds[0]) {
+      const e = result.embeds[0];
+      text = (typeof e.toJSON === 'function' ? (e.toJSON().title || e.toJSON().description) : (e.title || e.description)) || '';
+    }
+  }
+  text = String(text || '').replace(/<a?:[^:>]+:\d+>/g, '').replace(/\s+/g, ' ').trim();
+  return text.length > 600 ? text.slice(0, 599) + '…' : text;
+}
+
+/* Journal d'événements (+config logs) : actions de modération, rôles et anti-raid. */
+function logGuildCommand(message, command, result) {
+  if (!store || !message.guild) return;
+  const summary = describeCommandResult(result);
+  const fields = [
+    { name: emoji.clipboard + '  Commande', value: '`' + state.prefix + command.name + '`', inline: true },
+    { name: emoji.members + '  Auteur', value: '<@' + message.author.id + '>', inline: true },
+    { name: emoji.folder + '  Salon', value: message.channel ? '<#' + message.channel.id + '>' : '—', inline: true },
+  ];
+  if (summary) fields.push({ name: emoji.info + '  Résultat', value: summary.slice(0, 1024), inline: false });
+  sendGuildLog(store, message.guild, {
+    color: command.category === 'moderation' ? 0xEF4444 : 0x7C5CFF,
+    title: emoji.moderation + '  +' + command.name,
+    description: '> <@' + message.author.id + '> a utilisé `' + state.prefix + command.name + '`' + (message.channel ? ' dans <#' + message.channel.id + '>' : '') + '.',
+    fields,
+  }).catch(() => {});
+}
+
+async function notifyExpiredBuyer(bot) {
+  try {
+    if (!masterClient || !masterClient.isReady || !masterClient.isReady()) return;
+    const user = await masterClient.users.fetch(bot.userId).catch(() => null);
+    if (!user) return;
+    await user.send({ content: 'Ton bot hébergé **' + (bot.botTag || bot.botName || 'Bot') + '** a expiré et a été arrêté. Contacte le propriétaire pour le renouveler avec la durée de ton choix.' });
+  } catch (err) { /* MP fermes */ }
+}
+
+let expiryWatcher = null;
+function startExpiryWatcher() {
+  if (expiryWatcher) return;
+  const tick = async () => {
+    try {
+      const expired = await hosted.expireDue();
+      for (const bot of expired) {
+        log('[HOSTED] abonnement expiré, bot arrêté : ' + bot.userId + ' (' + (bot.botTag || bot.botName || bot.botId || 'bot') + ')');
+        notifyExpiredBuyer(bot).catch(() => {});
+      }
+    } catch (err) {
+      log('[HOSTED] verification des expirations impossible: ' + (err && err.message ? err.message : err));
+    }
+  };
+  expiryWatcher = setInterval(tick, 30000);
+  if (expiryWatcher.unref) expiryWatcher.unref();
+  tick();
+}
+
 async function handleMessage(client, message, hostedEntry) {
   if (!message || !message.author || message.author.bot) return;
   const content = String(message.content || '').trim();
@@ -320,6 +404,9 @@ async function handleMessage(client, message, hostedEntry) {
     const result = await command.execute(ctx);
     const payload = ui.renderResult(ctx, command, result);
     if (payload) await sendPayload(message, payload);
+    if (message.guild && ['moderation', 'roles', 'antiraid'].includes(command.category) && command.name !== 'kickall') {
+      logGuildCommand(message, command, result);
+    }
     pushActivity({ kind: 'command', name: command.name, user: message.author.username, guild: message.guild ? message.guild.name : 'DM', ok: true, bot: label });
   } catch (err) {
     state.usage.errors++;
@@ -335,6 +422,13 @@ async function handleMessage(client, message, hostedEntry) {
 
 async function handleInteraction(client, interaction) {
   try {
+    if (interaction.customId && String(interaction.customId).startsWith('kickall:')) {
+      if (state.kickall) await state.kickall.handleInteraction(client, interaction, state);
+      else if (typeof interaction.reply === 'function' && !interaction.replied && !interaction.deferred) {
+        await interaction.reply({ content: 'Service kickall indisponible.', ephemeral: true }).catch(() => {});
+      }
+      return;
+    }
     if (interaction.isStringSelectMenu() && interaction.customId === 'help:category') {
       const value = interaction.values[0];
       const ctx = ctxForInteraction(client, interaction);
@@ -386,6 +480,15 @@ function attachClient(client, hostedEntry) {
     client.on('clientReady', async () => {
       state.connection.main = 'online';
       state.connection.lastReadyAt = new Date().toISOString();
+      client.__emojiReady = ensureApplicationEmojis(client, { log: (...args) => log(...args) })
+        .then((sync) => {
+          if (sync && !sync.ok) log('[EMOJI] synchronisation principale incomplete: ' + (sync.error || (sync.failed + ' echec(s)')));
+          return sync;
+        })
+        .catch((err) => {
+          log('[EMOJI] synchronisation principale impossible: ' + (err && err.message ? err.message : err));
+          return { ok: false, total: 0, uploaded: 0, existing: 0, failed: 0, error: String(err && err.message ? err.message : err) };
+        });
       try {
         await client.application.fetch();
         const appOwner = client.application.owner;
@@ -413,6 +516,7 @@ function attachClient(client, hostedEntry) {
           for (const entry of hosted.entries.values()) if (entry.client) list.push(entry.client);
           return list;
         }, Number(process.env.LOCKURL_INTERVAL_MS) || 30000);
+        startExpiryWatcher();
         const restored = await hosted.restore();
         if (restored) hosted.startAll();
       } catch (err) {
@@ -430,13 +534,19 @@ function attachClient(client, hostedEntry) {
   client.on('error', (err) => console.error('[CLIENT' + (isHosted ? ':' + hostedEntry.userId : '') + '] ' + (err && err.message ? err.message : err)));
   client.on('warn', (msg) => console.warn('[WARN] ' + msg));
   client.on('messageCreate', (message) => {
-    handleMessage(client, message, hostedEntry).catch((err) => console.error('[MESSAGE] ' + (err && err.message ? err.message : err)));
+    waitForClientEmojis(client)
+      .then(() => runWithClientEmojis(client, () => handleMessage(client, message, hostedEntry)))
+      .catch((err) => console.error('[MESSAGE] ' + (err && err.message ? err.message : err)));
   });
   client.on('interactionCreate', (interaction) => {
-    handleInteraction(client, interaction).catch((err) => console.error('[INTERACTION] ' + (err && err.message ? err.message : err)));
+    waitForClientEmojis(client)
+      .then(() => runWithClientEmojis(client, () => handleInteraction(client, interaction)))
+      .catch((err) => console.error('[INTERACTION] ' + (err && err.message ? err.message : err)));
   });
   client.on('guildMemberAdd', (member) => {
-    antiraid.handleMemberAdd(member).catch((err) => console.error('[ANTIRAID] ' + (err && err.message ? err.message : err)));
+    antiraid.handleMemberAdd(member)
+      .then(() => runWithClientEmojis(client, () => handleMemberJoin(member, store, (...args) => log(...args))))
+      .catch((err) => console.error('[ANTIRAID] ' + (err && err.message ? err.message : err)));
   });
   client.on('guildUpdate', (oldGuild, newGuild) => {
     vanityLock.handleGuildUpdate(client, oldGuild, newGuild).catch((err) => console.error('[LOCKURL] ' + (err && err.message ? err.message : err)));
@@ -516,7 +626,7 @@ function statusSnapshot() {
       channels += g.channels ? g.channels.cache.size : 0;
     }
   }
-  const hostedStats = hosted ? hosted.stats() : { total: 0, online: 0, error: 0, bots: [] };
+  const hostedStats = hosted ? hosted.stats() : { total: 0, online: 0, error: 0, expired: 0, bots: [] };
   const sec = store ? store.stats() : { antiraidGuilds: 0, activeRaids: 0, lockedChannels: 0, whitelisted: 0, commandRules: 0, categoryRules: 0, roleRules: 0, userRules: 0, lockurlGuilds: 0 };
   return {
     status: ready ? 'online' : (state.connection.main === 'error' ? 'starting' : state.connection.main),
@@ -543,7 +653,8 @@ function statusSnapshot() {
       total: hostedStats.total,
       online: hostedStats.online,
       error: hostedStats.error,
-      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt })),
+      expired: hostedStats.expired || 0,
+      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt, expiresAt: b.expiresAt || null, expired: !!b.expired })),
     },
     security: {
       antiraid: {

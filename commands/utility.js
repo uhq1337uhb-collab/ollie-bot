@@ -1,6 +1,9 @@
 const os = require('os');
 const { COLORS, formatDuration, parseTime, resolveMember, resolveUser, resolveRole, resolveChannel } = require('./_util');
 const ui = require('./_ui');
+const { emoji } = require('./_emojis');
+const { defaultConfig } = require('../lib/store');
+const { DEFAULT_WELCOME, sendGuildLog } = require('../lib/server-config');
 
 const DISCORD_EPOCH = 1420070400000n;
 
@@ -24,6 +27,50 @@ function permList(perms) {
   if (!perms) return 'Aucune permission.';
   const arr = typeof perms.toArray === 'function' ? perms.toArray() : [];
   return arr.length ? arr.join(', ') : 'Aucune permission.';
+}
+
+
+function isAdminMember(ctx) {
+  return !!(ctx.member && ctx.member.permissions && typeof ctx.member.permissions.has === 'function' && ctx.member.permissions.has('Administrator'));
+}
+
+function findConfigChannel(ctx, arg) {
+  if (!arg) return null;
+  const direct = resolveChannel(ctx, arg);
+  if (direct && typeof direct.send === 'function') return direct;
+  const name = String(arg).replace(/^#/, '').toLowerCase();
+  return ctx.guild.channels.cache.find((c) => c && c.name && c.name.toLowerCase() === name && typeof c.send === 'function') || null;
+}
+
+function configOverview(ctx, store, serverCfg) {
+  const cfg = serverCfg.config;
+  const ar = serverCfg.antiraid;
+  const perms = serverCfg.perms || { categories: {}, commands: {}, roles: {}, users: {} };
+  const permCount = Object.keys(perms.commands || {}).length + Object.keys(perms.categories || {}).length
+    + Object.keys(perms.roles || {}).length + Object.keys(perms.users || {}).length;
+  const logValue = cfg.logChannelId
+    ? (ctx.guild.channels.cache.has(cfg.logChannelId) ? '<#' + cfg.logChannelId + '>' : '`' + cfg.logChannelId + '` (salon introuvable)')
+    : 'Désactivé';
+  const welcomeValue = cfg.welcomeChannelId
+    ? (ctx.guild.channels.cache.has(cfg.welcomeChannelId) ? '<#' + cfg.welcomeChannelId + '>' : '`' + cfg.welcomeChannelId + '` (salon introuvable)')
+    : 'Désactivée';
+  const roleValue = cfg.autoRoleId
+    ? (ctx.guild.roles.cache.has(cfg.autoRoleId) ? '<@&' + cfg.autoRoleId + '>' : '`' + cfg.autoRoleId + '` (rôle introuvable)')
+    : 'Désactivé';
+  return {
+    color: 0x22C55E,
+    title: emoji.utility + '  Configuration du bot',
+    description: '> Réglages du serveur **' + ctx.guild.name + '** — réservés aux administrateurs.\n> Préfixe global actuel : `' + ctx.prefix + '`',
+    fields: [
+      { name: emoji.folder + '  Journal d\'événements', value: logValue, inline: true },
+      { name: emoji.speech + '  Bienvenue', value: welcomeValue, inline: true },
+      { name: emoji.rules + '  Auto-rôle', value: roleValue, inline: true },
+      { name: emoji.clipboard + '  Message de bienvenue', value: (cfg.welcomeMessage || DEFAULT_WELCOME).slice(0, 500), inline: false },
+      { name: emoji.moderation + '  Anti-raid', value: ar.enabled ? 'Activé • seuil **' + ar.threshold + '** en **' + ar.windowSeconds + ' s** • action **' + ar.action + '**' : 'Désactivé', inline: true },
+      { name: emoji.stats + '  Permissions', value: permCount + ' règle(s) personnalisée(s)', inline: true },
+      { name: emoji.info + '  Commandes de configuration', value: '`' + ctx.prefix + 'config logs <#salon|off>` — journal d\'événements\n`' + ctx.prefix + 'config welcome <#salon|off> [message]` — accueil des nouveaux membres\n`' + ctx.prefix + 'config welcome-message <texte>` — placeholders `{user}`, `{server}`, `{count}`\n`' + ctx.prefix + 'config autorole <@rôle|off>` — rôle automatique à l\'arrivée\n`' + ctx.prefix + 'config prefix <préfixe>` — préfixe global\n`' + ctx.prefix + 'config reset` — réinitialise logs, bienvenue et auto-rôle', inline: false },
+    ],
+  };
 }
 
 module.exports = (api) => {
@@ -526,6 +573,115 @@ module.exports = (api) => {
       return 'Impossible de lire les invitations (permission Gestion du serveur requise).';
     }
   });
+
+  U('config', 'Configure le bot sur ce serveur (logs, bienvenue, auto-rôle, préfixe)', async ctx => {
+    if (!ctx.guild) return 'Cette commande doit etre utilisee dans un serveur.';
+    if (!isAdminMember(ctx)) return 'Permission Administrateur requise.';
+    const store = ctx.state && ctx.state.store;
+    if (!store) return 'Configuration indisponible.';
+    const missCfg = (u) => 'Utilisation: +' + u;
+    const serverCfg = store.guild(ctx.guild.id);
+    const cfg = serverCfg.config;
+    const sub = String(ctx.args[0] || 'show').toLowerCase();
+
+    if (sub === 'show' || sub === 'status' || sub === 'voir') {
+      return { embed: configOverview(ctx, store, serverCfg) };
+    }
+
+    if (sub === 'logs') {
+      const which = ctx.args[1];
+      if (!which) return missCfg('config logs <#salon|off>');
+      if (/^(off|none|non|disable|desactive|désactivé|0)$/i.test(which)) {
+        cfg.logChannelId = null;
+        await store.save();
+        return 'Journal d\'événements désactivé sur ce serveur.';
+      }
+      const channel = findConfigChannel(ctx, which);
+      if (!channel) return missCfg('config logs <#salon|off>');
+      cfg.logChannelId = channel.id;
+      await store.save();
+      await sendGuildLog(store, ctx.guild, {
+        color: 0x22C55E,
+        title: emoji.folder + '  Journal d\'événements activé',
+        description: '> Les actions de modération, les arrivées et les kickall seront consignés dans <#' + channel.id + '>.',
+        fields: [{ name: emoji.rules + '  Configuré par', value: '<@' + ctx.author.id + '>', inline: true }],
+      });
+      return 'Journal d\'événements activé dans <#' + channel.id + '>.';
+    }
+
+    if (sub === 'welcome') {
+      const which = ctx.args[1];
+      if (!which) return missCfg('config welcome <#salon|off> [message]');
+      if (/^(off|none|non|disable|desactive|désactivé|0)$/i.test(which)) {
+        cfg.welcomeChannelId = null;
+        await store.save();
+        await sendGuildLog(store, ctx.guild, { color: 0x64748B, title: emoji.speech + '  Bienvenue désactivée', description: '> Les messages de bienvenue sont désactivés sur **' + ctx.guild.name + '**.' });
+        return 'Message de bienvenue désactivé.';
+      }
+      const channel = findConfigChannel(ctx, which);
+      if (!channel) return missCfg('config welcome <#salon|off> [message]');
+      cfg.welcomeChannelId = channel.id;
+      const custom = ctx.args.slice(2).join(' ').trim();
+      if (custom) cfg.welcomeMessage = custom.slice(0, 500);
+      await store.save();
+      await sendGuildLog(store, ctx.guild, {
+        color: 0x22C55E,
+        title: emoji.speech + '  Bienvenue activée',
+        description: '> Les nouveaux membres seront accueillis dans <#' + channel.id + '>.\n> **Message :** ' + (cfg.welcomeMessage || DEFAULT_WELCOME).slice(0, 300),
+      });
+      return 'Message de bienvenue activé dans <#' + channel.id + '>.' + (custom ? ' Message personnalisé enregistré.' : ' Message par défaut utilisé.');
+    }
+
+    if (sub === 'welcome-message' || sub === 'bienvenue-message') {
+      const text = ctx.args.slice(1).join(' ').trim();
+      if (!text) return missCfg('config welcome-message <texte avec {user} {server} {count}>');
+      cfg.welcomeMessage = text.slice(0, 500);
+      await store.save();
+      return 'Message de bienvenue enregistré :\n> ' + cfg.welcomeMessage;
+    }
+
+    if (sub === 'autorole' || sub === 'auto-role') {
+      const which = ctx.args[1];
+      if (!which) return missCfg('config autorole <@rôle|off>');
+      if (/^(off|none|non|disable|desactive|désactivé|0)$/i.test(which)) {
+        cfg.autoRoleId = null;
+        await store.save();
+        await sendGuildLog(store, ctx.guild, { color: 0x64748B, title: emoji.rules + '  Auto-rôle désactivé', description: '> Aucun rôle automatique ne sera attribué aux nouveaux membres.' });
+        return 'Auto-rôle désactivé.';
+      }
+      const role = resolveRole(ctx, which);
+      if (!role || role.id === ctx.guild.id || role.name === '@everyone') return 'Rôle introuvable.';
+      const me = ctx.guild.members.me;
+      if (!me || !me.permissions.has('ManageRoles')) return 'Permission Gérer les rôles requise pour le bot.';
+      if (role.position >= me.roles.highest.position) return 'Mon rôle est trop bas pour attribuer ce rôle.';
+      if (role.managed) return 'Ce rôle est géré par une intégration et ne peut pas être attribué manuellement.';
+      cfg.autoRoleId = role.id;
+      await store.save();
+      await sendGuildLog(store, ctx.guild, {
+        color: 0x22C55E,
+        title: emoji.rules + '  Auto-rôle activé',
+        description: '> Les nouveaux membres recevront automatiquement <@&' + role.id + '>.',
+      });
+      return 'Auto-rôle activé : <@&' + role.id + '> sera attribué à chaque nouveau membre.';
+    }
+
+    if (sub === 'prefix' || sub === 'préfixe') {
+      const p = ctx.args[1];
+      if (!p || p.length > 5 || /\s/.test(p)) return missCfg('config prefix <nouveau préfixe (max 5 caractères)>');
+      await ctx.setPrefix(p);
+      await sendGuildLog(store, ctx.guild, { color: 0x22C55E, title: emoji.stats + '  Préfixe modifié', description: '> Nouveau préfixe global : `' + p + '`' });
+      return 'Préfixe global changé en `' + p + '` (sauvegarde persistante).';
+    }
+
+    if (sub === 'reset' || sub === 'réinitialiser') {
+      Object.assign(cfg, defaultConfig());
+      await store.save();
+      await sendGuildLog(store, ctx.guild, { color: 0xF59E0B, title: emoji.stats + '  Configuration réinitialisée', description: '> Logs, bienvenue et auto-rôle ont été remis à zéro. Permissions, anti-raid et lockurl conservés.' });
+      return 'Configuration du serveur réinitialisée : logs, bienvenue et auto-rôle. Les permissions, l\'anti-raid et lockurl sont conservés.';
+    }
+
+    return missCfg('config <show|logs|welcome|welcome-message|autorole|prefix|reset>');
+  }, { aliases: ['botconfig', 'settings'], admin: true, usage: '[logs|welcome|welcome-message|autorole|prefix|reset]' });
 
   U('botstats', 'Statistiques completes du bot', ctx => {
     const m = process.memoryUsage();

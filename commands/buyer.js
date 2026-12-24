@@ -11,7 +11,22 @@ function statusLabel(status) {
   if (status === 'starting') return emoji.rocket + ' Démarrage...';
   if (status === 'reconnecting') return emoji.ping + ' Reconnexion...';
   if (status === 'error') return emoji.error + ' Erreur';
+  if (status === 'expired') return emoji.cross + ' Expiré';
   return emoji.offline + ' Hors ligne';
+}
+
+function expiryText(expiresAt) {
+  if (!expiresAt) return 'Permanent';
+  const ms = Date.parse(expiresAt);
+  if (!Number.isFinite(ms)) return 'Inconnue';
+  const sec = Math.floor(ms / 1000);
+  return '<t:' + sec + ':F>  •  <t:' + sec + ':R>';
+}
+
+function emojiSyncText(sync) {
+  if (!sync) return 'Synchronisation en cours';
+  if (sync.ok) return emoji.check + ' ' + sync.total + ' emojis synchronisés';
+  return emoji.warning + ' ' + (sync.failed || 0) + ' échec(s)';
 }
 
 function inviteFor(botId) {
@@ -49,11 +64,14 @@ module.exports = (api) => {
     let wsPing = null;
     try { if (res.entry.client && res.entry.client.ws) wsPing = Math.round(res.entry.client.ws.ping); } catch (err) { wsPing = null; }
     const owner = isOwnerId(ctx.state, ctx.author.id) && res.target !== String(ctx.author.id);
+    const desc = pub.expired
+      ? '### ' + emoji.cross + '  ' + (pub.botTag || pub.botName || 'Ton bot') + '\n> **Abonnement expiré** : ton bot est arrêté. Contacte le propriétaire pour le renouveler avec la durée de ton choix.'
+      : '### ' + emoji.server + '  ' + (pub.botTag || pub.botName || 'Ton bot') + '\n> Ton bot est hébergé **24h/24** par ' + ctx.client.user.username + (owner ? '  •  fiche de <@' + pub.userId + '>' : '') + '.';
     return {
       embed: {
-        color: 0xA855F7,
+        color: pub.expired ? 0xEF4444 : 0xA855F7,
         title: emoji.server + '  Ton bot hébergé',
-        description: '### ' + emoji.server + '  ' + (pub.botTag || pub.botName || 'Ton bot') + '\n> Ton bot est hébergé **24h/24** par ' + ctx.client.user.username + (owner ? '  •  fiche de <@' + pub.userId + '>' : '') + '.',
+        description: desc,
         thumbnail: pub.avatar || undefined,
         fields: [
           { name: emoji.rocket + '  Statut', value: statusLabel(pub.status), inline: true },
@@ -61,7 +79,9 @@ module.exports = (api) => {
           { name: emoji.sparkles + '  Commandes', value: '**' + ctx.commands.total + '**  •  préfixe `' + ctx.prefix + '`', inline: true },
           { name: emoji.members + '  Acheteur', value: '<@' + pub.userId + '>\n`' + pub.userId + '`', inline: true },
           { name: emoji.random + '  Ajouté', value: added ? '<t:' + added + ':R>' : '—', inline: true },
+          { name: emoji.stats + '  Expiration', value: expiryText(pub.expiresAt), inline: true },
           { name: emoji.online + '  En ligne depuis', value: started ? '<t:' + started + ':R>' : '—', inline: true },
+          { name: emoji.sparkles + '  Emojis', value: emojiSyncText(pub.emojiSync), inline: true },
           { name: emoji.link + '  Invitation', value: pub.botId ? '`' + inviteFor(pub.botId) + '`' : '—', inline: false },
         ],
         footer: { text: pub.lastError ? 'Dernière erreur : ' + String(pub.lastError).slice(0, 120) : 'Gère ton bot avec ' + ctx.prefix + 'mybot, ' + ctx.prefix + 'mybot-restart et ' + ctx.prefix + 'mybot-invite' },
@@ -85,9 +105,9 @@ module.exports = (api) => {
     const pub = res.hosted.publicEntry(res.entry);
     return {
       embed: {
-        color: 0xA855F7,
+        color: pub.expired ? 0xEF4444 : 0xA855F7,
         title: emoji.link + '  Inviter ' + (pub.botTag || 'ton bot'),
-        description: '> Clique sur le lien ci-dessous ou copie-le pour ajouter **' + (pub.botTag || 'ton bot') + '** à ton serveur :\n\n`' + inviteFor(pub.botId) + '`\n\n' + emoji.info + ' Le bot est déjà en ligne et hébergé par ' + ctx.client.user.username + '.',
+        description: '> Clique sur le lien ci-dessous ou copie-le pour ajouter **' + (pub.botTag || 'ton bot') + '** à ton serveur :\n\n`' + inviteFor(pub.botId) + '`\n\n' + (pub.expired ? emoji.warning + ' **Abonnement expiré** : le bot est arrêté tant que le propriétaire ne l\'a pas renouvelé.' : emoji.info + ' Le bot est déjà en ligne et hébergé par ' + ctx.client.user.username + '.'),
         fields: [
           { name: emoji.server + '  Bot', value: '**' + (pub.botTag || '—') + '**\n`' + (pub.botId || '?') + '`', inline: true },
           { name: emoji.rocket + '  Statut', value: statusLabel(pub.status), inline: true },
@@ -102,7 +122,7 @@ module.exports = (api) => {
       embed: {
         color: 0xA855F7,
         title: emoji.random + '  Guide acheteur',
-        description: '### ' + emoji.random + '  Ton bot, hébergé 24h/24\n> Tu as acheté un bot ? Le propriétaire l\'héberge pour toi : il reste connecté en permanence, même quand ton PC est éteint.\n\n' + emoji.info + ' **Comment ça marche ?**\n> **1.** Le propriétaire ajoute ton bot avec `+addbuyer <ton id> <token>`\n> **2.** Ton bot se connecte automatiquement avec les **' + ctx.commands.total + ' mêmes commandes** et le préfixe `' + ctx.prefix + '`\n> **3.** Invite-le sur ton serveur et profite.',
+        description: '### ' + emoji.random + '  Ton bot, hébergé 24h/24\n> Tu as acheté un bot ? Le propriétaire l\'héberge pour toi : il reste connecté en permanence, même quand ton PC est éteint.\n\n' + emoji.info + ' **Comment ça marche ?**\n> **1.** Le propriétaire ajoute ton bot avec `+addbuyer <ton id> <token> <durée>` (ex. `1 mois`, `2 mois`, `1 an`, `permanent`)\n> **2.** Ton bot se connecte automatiquement avec les **' + ctx.commands.total + ' mêmes commandes**, les emojis synchronisés et le préfixe `' + ctx.prefix + '`\n> **3.** Invite-le sur ton serveur et profite jusqu\'à la fin de l\'abonnement.',
         fields: [
           { name: emoji.help + '  Commandes acheteur', value: '`' + ctx.prefix + 'mybot`  — état et infos de ton bot\n`' + ctx.prefix + 'mybot-restart`  — redémarrer ton bot\n`' + ctx.prefix + 'mybot-invite`  — lien d\'invitation de ton bot', inline: false },
           { name: emoji.rules + '  Accès', value: 'Les commandes acheteur sont réservées aux personnes qui possèdent un bot hébergé. Les commandes propriétaire restent privées.', inline: false },

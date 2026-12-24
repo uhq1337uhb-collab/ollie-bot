@@ -46,6 +46,14 @@ module.exports = (api) => {
     return target.user.username + ' a ete expulse. Raison: ' + reason;
   });
 
+  M('kickall', 'Expulse tous les membres sauf ceux que tu choisis', async ctx => {
+    if (!ctx.guild) return 'Commande serveur uniquement.';
+    if (!hasPerm(ctx, 'Administrator')) return 'Permission Administrateur requise.';
+    const manager = ctx.state && ctx.state.kickall;
+    if (!manager) return 'Service kickall indisponible.';
+    return manager.createPanel(ctx);
+  }, { usage: '[raison]' });
+
   M('ban', 'Bannit un membre ou un ID', async ctx => {
     if (!hasPerm(ctx, 'BanMembers')) return 'Permission Bannir des membres requise.';
     const reason = ctx.args.slice(1).join(' ') || 'Aucune raison';

@@ -1,6 +1,9 @@
 // Emojis personnalises Supermacy issus de la collection emoji.gg (emojis/).
 // Uploades comme application emojis Discord — ne pas modifier les IDs a la main.
-module.exports = {
+// La resolution est dynamique par bot (application emojis synchronises sur chaque bot).
+const { resolveEmojiMarkup } = require('../lib/emoji-context');
+
+const RAW = {
   emoji: {
   text: "<:blurplecodebracketsicon:1585761045514031175>",
   math: "<:blurplepuzzlepieceicon:1585761048047259880>",
@@ -102,3 +105,33 @@ module.exports = {
   clap: "https://cdn.discordapp.com/emojis/1585761115000807545.png",
   },
 };
+const NAME_RE = /^<a?:([^:]+):[0-9]+>$/;
+const NAME_BY_KEY = {};
+for (const key of Object.keys(RAW.emoji)) {
+  const match = NAME_RE.exec(RAW.emoji[key]);
+  NAME_BY_KEY[key] = match ? match[1] : key;
+}
+const RANDOM_NAMES = RAW.random.map(function (markup) {
+  const match = NAME_RE.exec(markup);
+  return match ? match[1] : null;
+});
+const emoji = new Proxy(RAW.emoji, {
+  get(target, prop, receiver) {
+    if (typeof prop === 'string' && Object.prototype.hasOwnProperty.call(target, prop)) {
+      return resolveEmojiMarkup(target[prop], NAME_BY_KEY[prop]);
+    }
+    return Reflect.get(target, prop, receiver);
+  },
+});
+const random = new Proxy(RAW.random, {
+  get(target, prop, receiver) {
+    if (typeof prop === 'string' && prop !== '' && String(Number(prop)) === prop) {
+      const index = Number(prop);
+      if (Number.isInteger(index) && index >= 0 && index < target.length) {
+        return resolveEmojiMarkup(target[index], RANDOM_NAMES[index]);
+      }
+    }
+    return Reflect.get(target, prop, receiver);
+  },
+});
+module.exports = { emoji, random, urls: RAW.urls };
