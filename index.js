@@ -9,7 +9,7 @@ const osintPanel = require('./commands/_osint_panel');
 const lockname = require('./lib/lockname');
 const { emoji } = require('./commands/_emojis');
 const permissions = require('./lib/permissions');
-const { HostedBots } = require('./lib/hosted');
+const { HostedBots, normalizePrefix } = require('./lib/hosted');
 const { GuildStore } = require('./lib/store');
 const { AntiRaid } = require('./lib/antiraid');
 const { VanityLock } = require('./lib/lockurl');
@@ -117,6 +117,7 @@ const hosted = new HostedBots({
   getMasterClient: () => masterClient,
   syncEmojis: (client) => ensureApplicationEmojis(client, { log: (...args) => log(...args) }),
   dataFile: path.join(__dirname, 'data', 'buyers.json'),
+  defaultPrefix: config.prefix || '+',
   guildId: process.env.BACKUP_GUILD_ID || '1585743754474692720',
 });
 state.hosted = hosted;
@@ -210,6 +211,14 @@ function updatePresence(client, override) {
   }
 }
 
+function effectivePrefixFor(client) {
+  const entry = client && client.__hostedEntry ? client.__hostedEntry : null;
+  if (entry) {
+    const own = normalizePrefix(entry.prefix, null);
+    if (own) return own;
+  }
+  return state.prefix;
+}
 function ctxForMessage(client, message, command) {
   const ctx = {
     client,
@@ -220,11 +229,25 @@ function ctxForMessage(client, message, command) {
     member: message.member,
     args: [],
     argString: '',
-    prefix: state.prefix,
+    prefix: effectivePrefixFor(client),
     state,
     commands: registry,
     setPrefix: async (p) => {
-      state.prefix = String(p);
+      const clean = normalizePrefix(p, null);
+      if (!clean) throw new Error('Préfixe invalide : 1 à 5 caractères, sans espace.');
+      const ownEntry = client && client.__hostedEntry ? client.__hostedEntry : null;
+      if (ownEntry) {
+        ownEntry.prefix = clean;
+        ctx.prefix = clean;
+        try {
+          if (state.hosted && typeof state.hosted.persist === 'function') await state.hosted.persist();
+        } catch (err) {
+          console.error('[PREFIX] sauvegarde du bot hébergé impossible: ' + (err && err.message ? err.message : err));
+        }
+        return clean;
+      }
+      state.prefix = clean;
+      ctx.prefix = clean;
       try {
         if (state.store) await state.store.setPrefix(state.prefix);
       } catch (err) {
@@ -253,7 +276,7 @@ function ctxForInteraction(client, interaction) {
     channel: interaction.channel,
     args: [],
     argString: '',
-    prefix: state.prefix,
+    prefix: effectivePrefixFor(client),
     state,
     commands: registry,
   };
@@ -317,7 +340,7 @@ function logGuildCommand(message, command, result) {
   if (!store || !message.guild) return;
   const summary = describeCommandResult(result);
   const fields = [
-    { name: emoji.clipboard + '  Commande', value: '`' + state.prefix + command.name + '`', inline: true },
+    { name: emoji.clipboard + '  Commande', value: '`' + effectivePrefixFor(message.client) + command.name + '`', inline: true },
     { name: emoji.members + '  Auteur', value: '<@' + message.author.id + '>', inline: true },
     { name: emoji.folder + '  Salon', value: message.channel ? '<#' + message.channel.id + '>' : '—', inline: true },
   ];
@@ -325,7 +348,7 @@ function logGuildCommand(message, command, result) {
   sendGuildLog(store, message.guild, {
     color: command.category === 'moderation' ? 0xEF4444 : 0x7C5CFF,
     title: emoji.moderation + '  +' + command.name,
-    description: '> <@' + message.author.id + '> a utilisé `' + state.prefix + command.name + '`' + (message.channel ? ' dans <#' + message.channel.id + '>' : '') + '.',
+    description: '> <@' + message.author.id + '> a utilisé `' + effectivePrefixFor(message.client) + command.name + '`' + (message.channel ? ' dans <#' + message.channel.id + '>' : '') + '.',
     fields,
   }).catch(() => {});
 }
@@ -361,7 +384,7 @@ function startExpiryWatcher() {
 async function handleMessage(client, message, hostedEntry) {
   if (!message || !message.author || message.author.bot) return;
   const content = String(message.content || '').trim();
-  const prefix = state.prefix;
+  const prefix = effectivePrefixFor(client);
   const label = hostedEntry ? 'bot:' + hostedEntry.userId : 'main';
   const botUser = client.user;
 
@@ -418,7 +441,7 @@ async function handleMessage(client, message, hostedEntry) {
   }
   state.usage.executed++;
   state.usage.byCommand.set(command.name, (state.usage.byCommand.get(command.name) || 0) + 1);
-  log('[CMD] (' + label + ') +' + command.name + ' par ' + message.author.username + (message.guild ? ' @ ' + message.guild.name : ' (DM)'));
+  log('[CMD] (' + label + ') ' + prefix + command.name + ' par ' + message.author.username + (message.guild ? ' @ ' + message.guild.name : ' (DM)'));
   try {
     const result = await command.execute(ctx);
     const payload = ui.renderResult(ctx, command, result);

@@ -155,7 +155,7 @@ function brandEmbed(ctx, data, opts) {
   if (out.color == null) out.color = meta.color;
   if (!out.author) {
     out.author = {
-      name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label,
+      name: brandOf(ctx) + '  •  ' + meta.label,
       iconURL: avatarOf(ctx),
     };
   }
@@ -219,7 +219,7 @@ function renderString(ctx, command, text, components) {
     if (info) {
       return toEmbedBuilder(brandEmbed(ctx, {
         color: info.color,
-        author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
+        author: { name: brandOf(ctx) + '  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
         title: info.title,
         description: chunk,
         footer: footerFor(ctx, page),
@@ -227,8 +227,8 @@ function renderString(ctx, command, text, components) {
     }
     return toEmbedBuilder(brandEmbed(ctx, {
       color: meta.color,
-      author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
-      description: chunk,
+      author: { name: brandOf(ctx) + '  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
+      description: (index === 0 ? meta.emoji + '  ' : '') + chunk,
       footer: footerFor(ctx, page),
     }, { category: category }));
   });

@@ -1,10 +1,10 @@
-# Supermacy — Bot Discord (527 commandes, préfixe `+`)
+# Supermacy — Bot Discord (528 commandes, préfixe `+`)
 
-Bot Discord en JavaScript (Node.js + discord.js v14) avec **527 commandes** uniques, des réponses en **embeds Supermacy**, un **dashboard web en direct** et un **hébergement multi-bots pour les acheteurs**. Préfixe par défaut : `+`.
+Bot Discord en JavaScript (Node.js + discord.js v14) avec **528 commandes** uniques, des réponses en **embeds Supermacy**, un **dashboard web en direct** et un **hébergement multi-bots pour les acheteurs**. Préfixe par défaut : `+`.
 
 ## Ce que fait le bot
 
-- **527 commandes** réparties en 12 catégories (8 publiques, 2 à permissions et 2 privées), toutes accessibles via le préfixe `+`.
+- **528 commandes** réparties en 12 catégories (8 publiques, 2 à permissions et 2 privées), toutes accessibles via le préfixe `+`.
 - **Anti-raid complet** : filtre d'âge des comptes, détection de vague de joins, actions `kick` / `lock` / `both`, verrouillage automatique des salons, whitelist et alertes.
 - **Verrou de vanity URL (`+lockurl`)** : verrouille un code `discord.gg/...` par serveur, surveille le niveau de boosts et l'URL 24h/24, alerte le propriétaire en MP (ou dans le salon de logs) dès que l'URL est libérée, modifiée ou prise par un autre serveur. Seul le propriétaire du serveur peut verrouiller ou libérer le code.
 - **Kickall intégral (`+kickall`)** : réservé au **propriétaire du serveur**, expulse **tout le serveur sauf la whitelist** (`+wl`, membres et rôles), avec confirmation explicite, protections automatiques (auteur, propriétaire, bot jamais ciblé, rôles ≥ bot), suivi en direct, réessais sur limite de débit et journal des échecs.
@@ -21,20 +21,21 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **527 commandes** uniq
 - **Whitelist interactive (`+wl`)** : panneau avec sélecteurs de rôles et de membres pour ajouter ou retirer des protections ; les rôles et membres whitelistés sont épargnés par l'anti-raid et automatiquement ignorés par `+kickall`.
 - **Profil du bot (`+configbot` / `+botconfig`)** : grand panneau interactif avec menu déroulant et modales pour tout régler — pseudo global Discord, avatar, bannière, surnom, statut (`online`, `idle`, `dnd`, `invisible`), type d'activité (`playing`, `watching`, `listening`, `competing`, `streaming`) et URL de stream — avec persistance au redémarrage. Disponible sur le bot principal (owners) et sur chaque bot hébergé (son acheteur).
 - **OSINT (`+osint`)** : toute la recherche OSINT passe par un seul embed à sélecteur avec sélecteur qui ouvre directement le formulaire complet (prénom, nom, date de naissance, ville, autres critères) : recherche personne, profils sociaux et entourage familial. Les résultats sont paginés avec des boutons Précédent, numéros de page (1, 2, 3...) et Suivant. Accessible aussi via `+help osint`.
-- **Bots acheteurs hébergés 24h/24** : chaque acheteur ajouté obtient son propre client discord.js dans le même processus, avec les mêmes 527 commandes, le même préfixe, ses propres application emojis synchronisées automatiquement et une durée d'abonnement (1 mois, 2 mois, 1 an, 30j, 12h, permanent…). À expiration, le bot est arrêté et marqué `expired`.
+- **Bots acheteurs hébergés 24h/24** : chaque acheteur ajouté obtient son propre client discord.js dans le même processus, avec les mêmes 528 commandes, son propre préfixe (`+set prefix <nouveau>`, persisté par bot), ses propres application emojis synchronisées automatiquement et une durée d'abonnement (1 mois, 2 mois, 1 an, 30j, 12h, permanent…). À expiration, le bot est arrêté et marqué `expired`.
+- **Préfixe par bot** : `+set prefix <1 à 5 caractères>` ou `+setprefix <préfixe>` change le préfixe du bot courant ; `+set prefix reset` ou `+prefix-reset` remet `+`. Sur un bot hébergé, seul son acheteur propriétaire (ou un owner global) peut le modifier ; sur le bot principal, un administrateur du serveur ou un owner global. Le préfixe est persisté avec le bot (fichier local + sauvegarde Discord).
 - **Emojis par bot** : les 59 emojis custom sont uploadés comme application emojis sur le bot principal et sur chaque bot acheteur, puis résolus dynamiquement par client (aucun emoji cassé, aucun Unicode).
 - **Dashboard web live** : statut en ligne, latence, uptime, serveurs, membres, bots hébergés, catégories, activité en direct, top commandes, état de la connexion et du keepalive.
 - **Présence Discord** : affiche l'invitation du serveur Discord (`Joue à discord.gg/...`), configurable via `invite` dans `config.json` ou `DISCORD_INVITE`, ou personnalisée avec `+configbot status` et `+configbot activity`.
 - **24/7 sur Render** : serveur HTTP sur `$PORT`, health check `/healthz`, ping interne toutes les 4 min et workflow GitHub Actions toutes les 10 min.
 
-## Catégories (527 commandes)
+## Catégories (528 commandes)
 
 | Catégorie | Commandes | Exemples |
 |---|---|---|
 | Texte & Encodage (`text`) | 120 | `+upper`, `+base64`, `+morse` |
 | Maths & Conversions (`math`) | 100 | `+add`, `+factorial`, `+roman-encode` |
 | Fun & Jeux (`fun`) | 80 | `+8ball`, `+roll 2d20+3`, `+poll` |
-| Utilitaires (`utility`) | 77 | `+help`, `+userinfo`, `+config`, `+renew` |
+| Utilitaires (`utility`) | 78 | `+help`, `+userinfo`, `+config`, `+set prefix`, `+renew` |
 | Modération (`moderation`) | 45 | `+kick`, `+kickall`, `+derank`, `+lockname`, `+unlockname` |
 | Rôles & Salons (`roles`) | 37 | `+role-create`, `+channel-create`, `+overwrite-deny` |
 | Économie (`economy`) | 37 | `+daily`, `+work`, `+balance` |
@@ -44,15 +45,15 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **527 commandes** uniq
 | Acheteurs (`buyer`, privée) | 4 | `+mybot`, `+configbot`, `+mybot-restart`, `+buyer-guide` |
 | OSINT (`osint`) | 1 | `+osint` |
 
-Total : **527** (vérifiable avec `node commands/index.js` ou `npm.cmd run commands`).
+Total : **528** (vérifiable avec `node commands/index.js` ou `npm.cmd run commands`).
 
 ## Owner et acheteurs (hébergement multi-bots)
 
 Les owners sont définis par `OWNER_ID` (propriétaire de l'application, par défaut `1565432608454737991`) et `OWNER_IDS` (liste séparée par des virgules, `272410535524302848` et `1405277231298908180` par défaut). Le propriétaire de l'application est aussi ajouté automatiquement à la connexion.
 
 1. L'owner tape `+addbuyer <id utilisateur> <token du bot> <durée>` (ex. `+addbuyer 123456789012345678 TOKEN 2 mois`) dans un salon où le bot principal est présent. Le message contenant le token est supprimé automatiquement, le token est validé auprès de Discord puis conservé uniquement côté serveur (jamais renvoyé dans les réponses, le dashboard ou `/api/status`).
-2. Le bot de l'acheteur se connecte immédiatement avec les mêmes 527 commandes, le préfixe `+`, ses propres application emojis synchronisées et se reconnecte automatiquement.
-3. L'acheteur dispose de `+mybot`, `+mybot-restart`, `+configbot` / `+botconfig` et `+buyer-guide` sur son bot hébergé (les commandes `buyer` sont accessibles à l'acheteur propriétaire du bot, y compris via `+help`). Les commandes `owner` restent réservées aux IDs owners, mais `1405277231298908180` et `272410535524302848` sont owners de tous les bots, y compris les bots hébergés.
+2. Le bot de l'acheteur se connecte immédiatement avec les mêmes 528 commandes, son propre préfixe (par défaut `+`, modifiable via `+set prefix <nouveau>`), ses propres application emojis synchronisées et se reconnecte automatiquement.
+3. L'acheteur dispose de `+mybot`, `+mybot-restart`, `+configbot` / `+botconfig`, `+set prefix <nouveau>` et `+buyer-guide` sur son bot hébergé (les commandes `buyer` sont accessibles à l'acheteur propriétaire du bot, y compris via `+help`). Les commandes `owner` restent réservées aux IDs owners, mais `1405277231298908180` et `272410535524302848` sont owners de tous les bots, y compris les bots hébergés.
    Le bot acheteur doit avoir l'option **Message Content Intent** activée dans son portail développeur (Bot > Privileged Gateway Intents) ; sinon `+addbuyer` indique précisément quoi activer. Ses application emojis sont synchronisées automatiquement à la connexion (réutilisation par nom, upload des manquants).
 4. `+removebuyer <id utilisateur>` arrête le client et retire l'acheteur ; `+buyer-restart <id>` le redémarre (refusé si l'abonnement est expiré) ; `+buyers` et `+buyer-info <id>` affichent l'état, la durée et l'expiration. Un abonnement expiré est arrêté automatiquement (vérification toutes les 30 s) ; relancer `+addbuyer` avec une nouvelle durée le renouvelle.
 
@@ -119,4 +120,4 @@ Pour recréer le service ailleurs : **New +** → **Blueprint** → sélectionne
 
 ## Emojis custom
 
-Les emojis du bot et du dashboard sont des emojis personnalisés emoji.gg, centralisés dans `commands/_emojis.js` et servis par la route `/emojis/` depuis le dossier `emojis/`. Au démarrage de chaque client (bot principal et chaque bot acheteur), `lib/emoji-sync.js` liste les application emojis du bot, réutilise celles déjà présentes par nom, uploade les 59 manquantes depuis `emojis/` puis construit une carte `nom -> <:nom:id>` par client. `lib/emoji-context.js` (AsyncLocalStorage) résout les emojis dynamiquement pour chaque message et interaction, y compris dans les menus, boutons et embeds. Aucun emoji Unicode dans le bot ni dans le dashboard, et aucun markup custom dans `author.name` ou `footer.text`.
+Les emojis du bot et du dashboard sont des emojis personnalisés emoji.gg, centralisés dans `commands/_emojis.js` et servis par la route `/emojis/` depuis le dossier `emojis/`. Au démarrage de chaque client (bot principal et chaque bot acheteur), `lib/emoji-sync.js` liste les application emojis du bot, réutilise celles déjà présentes par nom, uploade les 59 manquantes depuis `emojis/` puis construit une carte `nom -> <:nom:id>` par client. `lib/emoji-context.js` (AsyncLocalStorage) résout les emojis dynamiquement pour chaque message et interaction, y compris dans les menus, boutons et embeds. Aucun emoji Unicode dans le bot ni dans le dashboard, et aucun markup custom dans `author.name` ou `footer.text` : Discord ne parse pas les emojis custom dans ces deux champs. L'emoji de catégorie est donc placé dans la description ou le titre (champs parsés), ce qui garantit un rendu visible sur le bot principal comme sur chaque bot hébergé.

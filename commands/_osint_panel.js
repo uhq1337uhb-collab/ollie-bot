@@ -310,7 +310,8 @@ async function handleInteraction(client, interaction, state) {
   const parts = customId.split(':');
   const action = parts[1];
   const key = parts[2];
-  const prefix = (state && state.prefix) || '+';
+  const hostedEntry = client && client.__hostedEntry ? client.__hostedEntry : null;
+  const prefix = (hostedEntry && hostedEntry.prefix) || (state && state.prefix) || '+';
   const ctx = {
     client,
     state,

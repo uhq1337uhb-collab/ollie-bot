@@ -186,7 +186,7 @@ function configbotOverview(ctx, cfg) {
         { name: emoji.sparkles + '  Avatar', value: avatar ? 'Défini' : 'Par défaut', inline: true },
         { name: emoji.info + '  Bannière', value: banner ? 'Définie' : 'Aucune', inline: true },
         { name: emoji.members + '  Surnom ' + (entry ? '(tous serveurs)' : '(ce serveur)'), value: nickname ? '**' + nickname + '**' : 'Aucun', inline: true },
-        { name: emoji.help + '  Commandes', value: '`' + ctx.prefix + 'configbot pseudo <nom>` — pseudo global Discord (2 à 32 caractères)\n`' + ctx.prefix + 'configbot avatar <url|image>` — change l\'avatar\n`' + ctx.prefix + 'configbot banner <url|image>` — change la bannière\n`' + ctx.prefix + 'configbot nickname <texte|off>` — surnom du bot sur le serveur\n`' + ctx.prefix + 'configbot status <online|idle|dnd|invisible>` — statut de présence\n`' + ctx.prefix + 'configbot activity <playing|watching|listening|competing|streaming> <texte> [url]` — activité\n`' + ctx.prefix + 'configbot activity off` — activité par défaut\n`' + ctx.prefix + 'configbot reset` — remet statut, activité et surnom par défaut', inline: false },
+        { name: emoji.help + '  Commandes', value: '`' + ctx.prefix + 'configbot pseudo <nom>` — pseudo global Discord (2 à 32 caractères)\n`' + ctx.prefix + 'configbot avatar <url|image>` — change l\'avatar\n`' + ctx.prefix + 'configbot banner <url|image>` — change la bannière\n`' + ctx.prefix + 'configbot nickname <texte|off>` — surnom du bot sur le serveur\n`' + ctx.prefix + 'configbot status <online|idle|dnd|invisible>` — statut de présence\n`' + ctx.prefix + 'configbot activity <playing|watching|listening|competing|streaming> <texte> [url]` — activité\n`' + ctx.prefix + 'configbot activity off` — activité par défaut\n`' + ctx.prefix + 'configbot reset` — remet statut, activité et surnom par défaut\n`' + ctx.prefix + 'set prefix <nouveau>` — change le préfixe dédié à ce bot', inline: false },
       ],
       footer: { text: 'Image en pièce jointe ou lien PNG, JPEG, GIF ou WEBP (8 Mo max).' },
     },
@@ -225,7 +225,7 @@ module.exports = (api) => {
           { name: emoji.online + '  En ligne depuis', value: started ? '<t:' + started + ':R>' : '—', inline: true },
           { name: emoji.sparkles + '  Emojis', value: emojiSyncText(pub.emojiSync), inline: true },
         ],
-        footer: { text: pub.lastError ? 'Dernière erreur : ' + String(pub.lastError).slice(0, 120) : 'Gère ton bot avec ' + ctx.prefix + 'mybot, ' + ctx.prefix + 'mybot-restart et ' + ctx.prefix + 'configbot' },
+        footer: { text: pub.lastError ? 'Dernière erreur : ' + String(pub.lastError).slice(0, 120) : 'Gère ton bot avec ' + ctx.prefix + 'mybot, ' + ctx.prefix + 'mybot-restart, ' + ctx.prefix + 'configbot et ' + ctx.prefix + 'set prefix' },
       },
     };
   });
@@ -406,7 +406,7 @@ module.exports = (api) => {
         title: emoji.sparkles + '  Guide acheteur',
         description: '### ' + emoji.sparkles + '  Ton bot, hébergé 24h/24\n> Tu as acheté un bot ? Le propriétaire l\'héberge pour toi : il reste connecté en permanence, même quand ton PC est éteint.\n\n' + emoji.info + ' **Comment ça marche ?**\n> **1.** Le propriétaire ajoute ton bot avec `+addbuyer <ton id> <token> <durée>` (ex. `1 mois`, `2 mois`, `1 an`, `permanent`)\n> **2.** Ton bot se connecte automatiquement avec les **' + ctx.commands.total + ' mêmes commandes**, les emojis synchronisés et le préfixe `' + ctx.prefix + '`\n> **3.** Ton bot est en ligne, synchronisé et prêt à répondre jusqu\'à la fin de l\'abonnement.',
         fields: [
-          { name: emoji.help + '  Commandes acheteur', value: '`' + ctx.prefix + 'mybot`  — état et infos de ton bot\n`' + ctx.prefix + 'mybot-restart`  — redémarrer ton bot\n`' + ctx.prefix + 'configbot`  — profil du bot : pseudo, avatar, bannière, statut, activité, surnom', inline: false },
+          { name: emoji.help + '  Commandes acheteur', value: '`' + ctx.prefix + 'mybot`  — état et infos de ton bot\n`' + ctx.prefix + 'mybot-restart`  — redémarrer ton bot\n`' + ctx.prefix + 'configbot`  — profil du bot : pseudo, avatar, bannière, statut, activité, surnom\n`' + ctx.prefix + 'set prefix <nouveau>`  — changer le préfixe de ton bot', inline: false },
           { name: emoji.rules + '  Accès', value: 'Les commandes acheteur sont réservées aux personnes qui possèdent un bot hébergé. Les commandes propriétaire restent privées.', inline: false },
         ],
         footer: { text: guide ? 'Serveur d\'aide : ' + guide : 'Supermacy' },

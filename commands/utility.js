@@ -2,6 +2,7 @@ const os = require('os');
 const { COLORS, formatDuration, parseTime, resolveMember, resolveUser, resolveRole, resolveChannel } = require('./_util');
 const ui = require('./_ui');
 const { emoji } = require('./_emojis');
+const { isOwnerId } = require('../lib/permissions');
 const osintPanel = require('./_osint_panel');
 const { defaultConfig } = require('../lib/store');
 const { DEFAULT_WELCOME, sendGuildLog } = require('../lib/server-config');
@@ -34,6 +35,30 @@ function permList(perms) {
 function isAdminMember(ctx) {
   return !!(ctx.member && ctx.member.permissions && typeof ctx.member.permissions.has === 'function' && ctx.member.permissions.has('Administrator'));
 }
+function hostedOwnerId(ctx) {
+  return ctx && ctx.client && ctx.client.__hostedFor ? String(ctx.client.__hostedFor) : null;
+}
+function canChangePrefix(ctx) {
+  if (!ctx || !ctx.author) return false;
+  if (isOwnerId(ctx.state, ctx.author.id)) return true;
+  const hostedFor = hostedOwnerId(ctx);
+  if (hostedFor) return String(ctx.author.id) === hostedFor;
+  return isAdminMember(ctx);
+}
+function prefixError(raw) {
+  const p = String(raw === null || raw === undefined ? '' : raw).trim();
+  if (!p || p.length > 5 || [...p].some((ch) => ch.charCodeAt(0) <= 32)) return null;
+  return p;
+}
+function prefixDenied(ctx) {
+  return hostedOwnerId(ctx)
+    ? 'Seul le propriétaire de ce bot hébergé peut changer son préfixe.'
+    : 'Permission Administrateur requise.';
+}
+function prefixChangedMessage(ctx, prefix, reset) {
+  const scope = hostedOwnerId(ctx) ? 'Préfixe de ce bot' : 'Préfixe global';
+  return scope + (reset ? ' remis à: ' : ' changé en: ') + prefix + (reset ? '' : ' (sauvegarde persistante)');
+}
 
 function findConfigChannel(ctx, arg) {
   if (!arg) return null;
@@ -61,7 +86,7 @@ function configOverview(ctx, store, serverCfg) {
   return {
     color: 0x22C55E,
     title: emoji.utility + '  Configuration du bot',
-    description: '> Réglages du serveur **' + ctx.guild.name + '** — réservés aux administrateurs.\n> Préfixe global actuel : `' + ctx.prefix + '`',
+    description: '> Réglages du serveur **' + ctx.guild.name + '** — réservés aux administrateurs.\n> ' + (hostedOwnerId(ctx) ? 'Préfixe actuel de ce bot' : 'Préfixe global actuel') + ' : `' + ctx.prefix + '`',
     fields: [
       { name: emoji.folder + '  Journal d\'événements', value: logValue, inline: true },
       { name: emoji.speech + '  Bienvenue', value: welcomeValue, inline: true },
@@ -297,18 +322,35 @@ module.exports = (api) => {
 
   U('prefix', 'Affiche le prefix actuel', ctx => 'Prefix actuel: ' + ctx.prefix);
 
-  U('setprefix', 'Change le prefix du bot (admin)', async ctx => {
-    if (!ctx.member || typeof ctx.member.permissions.has !== 'function' || !ctx.member.permissions.has('Administrator')) return 'Permission Administrateur requise.';
-    const p = ctx.args[0];
-    if (!p || p.length > 5 || /\s/.test(p)) return miss('setprefix <nouveau prefix (max 5 caracteres)>');
+  U('setprefix', 'Change le prefix du bot (proprietaire du bot ou admin)', async ctx => {
+    if (!canChangePrefix(ctx)) return prefixDenied(ctx);
+    const p = prefixError(ctx.args[0]);
+    if (!p) return miss('setprefix <nouveau prefix (1 a 5 caracteres, sans espace)>');
     await ctx.setPrefix(p);
-    return 'Prefix change en: ' + p + ' (sauvegarde persistante)';
+    return prefixChangedMessage(ctx, p, false);
   }, { admin: true });
 
-  U('prefix-reset', 'Remet le prefix par defaut + (admin)', async ctx => {
-    if (!ctx.member || typeof ctx.member.permissions.has !== 'function' || !ctx.member.permissions.has('Administrator')) return 'Permission Administrateur requise.';
+  U('set', 'Modifie un reglage du bot (prefix)', async ctx => {
+    const sub = String(ctx.args[0] || '').toLowerCase();
+    if (sub === 'prefix' || sub === 'préfixe') {
+      if (!canChangePrefix(ctx)) return prefixDenied(ctx);
+      const raw = String(ctx.args[1] || '').trim();
+      if (/^(reset|off|defaut|défaut)$/i.test(raw)) {
+        await ctx.setPrefix('+');
+        return prefixChangedMessage(ctx, '+', true);
+      }
+      const p = prefixError(raw);
+      if (!p) return 'Utilisation: ' + ctx.prefix + 'set prefix <nouveau prefix (1 a 5 caracteres, sans espace)>';
+      await ctx.setPrefix(p);
+      return prefixChangedMessage(ctx, p, false);
+    }
+    return 'Utilisation: ' + ctx.prefix + 'set prefix <nouveau prefix>';
+  }, { usage: 'prefix <nouveau prefix>' });
+
+  U('prefix-reset', 'Remet le prefix par defaut + (proprietaire du bot ou admin)', async ctx => {
+    if (!canChangePrefix(ctx)) return prefixDenied(ctx);
     await ctx.setPrefix('+');
-    return 'Prefix remis a +';
+    return prefixChangedMessage(ctx, '+', true);
   }, { admin: true });
 
   U('say', 'Fait parler le bot dans le salon', async ctx => {
@@ -672,7 +714,7 @@ module.exports = (api) => {
       if (!p || p.length > 5 || /\s/.test(p)) return missCfg('config prefix <nouveau préfixe (max 5 caractères)>');
       await ctx.setPrefix(p);
       await sendGuildLog(store, ctx.guild, { color: 0x22C55E, title: emoji.stats + '  Préfixe modifié', description: '> Nouveau préfixe global : `' + p + '`' });
-      return 'Préfixe global changé en `' + p + '` (sauvegarde persistante).';
+      return 'Préfixe ' + (hostedOwnerId(ctx) ? 'de ce bot' : 'global') + ' changé en `' + p + '` (sauvegarde persistante).';
     }
 
     if (sub === 'reset' || sub === 'réinitialiser') {
