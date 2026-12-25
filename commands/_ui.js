@@ -13,7 +13,7 @@ const CATEGORY_META = {
   antiraid: { label: 'Anti-raid', short: 'Anti-raid', color: 0xF43F5E, emoji: emoji.moderation, examples: ['antiraid', 'antiraid-on', 'antiraid-lock'] },
   perms: { label: 'Permissions', short: 'Perms', color: 0x0EA5E9, emoji: emoji.rules, examples: ['perms', 'perms-set', 'perms-role'] },
   owner: { label: 'Propriétaire', short: 'Owner', color: 0xF43F5E, emoji: emoji.crown, examples: ['addbuyer', 'buyers', 'owner-stats'], access: 'owner' },
-  buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.sparkles, examples: ['mybot', 'mybot-restart', 'botconfig'], access: 'buyer' },
+  buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.sparkles, examples: ['mybot', 'mybot-restart', 'botconfig', 'set prefix'], access: 'buyer' },
 };
 
 const CATEGORY_EMOJI_KEYS = {

@@ -40,9 +40,8 @@ function hostedOwnerId(ctx) {
 }
 function canChangePrefix(ctx) {
   if (!ctx || !ctx.author) return false;
-  if (isOwnerId(ctx.state, ctx.author.id)) return true;
   const hostedFor = hostedOwnerId(ctx);
-  if (hostedFor) return String(ctx.author.id) === hostedFor;
+  if (hostedFor) return String(ctx.author.id) === hostedFor || isOwnerId(ctx.state, ctx.author.id);
   return isAdminMember(ctx);
 }
 function prefixError(raw) {
@@ -56,8 +55,8 @@ function prefixDenied(ctx) {
     : 'Permission Administrateur requise.';
 }
 function prefixChangedMessage(ctx, prefix, reset) {
-  const scope = hostedOwnerId(ctx) ? 'Préfixe de ce bot' : 'Préfixe global';
-  return scope + (reset ? ' remis à: ' : ' changé en: ') + prefix + (reset ? '' : ' (sauvegarde persistante)');
+  if (hostedOwnerId(ctx)) return 'Préfixe de ce bot ' + (reset ? 'remis à: ' : 'changé en: ') + prefix + (reset ? '' : ' (sauvegarde persistante)');
+  return reset ? 'Prefix remis a +' : 'Prefix change en: ' + prefix + ' (sauvegarde persistante)';
 }
 
 function findConfigChannel(ctx, arg) {
@@ -329,23 +328,6 @@ module.exports = (api) => {
     await ctx.setPrefix(p);
     return prefixChangedMessage(ctx, p, false);
   }, { admin: true });
-
-  U('set', 'Modifie un reglage du bot (prefix)', async ctx => {
-    const sub = String(ctx.args[0] || '').toLowerCase();
-    if (sub === 'prefix' || sub === 'préfixe') {
-      if (!canChangePrefix(ctx)) return prefixDenied(ctx);
-      const raw = String(ctx.args[1] || '').trim();
-      if (/^(reset|off|defaut|défaut)$/i.test(raw)) {
-        await ctx.setPrefix('+');
-        return prefixChangedMessage(ctx, '+', true);
-      }
-      const p = prefixError(raw);
-      if (!p) return 'Utilisation: ' + ctx.prefix + 'set prefix <nouveau prefix (1 a 5 caracteres, sans espace)>';
-      await ctx.setPrefix(p);
-      return prefixChangedMessage(ctx, p, false);
-    }
-    return 'Utilisation: ' + ctx.prefix + 'set prefix <nouveau prefix>';
-  }, { usage: 'prefix <nouveau prefix>' });
 
   U('prefix-reset', 'Remet le prefix par defaut + (proprietaire du bot ou admin)', async ctx => {
     if (!canChangePrefix(ctx)) return prefixDenied(ctx);

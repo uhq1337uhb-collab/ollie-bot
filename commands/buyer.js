@@ -413,4 +413,22 @@ module.exports = (api) => {
       },
     };
   });
+  B('set', 'Change le préfixe de ton bot hébergé', async (ctx) => {
+    const ownerId = hostedOwnerId(ctx);
+    if (!ownerId) return 'Cette commande est réservée aux bots hébergés des acheteurs.';
+    if (!isBotOperator(ctx)) return 'Seul le propriétaire de ce bot hébergé peut changer son préfixe.';
+    const sub = String(ctx.args[0] || '').toLowerCase();
+    if (sub !== 'prefix' && sub !== 'préfixe') return 'Utilisation: ' + ctx.prefix + 'set prefix <nouveau préfixe (1 à 5 caractères, sans espace)>';
+    const raw = String(ctx.args[1] || '').trim();
+    if (/^(reset|off|defaut|défaut)$/i.test(raw)) {
+      await ctx.setPrefix('+');
+      return 'Préfixe de ce bot remis à: +';
+    }
+    const p = raw;
+    if (!p || p.length > 5 || [...p].some((ch) => ch.charCodeAt(0) <= 32)) {
+      return 'Utilisation: ' + ctx.prefix + 'set prefix <nouveau préfixe (1 à 5 caractères, sans espace)>';
+    }
+    await ctx.setPrefix(p);
+    return 'Préfixe de ce bot changé en: ' + p + ' (sauvegarde persistante)';
+  }, { usage: 'prefix <nouveau préfixe>' });
 };

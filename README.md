@@ -17,12 +17,12 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **528 commandes** uniq
 - **Réponse au ping** : mentionne le bot ou réponds à un de ses messages pour recevoir le préfixe actif et le total de commandes.
 - **Recherche & suggestions** : `+search-commands <mot>`, `+command-info`, `+random-command`, et suggestion de la commande la plus proche en cas de faute de frappe.
 - **Catégorie `owner`** : réservée aux IDs owner (`OWNER_ID` / `OWNER_IDS`), dont `1405277231298908180` et `272410535524302848` qui sont owners de **tous les bots**, y compris les bots hébergés des acheteurs. Gestion des bots hébergés (`+addbuyer`, `+removebuyer`, `+buyers`, `+buyer-info`, `+buyer-restart`, `+owner-stats`).
-- **Catégorie `buyer`** : réservée aux acheteurs disposant d'un bot hébergé (`+mybot`, `+mybot-restart`, `+configbot` / `+botconfig`, `+buyer-guide`), et accessible au propriétaire du bot hébergé directement depuis son bot.
+- **Catégorie `buyer`** : réservée aux acheteurs disposant d'un bot hébergé (`+mybot`, `+mybot-restart`, `+configbot` / `+botconfig`, `+set prefix`, `+buyer-guide`), et accessible au propriétaire du bot hébergé directement depuis son bot.
 - **Whitelist interactive (`+wl`)** : panneau avec sélecteurs de rôles et de membres pour ajouter ou retirer des protections ; les rôles et membres whitelistés sont épargnés par l'anti-raid et automatiquement ignorés par `+kickall`.
 - **Profil du bot (`+configbot` / `+botconfig`)** : grand panneau interactif avec menu déroulant et modales pour tout régler — pseudo global Discord, avatar, bannière, surnom, statut (`online`, `idle`, `dnd`, `invisible`), type d'activité (`playing`, `watching`, `listening`, `competing`, `streaming`) et URL de stream — avec persistance au redémarrage. Disponible sur le bot principal (owners) et sur chaque bot hébergé (son acheteur).
 - **OSINT (`+osint`)** : toute la recherche OSINT passe par un seul embed à sélecteur avec sélecteur qui ouvre directement le formulaire complet (prénom, nom, date de naissance, ville, autres critères) : recherche personne, profils sociaux et entourage familial. Les résultats sont paginés avec des boutons Précédent, numéros de page (1, 2, 3...) et Suivant. Accessible aussi via `+help osint`.
 - **Bots acheteurs hébergés 24h/24** : chaque acheteur ajouté obtient son propre client discord.js dans le même processus, avec les mêmes 528 commandes, son propre préfixe (`+set prefix <nouveau>`, persisté par bot), ses propres application emojis synchronisées automatiquement et une durée d'abonnement (1 mois, 2 mois, 1 an, 30j, 12h, permanent…). À expiration, le bot est arrêté et marqué `expired`.
-- **Préfixe par bot** : `+set prefix <1 à 5 caractères>` ou `+setprefix <préfixe>` change le préfixe du bot courant ; `+set prefix reset` ou `+prefix-reset` remet `+`. Sur un bot hébergé, seul son acheteur propriétaire (ou un owner global) peut le modifier ; sur le bot principal, un administrateur du serveur ou un owner global. Le préfixe est persisté avec le bot (fichier local + sauvegarde Discord).
+- **Préfixe par bot** : `+set prefix <1 à 5 caractères>` et `+set prefix reset` sont réservés aux bots hébergés des acheteurs (seul l'acheteur propriétaire du bot ou un owner global peut les utiliser) ; le préfixe est persisté par bot (fichier local + sauvegarde Discord). Le bot principal garde son comportement d'origine : `+setprefix <préfixe>`, `+prefix-reset` et `+config prefix` restent réservés aux administrateurs du serveur.
 - **Emojis par bot** : les 59 emojis custom sont uploadés comme application emojis sur le bot principal et sur chaque bot acheteur, puis résolus dynamiquement par client (aucun emoji cassé, aucun Unicode).
 - **Dashboard web live** : statut en ligne, latence, uptime, serveurs, membres, bots hébergés, catégories, activité en direct, top commandes, état de la connexion et du keepalive.
 - **Présence Discord** : affiche l'invitation du serveur Discord (`Joue à discord.gg/...`), configurable via `invite` dans `config.json` ou `DISCORD_INVITE`, ou personnalisée avec `+configbot status` et `+configbot activity`.
@@ -35,14 +35,14 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **528 commandes** uniq
 | Texte & Encodage (`text`) | 120 | `+upper`, `+base64`, `+morse` |
 | Maths & Conversions (`math`) | 100 | `+add`, `+factorial`, `+roman-encode` |
 | Fun & Jeux (`fun`) | 80 | `+8ball`, `+roll 2d20+3`, `+poll` |
-| Utilitaires (`utility`) | 78 | `+help`, `+userinfo`, `+config`, `+set prefix`, `+renew` |
+| Utilitaires (`utility`) | 77 | `+help`, `+userinfo`, `+config`, `+setprefix`, `+renew` |
 | Modération (`moderation`) | 45 | `+kick`, `+kickall`, `+derank`, `+lockname`, `+unlockname` |
 | Rôles & Salons (`roles`) | 37 | `+role-create`, `+channel-create`, `+overwrite-deny` |
 | Économie (`economy`) | 37 | `+daily`, `+work`, `+balance` |
 | Anti-raid (`antiraid`, admin) | 13 | `+antiraid`, `+wl`, `+antiraid-on`, `+antiraid-lock`, `+lockurl` |
 | Permissions (`perms`, admin) | 7 | `+perms`, `+perms-set`, `+perms-role` |
 | Propriétaire (`owner`, privée) | 6 | `+addbuyer`, `+buyers`, `+owner-stats` |
-| Acheteurs (`buyer`, privée) | 4 | `+mybot`, `+configbot`, `+mybot-restart`, `+buyer-guide` |
+| Acheteurs (`buyer`, privée) | 5 | `+mybot`, `+set prefix`, `+configbot`, `+mybot-restart`, `+buyer-guide` |
 | OSINT (`osint`) | 1 | `+osint` |
 
 Total : **528** (vérifiable avec `node commands/index.js` ou `npm.cmd run commands`).
