@@ -8,11 +8,41 @@ const {
   TextInputBuilder,
   TextInputStyle,
 } = require('discord.js');
+const crypto = require('crypto');
 const { emoji } = require('./_emojis');
 const ui = require('./_ui');
 const osintActions = require('../lib/osint-actions');
 
 const TICK = String.fromCharCode(96);
+const SEARCH_TTL_MS = 15 * 60 * 1000;
+const SEARCH_CACHE_MAX = 400;
+const searchCache = new Map();
+
+function rememberSearch(key, values) {
+  const now = Date.now();
+  for (const [tok, entry] of searchCache) {
+    if (now - entry.ts > SEARCH_TTL_MS) searchCache.delete(tok);
+  }
+  while (searchCache.size >= SEARCH_CACHE_MAX) {
+    const oldest = searchCache.keys().next().value;
+    if (oldest === undefined) break;
+    searchCache.delete(oldest);
+  }
+  const token = crypto.randomBytes(4).toString('hex');
+  searchCache.set(token, { key, values: Object.assign({}, values), ts: now });
+  return token;
+}
+
+function recallSearch(token) {
+  const entry = searchCache.get(token);
+  if (!entry) return null;
+  if (Date.now() - entry.ts > SEARCH_TTL_MS) {
+    searchCache.delete(token);
+    return null;
+  }
+  entry.ts = Date.now();
+  return entry;
+}
 
 const OSINT_MODULES = {
   person: {
@@ -176,18 +206,60 @@ function backRow() {
   );
 }
 
+function buildPaginationRow(pagination) {
+  if (!pagination || !pagination.token) return null;
+  const pages = Math.max(1, Number(pagination.pages) || 1);
+  const cur = Math.min(pages, Math.max(1, Number(pagination.page) || 1));
+  const token = pagination.token;
+  const row = new ActionRowBuilder();
+  row.addComponents(
+    new ButtonBuilder()
+      .setCustomId('osint:page:' + token + ':' + Math.max(1, cur - 1))
+      .setLabel('Précédent')
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(cur <= 1)
+  );
+  let start = Math.max(1, cur - 1);
+  const end = Math.min(pages, start + 2);
+  start = Math.max(1, Math.min(start, end - 2));
+  for (let n = start; n <= end; n++) {
+    row.addComponents(
+      new ButtonBuilder()
+        .setCustomId('osint:page:' + token + ':' + n)
+        .setLabel(String(n))
+        .setStyle(n === cur ? ButtonStyle.Primary : ButtonStyle.Secondary)
+    );
+  }
+  row.addComponents(
+    new ButtonBuilder()
+      .setCustomId('osint:page:' + token + ':' + Math.min(pages, cur + 1))
+      .setLabel('Suivant')
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(cur >= pages)
+  );
+  return row;
+}
+
 function resultPayload(ctx, raw) {
   const payload = ui.renderResult(ctx, { name: 'osint', category: 'osint' }, raw) || {};
-  const components = Array.isArray(payload.components) ? payload.components.slice(0, 4) : [];
+  const components = [];
+  if (raw && raw.pagination) {
+    const navRow = buildPaginationRow(raw.pagination);
+    if (navRow) components.push(navRow);
+  }
   components.push(backRow());
   return { embeds: payload.embeds || [], components };
 }
 
-async function runSearch(key, values, ctx) {
-  if (key === 'person') return osintActions.searchPerson(values, ctx);
-  if (key === 'social') return osintActions.searchSocial(values, ctx);
-  if (key === 'family') return osintActions.searchFamily(values, ctx);
-  return { embed: { color: 0xEF4444, title: emoji.error + '  Module inconnu', description: '> Choisis une recherche dans le menu.' } };
+async function runSearch(key, values, ctx, options) {
+  const opts = options || {};
+  let raw;
+  if (key === 'person') raw = await osintActions.searchPerson(values, ctx, opts);
+  else if (key === 'social') raw = await osintActions.searchSocial(values, ctx, opts);
+  else if (key === 'family') raw = await osintActions.searchFamily(values, ctx, opts);
+  else raw = { embed: { color: 0xEF4444, title: emoji.error + '  Module inconnu', description: '> Choisis une recherche dans le menu.' } };
+  if (raw && raw.pagination && opts.token) raw.pagination.token = opts.token;
+  return raw;
 }
 
 async function safeUpdate(interaction, payload) {
@@ -200,6 +272,24 @@ async function safeUpdate(interaction, payload) {
     }
     try { await interaction.editReply(payload); } catch (editErr) { /* interaction expiree */ }
   }
+}
+
+async function deferUpdate(interaction) {
+  try {
+    if (interaction.deferred) return true;
+    if (typeof interaction.deferUpdate === 'function') {
+      await interaction.deferUpdate();
+      return true;
+    }
+  } catch (err) { /* pas de defer possible */ }
+  return false;
+}
+
+async function finishPayload(interaction, payload, deferred) {
+  if (deferred) {
+    try { await interaction.editReply(payload); return; } catch (err) { /* fallback */ }
+  }
+  await safeUpdate(interaction, payload);
 }
 
 async function handleInteraction(client, interaction, state) {
@@ -218,6 +308,7 @@ async function handleInteraction(client, interaction, state) {
     channel: interaction.channel || null,
   };
   const panelPayload = (selectedKey, note) => ui.renderResult(ctx, { name: 'osint', category: 'osint' }, panelData(ctx, selectedKey, note));
+  let deferred = false;
   try {
     if (action === 'select' && typeof interaction.isStringSelectMenu === 'function' && interaction.isStringSelectMenu()) {
       await interaction.update(panelPayload(interaction.values[0], null));
@@ -225,6 +316,19 @@ async function handleInteraction(client, interaction, state) {
     }
     if (action === 'home') {
       await safeUpdate(interaction, panelPayload(null, null));
+      return true;
+    }
+    if (action === 'page' && typeof interaction.isButton === 'function' && interaction.isButton()) {
+      deferred = await deferUpdate(interaction);
+      const token = parts[2];
+      const wantedPage = parseInt(parts[3], 10) || 1;
+      const cached = recallSearch(token);
+      if (!cached) {
+        await finishPayload(interaction, resultPayload(ctx, { embed: { color: 0xEF4444, title: emoji.error + '  Recherche expirée', description: '> Relance la recherche OSINT pour obtenir de nouvelles pages.' } }), deferred);
+        return true;
+      }
+      const raw = await runSearch(cached.key, cached.values, ctx, { page: wantedPage, token });
+      await finishPayload(interaction, resultPayload(ctx, raw), deferred);
       return true;
     }
     if (action === 'run') {
@@ -256,14 +360,16 @@ async function handleInteraction(client, interaction, state) {
         await safeUpdate(interaction, panelPayload(key, { title: emoji.warning + '  Formulaire vide', text: 'Renseigne au moins un critère (prénom, nom, date de naissance, ville ou autres).' }));
         return true;
       }
-      const raw = await runSearch(key, values, ctx);
-      await safeUpdate(interaction, resultPayload(ctx, raw));
+      deferred = await deferUpdate(interaction);
+      const token = rememberSearch(key, values);
+      const raw = await runSearch(key, values, ctx, { page: 1, token });
+      await finishPayload(interaction, resultPayload(ctx, raw), deferred);
       return true;
     }
     return true;
   } catch (err) {
     const payload = resultPayload(ctx, { embed: { color: 0xEF4444, title: emoji.error + '  Erreur OSINT', description: '> Recherche momentanément indisponible. Réessaie dans quelques instants.' } });
-    await safeUpdate(interaction, payload);
+    await finishPayload(interaction, payload, deferred);
     return true;
   }
 }
