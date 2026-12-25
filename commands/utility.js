@@ -2,6 +2,7 @@ const os = require('os');
 const { COLORS, formatDuration, parseTime, resolveMember, resolveUser, resolveRole, resolveChannel } = require('./_util');
 const ui = require('./_ui');
 const { emoji } = require('./_emojis');
+const osintPanel = require('./_osint_panel');
 const { defaultConfig } = require('../lib/store');
 const { DEFAULT_WELCOME, sendGuildLog } = require('../lib/server-config');
 
@@ -255,6 +256,7 @@ module.exports = (api) => {
     const prefix = ctx.prefix;
     const arg = (ctx.args[0] || '').toLowerCase().replace(/^\+/, '');
     if (!arg) return ui.helpHome(ctx);
+    if (arg === 'osint') return osintPanel.panelData(ctx, null, null);
     if (reg.categories.has(arg)) return ui.helpCategory(ctx, arg);
     const cmd = reg.commands.get(arg) || reg.commands.get(reg.aliases.get(arg));
     if (cmd) return ui.helpCommand(ctx, cmd);

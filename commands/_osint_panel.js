@@ -19,12 +19,11 @@ const OSINT_MODULES = {
     emojiKey: 'search',
     command: 'osint-person',
     source: 'multisearch.st',
-    description: 'Nom, prénom, naissance, ville, adresse, téléphone, email, NIR, IBAN, BIC, VIN...',
-    usage: 'osint-person nom=DUPONT prenom=JEAN annee=1985 ville=Paris',
-    criteria: 'nom, prenom, date_naissance, ville, ville_naissance, code_postal, adresse, telephone, email, pseudo, nir, iban, bic, vin, genre, limite, page',
-    example: 'nom=DUPONT prenom=JEAN annee=1985',
-    placeholder: 'nom=DUPONT prenom=JEAN annee=1985 ville=Paris',
-    askInput: true,
+    description: 'Recherche par prénom, nom, date de naissance, ville, téléphone, email, adresse, NIR, IBAN...',
+    fieldsLine: 'Prénom  •  Nom  •  Date de naissance / année  •  Ville  •  Autres critères',
+    example: 'nom=DUPONT prenom=JEAN date_naissance=1985-05-12 ville=Paris',
+    dateKey: 'date_naissance',
+    extrasHint: 'telephone=0612345678 email=jean@example.com cp=75001 nir=... iban=...',
   },
   social: {
     label: 'Profils sociaux',
@@ -32,11 +31,10 @@ const OSINT_MODULES = {
     command: 'osint-social',
     source: 'multisearch.st',
     description: 'Profils publics et réseaux sociaux (Copains d\'avant, etc.).',
-    usage: 'osint-social prenom=JEAN nom=DUPONT ville=Paris',
-    criteria: 'prenom, nom, annee, ville, profession, date_naissance, nomnaissance',
+    fieldsLine: 'Prénom  •  Nom  •  Année / date de naissance  •  Ville  •  Autres critères',
     example: 'prenom=JEAN nom=DUPONT ville=Paris',
-    placeholder: 'prenom=JEAN nom=DUPONT ville=Paris',
-    askInput: true,
+    dateKey: 'date',
+    extrasHint: 'profession=... nomnaissance=...',
   },
   family: {
     label: 'Entourage familial',
@@ -44,11 +42,10 @@ const OSINT_MODULES = {
     command: 'osint-family',
     source: 'multisearch.st',
     description: 'Famille, foyer et entourage d\'une personne.',
-    usage: 'osint-family prenom=JEAN nom=DUPONT ville=Paris',
-    criteria: 'nom, prenom, date, ville_naissance, ville, cp, profondeur, max',
+    fieldsLine: 'Prénom  •  Nom  •  Date de naissance  •  Ville  •  Autres critères',
     example: 'prenom=JEAN nom=DUPONT ville=Paris',
-    placeholder: 'prenom=JEAN nom=DUPONT ville=Paris',
-    askInput: true,
+    dateKey: 'date',
+    extrasHint: 'ville_naissance=... cp=... profondeur=2 max=60',
   },
 };
 
@@ -61,6 +58,71 @@ function getModule(key) {
   return OSINT_MODULES[key] || null;
 }
 
+function encodeValue(value) {
+  return encodeURIComponent(String(value == null ? '' : value).trim());
+}
+
+function buildFormValues(key) {
+  return {
+    prenom: '',
+    nom: '',
+    naissance: '',
+    ville: '',
+    extras: '',
+  };
+}
+
+function buildQueryFromFields(key, values) {
+  const mod = getModule(key);
+  if (!mod) return '';
+  const tokens = [];
+  const prenom = String(values.prenom || '').trim();
+  const nom = String(values.nom || '').trim();
+  const naissance = String(values.naissance || '').trim();
+  const ville = String(values.ville || '').trim();
+  const extras = String(values.extras || '').trim();
+  if (prenom) tokens.push('prenom=' + encodeValue(prenom));
+  if (nom) tokens.push('nom=' + encodeValue(nom));
+  if (naissance) {
+    if (key === 'social') {
+      const dateKey = /^\d{4}$/.test(naissance) ? 'annee' : 'date';
+      tokens.push(dateKey + '=' + encodeValue(naissance));
+    } else {
+      tokens.push(mod.dateKey + '=' + encodeValue(naissance));
+    }
+  }
+  if (ville) tokens.push('ville=' + encodeValue(ville));
+  if (extras) tokens.push(extras);
+  return tokens.join(' ').trim();
+}
+
+function buildFormModal(key) {
+  const mod = getModule(key);
+  if (!mod) return null;
+  const modal = new ModalBuilder()
+    .setCustomId('osint:modal:' + key)
+    .setTitle(('OSINT — ' + mod.label).slice(0, 45));
+  const fields = [
+    { id: 'prenom', label: 'Prénom', placeholder: 'JEAN', style: TextInputStyle.Short, max: 100 },
+    { id: 'nom', label: 'Nom', placeholder: 'DUPONT', style: TextInputStyle.Short, max: 100 },
+    { id: 'naissance', label: 'Date de naissance ou année', placeholder: '1985-05-12 ou 1985', style: TextInputStyle.Short, max: 100 },
+    { id: 'ville', label: 'Ville', placeholder: 'Paris', style: TextInputStyle.Short, max: 100 },
+    { id: 'extras', label: 'Autres critères (clé=valeur)', placeholder: String(mod.extrasHint || '').slice(0, 100), style: TextInputStyle.Paragraph, max: 250 },
+  ];
+  for (const f of fields) {
+    modal.addComponents(new ActionRowBuilder().addComponents(
+      new TextInputBuilder()
+        .setCustomId(f.id)
+        .setLabel(f.label.slice(0, 45))
+        .setPlaceholder(f.placeholder.slice(0, 100))
+        .setStyle(f.style)
+        .setRequired(false)
+        .setMaxLength(f.max)
+    ));
+  }
+  return modal;
+}
+
 function panelData(ctx, selectedKey, note) {
   const selected = getModule(selectedKey);
   const fields = [];
@@ -68,12 +130,9 @@ function panelData(ctx, selectedKey, note) {
     fields.push(
       { name: moduleEmoji(selectedKey) + '  Commande', value: TICK + ctx.prefix + selected.command + TICK, inline: true },
       { name: emoji.server + '  Source', value: selected.source, inline: true },
-      { name: emoji.info + '  Utilisation', value: TICK + ctx.prefix + selected.usage + TICK, inline: false },
-      { name: emoji.folder + '  Critères', value: selected.criteria, inline: false }
+      { name: emoji.folder + '  Champs du formulaire', value: selected.fieldsLine, inline: false },
+      { name: emoji.clipboard + '  Exemple de critères', value: TICK + ctx.prefix + selected.command + ' ' + selected.example + TICK, inline: false }
     );
-    if (selected.askInput) {
-      fields.push({ name: emoji.ping + '  Exemple', value: TICK + ctx.prefix + selected.command + ' ' + selected.example + TICK, inline: false });
-    }
   } else {
     for (const key of Object.keys(OSINT_MODULES)) {
       const mod = OSINT_MODULES[key];
@@ -82,8 +141,8 @@ function panelData(ctx, selectedKey, note) {
   }
   if (note) fields.push({ name: note.title || (emoji.info + '  Info'), value: String(note.text || '').slice(0, 1000), inline: false });
   const description = selected
-    ? '### ' + moduleEmoji(selectedKey) + '  ' + selected.label + '\n> ' + selected.description + '\n> Sélectionne **Lancer la recherche** pour saisir tes critères.'
-    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous, puis lance-le depuis le bouton.\n> Source : **multisearch.st** (recherche en direct).';
+    ? '### ' + moduleEmoji(selectedKey) + '  ' + selected.label + '\n> ' + selected.description + '\n> Clique sur **Remplir le formulaire** pour renseigner prénom, nom, date de naissance, ville et autres critères.'
+    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous, puis clique sur **Remplir le formulaire** pour saisir prénom, nom, date de naissance, ville...\n> Source : **multisearch.st**.';
   const embed = {
     color: 0x0EA5E9,
     author: {
@@ -110,10 +169,9 @@ function panelData(ctx, selectedKey, note) {
     .setPlaceholder('Choisir une recherche OSINT...')
     .addOptions(options);
   const actionKey = selected ? selectedKey : 'person';
-  const actionMod = OSINT_MODULES[actionKey];
   const actionBtn = new ButtonBuilder()
     .setCustomId('osint:run:' + actionKey)
-    .setLabel(actionMod.askInput ? 'Lancer la recherche' : "Actualiser l'etat")
+    .setLabel('Remplir le formulaire')
     .setEmoji(moduleEmoji(actionKey))
     .setStyle(ButtonStyle.Primary);
   const homeBtn = new ButtonBuilder()
@@ -207,31 +265,28 @@ async function handleInteraction(client, interaction, state) {
         await safeUpdate(interaction, panelPayload(null, { title: emoji.warning + '  Module inconnu', text: 'Choisis une recherche dans le menu.' }));
         return true;
       }
-      if (mod.askInput) {
-        const modal = new ModalBuilder()
-          .setCustomId('osint:modal:' + key)
-          .setTitle(('OSINT — ' + mod.label).slice(0, 45));
-        const input = new TextInputBuilder()
-          .setCustomId('query')
-          .setLabel('Critères de recherche')
-          .setStyle(TextInputStyle.Paragraph)
-          .setPlaceholder(String(mod.placeholder || '').slice(0, 100))
-          .setRequired(true)
-          .setMaxLength(300);
-        modal.addComponents(new ActionRowBuilder().addComponents(input));
-        await interaction.showModal(modal);
-        return true;
-      }
-      const raw = await runCommand(registry, mod.command, '', ctx);
-      await safeUpdate(interaction, resultPayload(ctx, raw));
+      const modal = buildFormModal(key);
+      if (!modal) return true;
+      await interaction.showModal(modal);
       return true;
     }
     if (action === 'modal' && typeof interaction.isModalSubmit === 'function' && interaction.isModalSubmit()) {
       const mod = getModule(key);
       if (!mod) return true;
-      const query = interaction.fields && typeof interaction.fields.getTextInputValue === 'function'
-        ? interaction.fields.getTextInputValue('query')
-        : '';
+      const values = buildFormValues(key);
+      const getter = interaction.fields && typeof interaction.fields.getTextInputValue === 'function'
+        ? (id) => { try { return interaction.fields.getTextInputValue(id) || ''; } catch (e) { return ''; } }
+        : () => '';
+      values.prenom = getter('prenom');
+      values.nom = getter('nom');
+      values.naissance = getter('naissance');
+      values.ville = getter('ville');
+      values.extras = getter('extras');
+      const query = buildQueryFromFields(key, values);
+      if (!query) {
+        await safeUpdate(interaction, panelPayload(key, { title: emoji.warning + '  Formulaire vide', text: 'Renseigne au moins un critère (prénom, nom, date de naissance, ville ou autres).' }));
+        return true;
+      }
       const raw = await runCommand(registry, mod.command, query, ctx);
       await safeUpdate(interaction, resultPayload(ctx, raw));
       return true;
@@ -244,4 +299,4 @@ async function handleInteraction(client, interaction, state) {
   }
 }
 
-module.exports = { OSINT_MODULES, panelData, handleInteraction };
+module.exports = { OSINT_MODULES, panelData, buildFormModal, buildQueryFromFields, handleInteraction };

@@ -462,6 +462,10 @@ async function handleInteraction(client, interaction) {
     if (interaction.isStringSelectMenu() && interaction.customId === 'help:category') {
       const value = interaction.values[0];
       const ctx = ctxForInteraction(client, interaction);
+      if (value === 'osint') {
+        await interaction.update(ui.renderResult(ctx, { name: 'osint', category: 'osint' }, osintPanel.panelData(ctx, null, null)));
+        return;
+      }
       await interaction.update(ui.helpCategory(ctx, value));
       return;
     }
