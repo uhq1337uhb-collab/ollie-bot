@@ -79,6 +79,7 @@ const state = {
   lockurl: null,
   kickall: null,
   activity: [],
+  interactionLog: [],
   connection: { main: 'starting', lastReadyAt: null, reconnectCount: 0, loginFailures: 0, keepalive: [] },
   usage: { executed: 0, errors: 0, byCommand: new Map() },
 };
@@ -497,6 +498,12 @@ async function handleInteraction(client, interaction) {
   } catch (err) {
     console.error('[INTERACTION]', err);
     try {
+      if (Array.isArray(state.interactionLog)) {
+        state.interactionLog.unshift({ at: new Date().toISOString(), id: String(interaction && interaction.customId ? interaction.customId : '?'), error: String(err && err.message ? err.message : err).slice(0, 300) });
+        if (state.interactionLog.length > 20) state.interactionLog.length = 20;
+      }
+    } catch (logErr) { /* journal best-effort */ }
+    try {
       if (typeof interaction.isRepliable === 'function' && interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
         await interaction.reply({ content: 'Une erreur est survenue.', ephemeral: true });
       }
@@ -731,6 +738,7 @@ function statusSnapshot() {
       },
     },
     activity: state.activity.slice(0, 12),
+    interactions: state.interactionLog.slice(0, 12),
     connection: {
       main: state.connection.main,
       lastReadyAt: state.connection.lastReadyAt,

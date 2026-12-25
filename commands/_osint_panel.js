@@ -151,8 +151,8 @@ function panelData(ctx, selectedKey, note) {
   }
   if (note) fields.push({ name: note.title || (emoji.info + '  Info'), value: String(note.text || '').slice(0, 1000), inline: false });
   const description = selected
-    ? '### ' + moduleEmoji(selectedKey) + '  ' + selected.label + '\n> ' + selected.description + '\n> Clique sur **Remplir le formulaire** pour renseigner prénom, nom, date de naissance, ville et autres critères.'
-    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous, puis clique sur **Remplir le formulaire** pour saisir prénom, nom, date de naissance, ville...';
+    ? '### ' + moduleEmoji(selectedKey) + '  ' + selected.label + '\n> ' + selected.description + '\n> Choisis ce module dans le menu pour ouvrir le formulaire (prénom, nom, date de naissance, ville, autres critères).'
+    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous : le formulaire s\'ouvre directement pour saisir prénom, nom, date de naissance, ville et autres critères.';
   const embed = {
     color: 0x0EA5E9,
     author: {
@@ -181,7 +181,7 @@ function panelData(ctx, selectedKey, note) {
   const actionKey = selected ? selectedKey : 'person';
   const actionBtn = new ButtonBuilder()
     .setCustomId('osint:run:' + actionKey)
-    .setLabel('Remplir le formulaire')
+    .setLabel('Formulaire ' + (getModule(actionKey) ? getModule(actionKey).label.toLowerCase() : 'personne'))
     .setEmoji(moduleEmoji(actionKey))
     .setStyle(ButtonStyle.Primary);
   const homeBtn = new ButtonBuilder()
@@ -277,11 +277,23 @@ async function safeUpdate(interaction, payload) {
 async function deferUpdate(interaction) {
   try {
     if (interaction.deferred) return true;
+    if (typeof interaction.isModalSubmit === 'function' && interaction.isModalSubmit()) return false;
     if (typeof interaction.deferUpdate === 'function') {
       await interaction.deferUpdate();
       return true;
     }
-  } catch (err) { /* pas de defer possible */ }
+  } catch (err) { /* pas de defer update possible */ }
+  return false;
+}
+
+async function deferReply(interaction) {
+  try {
+    if (interaction.deferred || interaction.replied) return true;
+    if (typeof interaction.deferReply === 'function') {
+      await interaction.deferReply();
+      return true;
+    }
+  } catch (err) { /* pas de defer reply possible */ }
   return false;
 }
 
@@ -311,7 +323,15 @@ async function handleInteraction(client, interaction, state) {
   let deferred = false;
   try {
     if (action === 'select' && typeof interaction.isStringSelectMenu === 'function' && interaction.isStringSelectMenu()) {
-      await interaction.update(panelPayload(interaction.values[0], null));
+      const selectedKey = Array.isArray(interaction.values) ? interaction.values[0] : null;
+      const mod = getModule(selectedKey);
+      if (!mod) {
+        await safeUpdate(interaction, panelPayload(null, { title: emoji.warning + '  Module inconnu', text: 'Choisis une recherche dans le menu.' }));
+        return true;
+      }
+      const modal = buildFormModal(selectedKey);
+      if (!modal) return true;
+      await interaction.showModal(modal);
       return true;
     }
     if (action === 'home') {
@@ -360,7 +380,7 @@ async function handleInteraction(client, interaction, state) {
         await safeUpdate(interaction, panelPayload(key, { title: emoji.warning + '  Formulaire vide', text: 'Renseigne au moins un critère (prénom, nom, date de naissance, ville ou autres).' }));
         return true;
       }
-      deferred = await deferUpdate(interaction);
+      deferred = await deferReply(interaction);
       const token = rememberSearch(key, values);
       const raw = await runSearch(key, values, ctx, { page: 1, token });
       await finishPayload(interaction, resultPayload(ctx, raw), deferred);
@@ -368,6 +388,13 @@ async function handleInteraction(client, interaction, state) {
     }
     return true;
   } catch (err) {
+    console.error('[OSINT] interaction ' + customId + ': ' + (err && err.stack ? err.stack : err));
+    try {
+      if (state && Array.isArray(state.interactionLog)) {
+        state.interactionLog.unshift({ at: new Date().toISOString(), id: customId, error: String(err && err.message ? err.message : err).slice(0, 300) });
+        if (state.interactionLog.length > 20) state.interactionLog.length = 20;
+      }
+    } catch (logErr) { /* journal best-effort */ }
     const payload = resultPayload(ctx, { embed: { color: 0xEF4444, title: emoji.error + '  Erreur OSINT', description: '> Recherche momentanément indisponible. Réessaie dans quelques instants.' } });
     await finishPayload(interaction, payload, deferred);
     return true;
