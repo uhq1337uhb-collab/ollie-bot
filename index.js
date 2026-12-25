@@ -14,6 +14,8 @@ const { KickallManager } = require('./lib/kickall');
 const { ensureApplicationEmojis } = require('./lib/emoji-sync');
 const { runWithClientEmojis } = require('./lib/emoji-context');
 const { sendGuildLog, handleMemberJoin } = require('./lib/server-config');
+const botConfig = require('./lib/bot-config');
+const whitelist = require('./lib/whitelist');
 
 function loadConfig() {
   const cfg = { token: '', prefix: '+', invite: '' };
@@ -178,15 +180,27 @@ function inviteCode() {
   return raw.replace(/\/+$/, '').split('/').pop();
 }
 
-function updatePresence(client) {
+function defaultActivity() {
+  const code = inviteCode();
+  return code
+    ? { name: 'discord.gg/' + code + '  •  ' + state.prefix + 'help', type: ActivityType.Playing }
+    : { name: state.prefix + 'help  •  ' + registry.total + ' commandes', type: ActivityType.Playing };
+}
+
+function botConfigFor(client, override) {
+  if (override) return botConfig.normalizeBotConfig(override);
+  if (client && client.__hostedEntry) return botConfig.normalizeBotConfig(client.__hostedEntry.botConfig);
+  if (store && store.data && store.data.bot) return botConfig.normalizeBotConfig(store.data.bot);
+  return botConfig.defaultBotConfig();
+}
+
+function updatePresence(client, override) {
   if (!client || !client.user) return;
   try {
-    const code = inviteCode();
-    const activity = code
-      ? { name: 'discord.gg/' + code + '  •  ' + state.prefix + 'help', type: ActivityType.Playing }
-      : { name: state.prefix + 'help  •  ' + registry.total + ' commandes', type: ActivityType.Playing };
-    client.user.setPresence({ status: 'online', activities: [activity] });
-    if (!client.__hostedFor) log('Presence: ' + activity.name);
+    const cfg = botConfigFor(client, override);
+    const resolved = botConfig.resolvePresence(cfg, { defaultActivity: defaultActivity() });
+    client.user.setPresence({ status: resolved.status, activities: resolved.activities });
+    if (!client.__hostedFor) log('Presence: ' + resolved.status + ' — ' + (resolved.activities[0] ? resolved.activities[0].name : 'aucune activite'));
   } catch (err) {
     console.error('[PRESENCE] ' + err.message);
   }
@@ -247,7 +261,8 @@ function gateCommand(ctx, command, isHosted) {
     if (isHosted || !isOwnerUser(ctx.author.id)) return ui.deniedPayload(ctx, 'owner');
   }
   if (command.category === 'buyer') {
-    const allowed = isOwnerUser(ctx.author.id) || state.buyers.has(String(ctx.author.id));
+    const hostedFor = ctx.client && ctx.client.__hostedFor ? String(ctx.client.__hostedFor) : null;
+    const allowed = isOwnerUser(ctx.author.id) || (!!hostedFor && hostedFor === String(ctx.author.id)) || state.buyers.has(String(ctx.author.id));
     if (!allowed) return ui.deniedPayload(ctx, 'buyer');
   }
   return null;
@@ -422,6 +437,10 @@ async function handleMessage(client, message, hostedEntry) {
 
 async function handleInteraction(client, interaction) {
   try {
+    if (interaction.customId && String(interaction.customId).startsWith('wl:')) {
+      await whitelist.handleInteraction(interaction, state);
+      return;
+    }
     if (interaction.customId && String(interaction.customId).startsWith('kickall:')) {
       if (state.kickall) await state.kickall.handleInteraction(client, interaction, state);
       else if (typeof interaction.reply === 'function' && !interaction.replied && !interaction.deferred) {
@@ -476,6 +495,7 @@ let hostedStarted = false;
 
 function attachClient(client, hostedEntry) {
   const isHosted = !!hostedEntry;
+  client.__applyPresence = (cfg) => updatePresence(client, cfg);
   if (!isHosted) {
     client.on('clientReady', async () => {
       state.connection.main = 'online';
@@ -508,6 +528,7 @@ function attachClient(client, hostedEntry) {
         await store.load();
         if (!process.env.PREFIX && store.prefix) state.prefix = store.prefix;
         updatePresence(client);
+        botConfig.applyConfiguredNicknames(client, store, log).catch(() => {});
         log('Préfixe actif (persistant): ' + state.prefix);
         antiraid.resumeAll(client).catch(err => console.error('[ANTIRAID] reprise: ' + (err && err.message ? err.message : err)));
         vanityLock.resumeAll(client).catch(err => console.error('[LOCKURL] reprise: ' + (err && err.message ? err.message : err)));
@@ -529,8 +550,24 @@ function attachClient(client, hostedEntry) {
     client.on('shardError', (err) => console.error('[SHARD] ' + (err && err.message ? err.message : err)));
     client.on('invalidated', () => { state.connection.main = 'error'; console.error('[CLIENT] session invalidée (token révoqué ?).'); });
   } else {
-    client.on('clientReady', () => { updatePresence(client); });
+    client.on('clientReady', () => {
+      updatePresence(client);
+      const entry = client.__hostedEntry || hostedEntry;
+      const nick = entry && entry.botConfig ? entry.botConfig.nickname : null;
+      if (nick) botConfig.applyNicknameToGuilds(client, nick, log).catch(() => {});
+    });
   }
+  client.on('guildCreate', (guild) => {
+    try {
+      if (isHosted) {
+        const entry = hostedEntry || client.__hostedEntry;
+        const nick = entry && entry.botConfig ? entry.botConfig.nickname : null;
+        if (nick) botConfig.applyNicknameToGuild(guild, nick).catch(() => {});
+      } else if (store) {
+        botConfig.applyGuildNickname(guild, store).catch(() => {});
+      }
+    } catch (err) { /* surnom best-effort */ }
+  });
   client.on('error', (err) => console.error('[CLIENT' + (isHosted ? ':' + hostedEntry.userId : '') + '] ' + (err && err.message ? err.message : err)));
   client.on('warn', (msg) => console.warn('[WARN] ' + msg));
   client.on('messageCreate', (message) => {
@@ -655,8 +692,9 @@ function statusSnapshot() {
       online: hostedStats.online,
       error: hostedStats.error,
       expired: hostedStats.expired || 0,
-      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt, expiresAt: b.expiresAt || null, expired: !!b.expired, emojiSync: b.emojiSync || null })),
+      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt, expiresAt: b.expiresAt || null, expired: !!b.expired, emojiSync: b.emojiSync || null, botConfig: b.botConfig || null })),
     },
+    profile: store && typeof store.botConfig === 'function' ? store.botConfig() : null,
     security: {
       antiraid: {
         enabledGuilds: sec.antiraidGuilds,

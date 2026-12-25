@@ -2,6 +2,7 @@ const { emoji } = require('./_emojis');
 const ui = require('./_ui');
 const { resolveChannel, resolveMember, parseTime, formatDuration } = require('./_util');
 const permissions = require('../lib/permissions');
+const wl = require('../lib/whitelist');
 
 function getStore(ctx) { return ctx.state && ctx.state.store; }
 function getHost(ctx) { return ctx.state && ctx.state.antiraid; }
@@ -38,7 +39,7 @@ function statusEmbed(ctx, cfg) {
     { name: emoji.moderation + '  Action', value: actionLabel(cfg.action), inline: true },
     { name: emoji.rocket + '  Durée du lock', value: formatDuration((cfg.lockSeconds || 600) * 1000), inline: true },
     { name: emoji.folder + '  Salon de logs', value: cfg.logChannelId ? '<#' + cfg.logChannelId + '>' : 'Salon système', inline: true },
-    { name: emoji.rules + '  Whitelist', value: cfg.whitelist.length + ' membre(s)', inline: true },
+    { name: emoji.rules + '  Whitelist', value: cfg.whitelist.length + ' membre(s) • ' + ((cfg.whitelistRoles && cfg.whitelistRoles.length) || 0) + ' rôle(s)', inline: true },
     { name: emoji.warning + '  Raid en cours', value: active ? 'Oui — fin <t:' + until + ':R>' : 'Non', inline: true },
     { name: emoji.server + '  Salons verrouillés', value: String(cfg.lockedChannels.length), inline: true },
   ];
@@ -203,7 +204,7 @@ module.exports = (api) => {
           color: 0x0EA5E9,
           title: emoji.rules + '  Whitelist anti-raid — ' + cfg.whitelist.length,
           description: list.length ? list.join('\n') : '> Aucun membre en whitelist.\n> Ajoute-en avec **' + ctx.prefix + 'antiraid-whitelist add <membre>**.',
-          footer: 'Les membres whitelistés ne sont jamais expulsés ni bloqués par l\'anti-raid.',
+          footer: 'Les membres et rôles whitelistés ne sont jamais expulsés, bannis ou bloqués par l\'anti-raid ni par +kickall. Gère les rôles avec +wl.',
         },
       };
     }
@@ -243,4 +244,23 @@ module.exports = (api) => {
     await store.save();
     return okEmbed(emoji.folder + '  Salon de logs défini', 'Les alertes anti-raid arrivent maintenant dans <#' + channel.id + '>.');
   }, { usage: '<#salon|off>', admin: true });
+
+  A('wl', 'Ouvre le sélecteur de whitelist (rôles et membres protégés)', async ctx => {
+    const blocked = guard(ctx);
+    if (blocked) return blocked;
+    const store = getStore(ctx);
+    const cfg = wl.ensureCfg(store.guild(ctx.guild.id).antiraid);
+    const sub = String(ctx.args[0] || '').toLowerCase();
+    if (sub === 'clear' || sub === 'reset' || sub === 'vider') {
+      const removed = wl.clearWhitelist(cfg);
+      await store.save();
+      const panel = wl.buildPanel(ctx, ctx.guild, cfg);
+      panel.embed.color = 0x22C55E;
+      panel.embed.title = emoji.check + '  Whitelist vidée';
+      panel.embed.description = '> **' + removed + '** entrée(s) retirée(s). Plus aucun rôle ni membre n\'est protégé automatiquement.\n> Utilise les menus ci-dessous pour ajouter de nouvelles protections.';
+      return panel;
+    }
+    if (wl.cleanCfg(ctx.guild, cfg)) await store.save();
+    return wl.buildPanel(ctx, ctx.guild, cfg);
+  }, { aliases: ['whitelist'], usage: '[clear]' });
 };

@@ -12,7 +12,7 @@ const CATEGORY_META = {
   antiraid: { label: 'Anti-raid', short: 'Anti-raid', color: 0xF43F5E, emoji: emoji.moderation, examples: ['antiraid', 'antiraid-on', 'antiraid-lock'] },
   perms: { label: 'Permissions', short: 'Perms', color: 0x0EA5E9, emoji: emoji.rules, examples: ['perms', 'perms-set', 'perms-role'] },
   owner: { label: 'Propriétaire', short: 'Owner', color: 0xF43F5E, emoji: emoji.rules, examples: ['addbuyer', 'buyers', 'owner-stats'], access: 'owner' },
-  buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.random, examples: ['mybot', 'mybot-restart', 'mybot-invite'], access: 'buyer' },
+  buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.random, examples: ['mybot', 'mybot-restart', 'configbot'], access: 'buyer' },
 };
 
 const CATEGORY_EMOJI_KEYS = {
@@ -95,6 +95,7 @@ function isOwner(ctx) {
 
 function isBuyer(ctx) {
   if (!ctx || !ctx.author || !ctx.state) return false;
+  if (isHostedClient(ctx) && ctx.client.__hostedFor && String(ctx.client.__hostedFor) === String(ctx.author.id)) return true;
   const buyers = ctx.state.buyers;
   if (!buyers || typeof buyers.has !== 'function') return false;
   return buyers.has(String(ctx.author.id));
@@ -104,7 +105,10 @@ function canSeeCategory(ctx, key) {
   const meta = CATEGORY_META[key];
   if (!meta || !meta.access) return true;
   if (meta.access === 'owner') return isOwner(ctx);
-  if (meta.access === 'buyer') return isOwner(ctx) || isBuyer(ctx);
+  if (meta.access === 'buyer') {
+    if (isOwner(ctx) || isBuyer(ctx)) return true;
+    return !!(ctx && ctx.author && ctx.state && ownerIdsFromState(ctx.state).has(String(ctx.author.id)));
+  }
   return true;
 }
 
