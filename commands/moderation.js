@@ -46,7 +46,7 @@ module.exports = (api) => {
     return target.user.username + ' a ete expulse. Raison: ' + reason;
   });
 
-  M('kickall', 'Expulse tous les membres sauf ceux que tu choisis', async ctx => {
+  M('kickall', 'Expulse tout le serveur sauf la whitelist', async ctx => {
     if (!ctx.guild) return 'Commande serveur uniquement.';
     if (!hasPerm(ctx, 'Administrator')) return 'Permission Administrateur requise.';
     const manager = ctx.state && ctx.state.kickall;

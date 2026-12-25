@@ -7,7 +7,7 @@ Bot Discord en JavaScript (Node.js + discord.js v14) avec **523 commandes** uniq
 - **523 commandes** réparties en 11 catégories (7 publiques, 2 à permissions et 2 privées), toutes accessibles via le préfixe `+`.
 - **Anti-raid complet** : filtre d'âge des comptes, détection de vague de joins, actions `kick` / `lock` / `both`, verrouillage automatique des salons, whitelist et alertes.
 - **Verrou de vanity URL (`+lockurl`)** : verrouille un code `discord.gg/...` par serveur, surveille le niveau de boosts et l'URL 24h/24, alerte le propriétaire en MP (ou dans le salon de logs) dès que l'URL est libérée, modifiée ou prise par un autre serveur. Seul le propriétaire du serveur peut verrouiller ou libérer le code.
-- **Kickall sélectif (`+kickall`)** : panneau interactif paginé pour choisir les membres à ne pas expulser (sélection conservée entre les pages, protections automatiques : auteur, propriétaire, rôles supérieurs, bots), confirmation explicite puis expulsion des autres avec suivi en direct et journal des échecs.
+- **Kickall intégral (`+kickall`)** : expulse **tout le serveur sauf la whitelist** (`+wl`, membres et rôles), avec confirmation explicite, protections automatiques (auteur, propriétaire, bot, rôles ≥ bot), suivi en direct et journal des échecs.
 - **Configuration serveur (`+config`)** : journal d'événements, message et salon de bienvenue, auto-rôle, préfixe global et réinitialisation, réservés aux administrateurs et persistés dans `lib/store.js`.
 - **Permissions granulaires** : niveaux `everyone < mod < admin < owner`, réglages par catégorie, commande, rôle ou membre.
 - **Embeds Supermacy** : couleur par catégorie, auteur, footer, timestamp ; embed d'erreur et d'usage stylés.
