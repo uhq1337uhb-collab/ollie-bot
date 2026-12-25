@@ -629,7 +629,8 @@ function attachClient(client, hostedEntry) {
     lockname.handleMemberUpdate(newMember, store).catch(() => {});
   });
   client.on('guildMemberAdd', (member) => {
-    antiraid.handleMemberAdd(member)
+    waitForClientEmojis(client)
+      .then(() => runWithClientEmojis(client, () => antiraid.handleMemberAdd(member)))
       .then(() => runWithClientEmojis(client, () => handleMemberJoin(member, store, (...args) => log(...args))))
       .catch((err) => console.error('[ANTIRAID] ' + (err && err.message ? err.message : err)));
   });
