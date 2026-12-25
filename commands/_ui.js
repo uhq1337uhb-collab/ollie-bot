@@ -339,6 +339,7 @@ function helpComponents(ctx, selected) {
   const options = [];
   for (const key of Object.keys(CATEGORY_META)) {
     if (!reg.categories.has(key)) continue;
+    if (!canSeeCategory(ctx, key)) continue;
     const meta = CATEGORY_META[key];
     const count = reg.categories.get(key);
     const examples = meta.examples.map(function (e) { return ctx.prefix + e; }).join(' · ');
@@ -415,6 +416,7 @@ function helpHome(ctx) {
   const fields = [];
   for (const key of Object.keys(CATEGORY_META)) {
     if (!reg.categories.has(key)) continue;
+    if (!canSeeCategory(ctx, key)) continue;
     const meta = CATEGORY_META[key];
     const count = reg.categories.get(key);
     const ex = meta.examples.slice(0, 2).map(function (e) { return '\`' + ctx.prefix + e + '\`'; }).join(' ');
@@ -471,6 +473,11 @@ function helpCategory(ctx, key) {
 
 function helpCommand(ctx, cmd) {
   const meta = metaFor(cmd.category);
+  if (!canSeeCategory(ctx, cmd.category)) {
+    const denied = deniedPayload(ctx, meta.access);
+    denied.components = helpComponents(ctx, null);
+    return denied;
+  }
   const usage = ctx.prefix + cmd.name + (cmd.usage ? ' ' + cmd.usage : '');
   let accessLabel = ACCESS_DEFAULTS[cmd.category] || 'Tout le monde (modifiable avec ' + ctx.prefix + 'perms)';
   if (meta.access === 'owner') accessLabel = 'Réservée au propriétaire du bot';
