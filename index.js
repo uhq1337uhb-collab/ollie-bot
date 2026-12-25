@@ -740,7 +740,7 @@ function statusSnapshot() {
       online: hostedStats.online,
       error: hostedStats.error,
       expired: hostedStats.expired || 0,
-      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, status: b.status, addedAt: b.addedAt, expiresAt: b.expiresAt || null, expired: !!b.expired, emojiSync: b.emojiSync || null, botConfig: b.botConfig || null })),
+      bots: hostedStats.bots.map((b) => ({ userId: b.userId, botId: b.botId, botName: b.botName, botTag: b.botTag, avatar: b.avatar, prefix: b.prefix || null, status: b.status, addedAt: b.addedAt, expiresAt: b.expiresAt || null, expired: !!b.expired, emojiSync: b.emojiSync || null, botConfig: b.botConfig || null })),
     },
     profile: store && typeof store.botConfig === 'function' ? store.botConfig() : null,
     security: {
