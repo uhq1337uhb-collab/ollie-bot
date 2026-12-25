@@ -10,6 +10,7 @@ const {
 } = require('discord.js');
 const { emoji } = require('./_emojis');
 const ui = require('./_ui');
+const osintActions = require('../lib/osint-actions');
 
 const TICK = String.fromCharCode(96);
 
@@ -17,34 +18,25 @@ const OSINT_MODULES = {
   person: {
     label: 'Recherche personne',
     emojiKey: 'search',
-    command: 'osint-person',
-    source: 'multisearch.st',
     description: 'Recherche par prénom, nom, date de naissance, ville, téléphone, email, adresse, NIR, IBAN...',
     fieldsLine: 'Prénom  •  Nom  •  Date de naissance / année  •  Ville  •  Autres critères',
-    example: 'nom=DUPONT prenom=JEAN date_naissance=1985-05-12 ville=Paris',
-    dateKey: 'date_naissance',
+    criteria: 'Prénom, nom, date de naissance, ville, ville de naissance, code postal, adresse, téléphone, email, pseudo, NIR, IBAN, BIC, VIN, genre',
     extrasHint: 'telephone=0612345678 email=jean@example.com cp=75001 nir=... iban=...',
   },
   social: {
     label: 'Profils sociaux',
     emojiKey: 'members',
-    command: 'osint-social',
-    source: 'multisearch.st',
-    description: 'Profils publics et réseaux sociaux (Copains d\'avant, etc.).',
+    description: 'Profils publics et réseaux sociaux.',
     fieldsLine: 'Prénom  •  Nom  •  Année / date de naissance  •  Ville  •  Autres critères',
-    example: 'prenom=JEAN nom=DUPONT ville=Paris',
-    dateKey: 'date',
+    criteria: 'Prénom, nom, année ou date de naissance, ville, profession, nom de naissance',
     extrasHint: 'profession=... nomnaissance=...',
   },
   family: {
     label: 'Entourage familial',
     emojiKey: 'home',
-    command: 'osint-family',
-    source: 'multisearch.st',
     description: 'Famille, foyer et entourage d\'une personne.',
     fieldsLine: 'Prénom  •  Nom  •  Date de naissance  •  Ville  •  Autres critères',
-    example: 'prenom=JEAN nom=DUPONT ville=Paris',
-    dateKey: 'date',
+    criteria: 'Prénom, nom, date de naissance, ville, ville de naissance, code postal, profondeur, maximum de membres',
     extrasHint: 'ville_naissance=... cp=... profondeur=2 max=60',
   },
 };
@@ -60,16 +52,6 @@ function getModule(key) {
 
 function encodeValue(value) {
   return encodeURIComponent(String(value == null ? '' : value).trim());
-}
-
-function buildFormValues(key) {
-  return {
-    prenom: '',
-    nom: '',
-    naissance: '',
-    ville: '',
-    extras: '',
-  };
 }
 
 function buildQueryFromFields(key, values) {
@@ -88,7 +70,7 @@ function buildQueryFromFields(key, values) {
       const dateKey = /^\d{4}$/.test(naissance) ? 'annee' : 'date';
       tokens.push(dateKey + '=' + encodeValue(naissance));
     } else {
-      tokens.push(mod.dateKey + '=' + encodeValue(naissance));
+      tokens.push('date_naissance=' + encodeValue(naissance));
     }
   }
   if (ville) tokens.push('ville=' + encodeValue(ville));
@@ -128,21 +110,19 @@ function panelData(ctx, selectedKey, note) {
   const fields = [];
   if (selected) {
     fields.push(
-      { name: moduleEmoji(selectedKey) + '  Commande', value: TICK + ctx.prefix + selected.command + TICK, inline: true },
-      { name: emoji.server + '  Source', value: selected.source, inline: true },
       { name: emoji.folder + '  Champs du formulaire', value: selected.fieldsLine, inline: false },
-      { name: emoji.clipboard + '  Exemple de critères', value: TICK + ctx.prefix + selected.command + ' ' + selected.example + TICK, inline: false }
+      { name: emoji.clipboard + '  Critères disponibles', value: selected.criteria, inline: false }
     );
   } else {
     for (const key of Object.keys(OSINT_MODULES)) {
       const mod = OSINT_MODULES[key];
-      fields.push({ name: moduleEmoji(key) + '  ' + mod.label, value: TICK + ctx.prefix + mod.command + TICK + '\n' + mod.description, inline: true });
+      fields.push({ name: moduleEmoji(key) + '  ' + mod.label, value: mod.description + '\n' + mod.fieldsLine, inline: true });
     }
   }
   if (note) fields.push({ name: note.title || (emoji.info + '  Info'), value: String(note.text || '').slice(0, 1000), inline: false });
   const description = selected
     ? '### ' + moduleEmoji(selectedKey) + '  ' + selected.label + '\n> ' + selected.description + '\n> Clique sur **Remplir le formulaire** pour renseigner prénom, nom, date de naissance, ville et autres critères.'
-    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous, puis clique sur **Remplir le formulaire** pour saisir prénom, nom, date de naissance, ville...\n> Source : **multisearch.st**.';
+    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous, puis clique sur **Remplir le formulaire** pour saisir prénom, nom, date de naissance, ville...';
   const embed = {
     color: 0x0EA5E9,
     author: {
@@ -203,19 +183,11 @@ function resultPayload(ctx, raw) {
   return { embeds: payload.embeds || [], components };
 }
 
-async function runCommand(registry, commandName, argString, baseCtx) {
-  const command = registry.commands.get(commandName) || registry.commands.get(registry.aliases.get(commandName));
-  if (!command) {
-    return { embed: { color: 0xEF4444, title: emoji.error + '  Commande indisponible', description: '> La commande ' + TICK + '+' + commandName + TICK + ' est introuvable.' } };
-  }
-  const clean = argString ? String(argString).trim() : '';
-  const ctx = Object.assign({}, baseCtx, {
-    command,
-    args: clean ? clean.split(/\s+/) : [],
-    argString: clean,
-  });
-  const raw = await command.execute(ctx);
-  return raw || { embed: { color: 0xF59E0B, title: emoji.info + '  Aucun résultat', description: '> La recherche n\'a rien retourné.' } };
+async function runSearch(key, values, ctx) {
+  if (key === 'person') return osintActions.searchPerson(values, ctx);
+  if (key === 'social') return osintActions.searchSocial(values, ctx);
+  if (key === 'family') return osintActions.searchFamily(values, ctx);
+  return { embed: { color: 0xEF4444, title: emoji.error + '  Module inconnu', description: '> Choisis une recherche dans le menu.' } };
 }
 
 async function safeUpdate(interaction, payload) {
@@ -236,18 +208,14 @@ async function handleInteraction(client, interaction, state) {
   const parts = customId.split(':');
   const action = parts[1];
   const key = parts[2];
-  const registry = require('./index');
   const prefix = (state && state.prefix) || '+';
   const ctx = {
     client,
     state,
-    commands: registry,
     prefix,
     author: interaction.user,
     guild: interaction.guild || null,
     channel: interaction.channel || null,
-    args: [],
-    argString: '',
   };
   const panelPayload = (selectedKey, note) => ui.renderResult(ctx, { name: 'osint', category: 'osint' }, panelData(ctx, selectedKey, note));
   try {
@@ -273,27 +241,28 @@ async function handleInteraction(client, interaction, state) {
     if (action === 'modal' && typeof interaction.isModalSubmit === 'function' && interaction.isModalSubmit()) {
       const mod = getModule(key);
       if (!mod) return true;
-      const values = buildFormValues(key);
       const getter = interaction.fields && typeof interaction.fields.getTextInputValue === 'function'
         ? (id) => { try { return interaction.fields.getTextInputValue(id) || ''; } catch (e) { return ''; } }
         : () => '';
-      values.prenom = getter('prenom');
-      values.nom = getter('nom');
-      values.naissance = getter('naissance');
-      values.ville = getter('ville');
-      values.extras = getter('extras');
+      const values = {
+        prenom: getter('prenom'),
+        nom: getter('nom'),
+        naissance: getter('naissance'),
+        ville: getter('ville'),
+        extras: getter('extras'),
+      };
       const query = buildQueryFromFields(key, values);
       if (!query) {
         await safeUpdate(interaction, panelPayload(key, { title: emoji.warning + '  Formulaire vide', text: 'Renseigne au moins un critère (prénom, nom, date de naissance, ville ou autres).' }));
         return true;
       }
-      const raw = await runCommand(registry, mod.command, query, ctx);
+      const raw = await runSearch(key, values, ctx);
       await safeUpdate(interaction, resultPayload(ctx, raw));
       return true;
     }
     return true;
   } catch (err) {
-    const payload = resultPayload(ctx, { embed: { color: 0xEF4444, title: emoji.error + '  Erreur OSINT', description: '> ' + String(err && err.message ? err.message : err) } });
+    const payload = resultPayload(ctx, { embed: { color: 0xEF4444, title: emoji.error + '  Erreur OSINT', description: '> Recherche momentanément indisponible. Réessaie dans quelques instants.' } });
     await safeUpdate(interaction, payload);
     return true;
   }

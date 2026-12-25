@@ -6,7 +6,7 @@ const CATEGORY_META = {
   math: { label: 'Maths & Conversions', short: 'Maths', color: 0x06B6D4, emoji: emoji.math, examples: ['add', 'factorial', 'roman-encode'] },
   fun: { label: 'Fun & Jeux', short: 'Fun', color: 0xEC4899, emoji: emoji.fun, examples: ['8ball', 'roll', 'ship'] },
   utility: { label: 'Utilitaires', short: 'Utilitaires', color: 0x22C55E, emoji: emoji.utility, examples: ['help', 'userinfo', 'serverinfo'] },
-  osint: { label: 'OSINT', short: 'OSINT', color: 0x0EA5E9, emoji: emoji.search, examples: ['osint', 'osint-person', 'osint-family'] },
+  osint: { label: 'OSINT', short: 'OSINT', color: 0x0EA5E9, emoji: emoji.search, examples: ['osint'] },
   moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: emoji.moderation, examples: ['kick', 'ban', 'clear'] },
   roles: { label: 'Rôles & Salons', short: 'Rôles', color: 0xF59E0B, emoji: emoji.roles, examples: ['role-create', 'channel-create', 'overwrite-deny'] },
   economy: { label: 'Économie', short: 'Économie', color: 0xFBBF24, emoji: emoji.economy, examples: ['daily', 'work', 'balance'] },
@@ -347,7 +347,7 @@ function helpComponents(ctx, selected) {
     const examples = meta.examples.map(function (e) { return ctx.prefix + e; }).join(' · ');
     const accessNote = meta.access === 'owner' ? 'réservé au propriétaire' : (meta.access === 'buyer' ? 'réservé aux acheteurs' : 'liste complète en colonnes');
     let opt = new StringSelectMenuOptionBuilder()
-      .setLabel(meta.label + '  •  ' + count + ' commandes')
+      .setLabel(meta.label + '  •  ' + count + (count > 1 ? ' commandes' : ' commande'))
       .setValue(key)
       .setDescription((examples + '  •  ' + accessNote).slice(0, 100))
       .setEmoji(meta.emoji);
@@ -423,7 +423,7 @@ function helpHome(ctx) {
     const count = reg.categories.get(key);
     const ex = meta.examples.slice(0, 2).map(function (e) { return '\`' + ctx.prefix + e + '\`'; }).join(' ');
     const note = meta.access === 'owner' ? '\nRéservé au propriétaire' : (meta.access === 'buyer' ? '\nRéservé aux acheteurs' : '');
-    fields.push({ name: meta.emoji + '  ' + meta.label, value: '**' + count + '** commandes\n' + ex + note, inline: true });
+    fields.push({ name: meta.emoji + '  ' + meta.label, value: '**' + count + '** ' + (count > 1 ? 'commandes' : 'commande') + '\n' + ex + note, inline: true });
   }
   fields.push({
     name: emoji.info + '  Démarrage rapide',
