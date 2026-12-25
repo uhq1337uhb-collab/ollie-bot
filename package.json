@@ -2,13 +2,14 @@
   "name": "ezz-discord-bot-500",
   "version": "1.0.0",
   "private": true,
-  "description": "Bot Discord prefix + avec 523 commandes",
+  "description": "Bot Discord prefix + avec 532 commandes",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "commands": "node commands/index.js"
   },
   "dependencies": {
-    "discord.js": "^14.16.3"
+    "discord.js": "^14.16.3",
+    "ws": "^8.18.0"
   }
 }

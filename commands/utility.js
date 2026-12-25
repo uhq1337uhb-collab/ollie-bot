@@ -681,7 +681,7 @@ module.exports = (api) => {
     }
 
     return missCfg('config <show|logs|welcome|welcome-message|autorole|prefix|reset>');
-  }, { aliases: ['botconfig', 'settings'], admin: true, usage: '[logs|welcome|welcome-message|autorole|prefix|reset]' });
+  }, { aliases: ['settings'], admin: true, usage: '[logs|welcome|welcome-message|autorole|prefix|reset]' });
 
   U('botstats', 'Statistiques completes du bot', ctx => {
     const m = process.memoryUsage();
@@ -700,4 +700,42 @@ module.exports = (api) => {
       },
     };
   });
+
+  U('renew', 'Recrée le salon courant ou ciblé (clone + suppression)', async ctx => {
+    if (!ctx.guild) return needGuild(ctx);
+    if (!ctx.member || !ctx.member.permissions || !ctx.member.permissions.has('ManageChannels')) {
+      return 'Permission Gérer les salons requise.';
+    }
+    const channel = resolveChannel(ctx, ctx.args[0]);
+    if (!channel || typeof channel.clone !== 'function') return 'Salon introuvable ou non renouvelable.';
+    const position = typeof channel.position === 'number' ? channel.position : null;
+    let clone;
+    try {
+      clone = await channel.clone({ reason: 'Renew par ' + (ctx.author.tag || ctx.author.username || 'modérateur') });
+    } catch (err) {
+      return 'Impossible de recréer le salon : ' + (err && err.message ? err.message : err);
+    }
+    if (position !== null) {
+      try { await clone.setPosition(position, { relative: false }); } catch (err) { /* position best-effort */ }
+    }
+    try {
+      await channel.delete('Renew par ' + (ctx.author.tag || ctx.author.username || 'modérateur'));
+    } catch (err) {
+      try { await clone.delete('Rollback renew'); } catch (e) { /* ignore */ }
+      return 'Impossible de supprimer l\'ancien salon : ' + (err && err.message ? err.message : err);
+    }
+    try {
+      await clone.send({
+        embeds: [{
+          color: 0x22C55E,
+          title: emoji.renew + '  Salon renouvelé',
+          description: '> Ce salon a été recréé proprement avec les mêmes permissions, en conservant son nom et sa position.\n> Par **' + (ctx.author.username || 'modérateur') + '**.',
+          timestamp: new Date().toISOString(),
+        }],
+        allowedMentions: { parse: [] },
+      });
+    } catch (err) { /* envoi best-effort */ }
+    if (ctx.channel && channel.id !== ctx.channel.id) return 'Salon renouvelé : <#' + clone.id + '>';
+    return null;
+  }, { usage: '[#salon]', aliases: ['recreate-channel'] });
 };

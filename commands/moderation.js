@@ -1,4 +1,6 @@
 const { COLORS, parseTime, formatDuration, resolveMember, resolveChannel } = require('./_util');
+const lockname = require('../lib/lockname');
+const { emoji } = require('./_emojis');
 
 const warnings = new Map();
 
@@ -46,9 +48,9 @@ module.exports = (api) => {
     return target.user.username + ' a ete expulse. Raison: ' + reason;
   });
 
-  M('kickall', 'Expulse tout le serveur sauf la whitelist', async ctx => {
+  M('kickall', 'Expulse tout le serveur sauf la whitelist (propriétaire du serveur uniquement)', async ctx => {
     if (!ctx.guild) return 'Commande serveur uniquement.';
-    if (!hasPerm(ctx, 'Administrator')) return 'Permission Administrateur requise.';
+    if (ctx.guild.ownerId !== ctx.author.id) return 'Seul le propriétaire du serveur peut lancer un kickall.';
     const manager = ctx.state && ctx.state.kickall;
     if (!manager) return 'Service kickall indisponible.';
     return manager.createPanel(ctx);
@@ -402,6 +404,78 @@ module.exports = (api) => {
     await ctx.guild.setVerificationLevel(level);
     return 'Niveau de verification regle sur ' + level + '.';
   });
+
+  M('derank', 'Retire tous les rôles d\'un membre', async ctx => {
+    if (!ctx.guild) return 'Commande serveur uniquement.';
+    if (!hasPerm(ctx, 'ManageRoles')) return 'Permission Gérer les rôles requise.';
+    const member = await resolveMember(ctx.message, ctx.args[0]);
+    if (!member) return miss('derank <membre>');
+    const err = targetError(ctx, member);
+    if (err) return err;
+    if (member.id === ctx.guild.ownerId) return 'Impossible de derank le propriétaire du serveur.';
+    const me = ctx.guild.members.me;
+    if (me && member.roles.highest.position >= me.roles.highest.position) return 'Mon rôle est trop bas pour retirer les rôles de ce membre.';
+    const targets = member.roles.cache.filter(r => r.id !== ctx.guild.id && !r.managed);
+    if (!targets.size) return { embed: { color: 0xF59E0B, title: emoji.info + '  Aucun rôle à retirer', description: '> **' + member.user.username + '** n\'a aucun rôle retirable.' } };
+    const removed = [];
+    const failed = [];
+    for (const role of targets.values()) {
+      try {
+        await member.roles.remove(role, 'Derank par ' + (ctx.author.tag || ctx.author.username));
+        removed.push(role.name);
+      } catch (e) {
+        failed.push(role.name + ' (' + String(e && e.message || e).slice(0, 60) + ')');
+      }
+    }
+    return {
+      embed: {
+        color: failed.length ? 0xF59E0B : 0xEF4444,
+        title: emoji.derank + '  Derank — ' + member.user.username,
+        description: '> **' + removed.length + '** rôle(s) retiré(s)' + (failed.length ? '  •  **' + failed.length + '** échec(s)' : '') + '.',
+        fields: [
+          { name: emoji.check + '  Retirés', value: removed.length ? removed.join(', ').slice(0, 1024) : 'Aucun', inline: false },
+          ...(failed.length ? [{ name: emoji.warning + '  Échecs', value: failed.join(', ').slice(0, 1024), inline: false }] : []),
+        ],
+        footer: { text: 'Par ' + (ctx.author.username || 'inconnu') },
+      },
+    };
+  }, { usage: '<membre>' });
+
+  M('lockname', 'Verrouille le pseudo d\'un membre', async ctx => {
+    if (!ctx.guild) return 'Commande serveur uniquement.';
+    if (!hasPerm(ctx, 'ManageNicknames')) return 'Permission Gérer les pseudos requise.';
+    const member = await resolveMember(ctx.message, ctx.args[0]);
+    if (!member) return miss('lockname <membre> [pseudo]');
+    const err = targetError(ctx, member);
+    if (err) return err;
+    if (member.id === ctx.guild.ownerId) return 'Impossible de verrouiller le pseudo du propriétaire du serveur.';
+    const requested = ctx.args.slice(1).join(' ').trim();
+    const res = await lockname.lockName(ctx, member, requested || undefined);
+    if (!res.ok) return emoji.error + '  ' + res.error;
+    return {
+      embed: {
+        color: 0x22C55E,
+        title: emoji.lock + '  Pseudo verrouillé',
+        description: '> Le pseudo de **' + member.user.username + '** est bloqué sur **' + res.value + '**.\n> Toute tentative de changement sera annulée automatiquement.',
+      },
+    };
+  }, { usage: '<membre> [pseudo]' });
+
+  M('unlockname', 'Débloque le pseudo d\'un membre', async ctx => {
+    if (!ctx.guild) return 'Commande serveur uniquement.';
+    if (!hasPerm(ctx, 'ManageNicknames')) return 'Permission Gérer les pseudos requise.';
+    const member = await resolveMember(ctx.message, ctx.args[0]);
+    if (!member) return miss('unlockname <membre>');
+    const res = await lockname.unlockName(ctx, member);
+    if (!res.ok) return emoji.error + '  ' + res.error;
+    return {
+      embed: {
+        color: res.had ? 0x22C55E : 0xF59E0B,
+        title: emoji.unlock + '  Pseudo débloqué',
+        description: res.had ? '> **' + member.user.username + '** peut maintenant changer de pseudo librement.' : '> Aucun verrou de pseudo actif pour **' + member.user.username + '**.',
+      },
+    };
+  }, { usage: '<membre>' });
 
   M('audit-log', 'Affiche les dernieres entrees du journal d audit', async ctx => {
     if (!hasPerm(ctx, 'ViewAuditLog')) return 'Permission Voir les logs d audit requise.';

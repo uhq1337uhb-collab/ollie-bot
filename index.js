@@ -4,6 +4,9 @@ const http = require('http');
 const { Client, GatewayIntentBits, Partials, ActivityType } = require('discord.js');
 const registry = require('./commands');
 const ui = require('./commands/_ui');
+const botconfigPanel = require('./lib/botconfig-panel');
+const osintPanel = require('./commands/_osint_panel');
+const lockname = require('./lib/lockname');
 const { emoji } = require('./commands/_emojis');
 const permissions = require('./lib/permissions');
 const { HostedBots } = require('./lib/hosted');
@@ -183,8 +186,8 @@ function inviteCode() {
 function defaultActivity() {
   const code = inviteCode();
   return code
-    ? { name: 'discord.gg/' + code + '  •  ' + state.prefix + 'help', type: ActivityType.Playing }
-    : { name: state.prefix + 'help  •  ' + registry.total + ' commandes', type: ActivityType.Playing };
+    ? { name: 'discord.gg/' + code, type: ActivityType.Playing }
+    : { name: registry.total + ' commandes', type: ActivityType.Playing };
 }
 
 function botConfigFor(client, override) {
@@ -258,7 +261,7 @@ function ctxForInteraction(client, interaction) {
 function gateCommand(ctx, command, isHosted) {
   if (!command) return null;
   if (command.category === 'owner') {
-    if (isHosted || !isOwnerUser(ctx.author.id)) return ui.deniedPayload(ctx, 'owner');
+    if (!isOwnerUser(ctx.author.id)) return ui.deniedPayload(ctx, 'owner');
   }
   if (command.category === 'buyer') {
     const hostedFor = ctx.client && ctx.client.__hostedFor ? String(ctx.client.__hostedFor) : null;
@@ -437,6 +440,14 @@ async function handleMessage(client, message, hostedEntry) {
 
 async function handleInteraction(client, interaction) {
   try {
+    if (interaction.customId && String(interaction.customId).startsWith('botconfig:')) {
+      await botconfigPanel.handleInteraction(client, interaction, state);
+      return;
+    }
+    if (interaction.customId && String(interaction.customId).startsWith('osint:')) {
+      await osintPanel.handleInteraction(client, interaction, state);
+      return;
+    }
     if (interaction.customId && String(interaction.customId).startsWith('wl:')) {
       await whitelist.handleInteraction(interaction, state);
       return;
@@ -579,6 +590,9 @@ function attachClient(client, hostedEntry) {
     waitForClientEmojis(client)
       .then(() => runWithClientEmojis(client, () => handleInteraction(client, interaction)))
       .catch((err) => console.error('[INTERACTION] ' + (err && err.message ? err.message : err)));
+  });
+  client.on('guildMemberUpdate', (oldMember, newMember) => {
+    lockname.handleMemberUpdate(newMember, store).catch(() => {});
   });
   client.on('guildMemberAdd', (member) => {
     antiraid.handleMemberAdd(member)

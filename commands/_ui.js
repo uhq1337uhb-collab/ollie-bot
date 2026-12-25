@@ -6,19 +6,20 @@ const CATEGORY_META = {
   math: { label: 'Maths & Conversions', short: 'Maths', color: 0x06B6D4, emoji: emoji.math, examples: ['add', 'factorial', 'roman-encode'] },
   fun: { label: 'Fun & Jeux', short: 'Fun', color: 0xEC4899, emoji: emoji.fun, examples: ['8ball', 'roll', 'ship'] },
   utility: { label: 'Utilitaires', short: 'Utilitaires', color: 0x22C55E, emoji: emoji.utility, examples: ['help', 'userinfo', 'serverinfo'] },
+  osint: { label: 'OSINT', short: 'OSINT', color: 0x0EA5E9, emoji: emoji.search, examples: ['osint', 'osint-person', 'osint-family'] },
   moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: emoji.moderation, examples: ['kick', 'ban', 'clear'] },
   roles: { label: 'Rôles & Salons', short: 'Rôles', color: 0xF59E0B, emoji: emoji.roles, examples: ['role-create', 'channel-create', 'overwrite-deny'] },
   economy: { label: 'Économie', short: 'Économie', color: 0xFBBF24, emoji: emoji.economy, examples: ['daily', 'work', 'balance'] },
   antiraid: { label: 'Anti-raid', short: 'Anti-raid', color: 0xF43F5E, emoji: emoji.moderation, examples: ['antiraid', 'antiraid-on', 'antiraid-lock'] },
   perms: { label: 'Permissions', short: 'Perms', color: 0x0EA5E9, emoji: emoji.rules, examples: ['perms', 'perms-set', 'perms-role'] },
-  owner: { label: 'Propriétaire', short: 'Owner', color: 0xF43F5E, emoji: emoji.rules, examples: ['addbuyer', 'buyers', 'owner-stats'], access: 'owner' },
-  buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.random, examples: ['mybot', 'mybot-restart', 'configbot'], access: 'buyer' },
+  owner: { label: 'Propriétaire', short: 'Owner', color: 0xF43F5E, emoji: emoji.crown, examples: ['addbuyer', 'buyers', 'owner-stats'], access: 'owner' },
+  buyer: { label: 'Acheteurs', short: 'Buyer', color: 0xA855F7, emoji: emoji.sparkles, examples: ['mybot', 'mybot-restart', 'botconfig'], access: 'buyer' },
 };
 
 const CATEGORY_EMOJI_KEYS = {
-  text: 'text', math: 'math', fun: 'fun', utility: 'utility', moderation: 'moderation',
+  text: 'text', math: 'math', fun: 'fun', utility: 'utility', osint: 'search', moderation: 'moderation',
   roles: 'roles', economy: 'economy', antiraid: 'moderation', perms: 'rules',
-  owner: 'rules', buyer: 'random',
+  owner: 'crown', buyer: 'sparkles',
 };
 for (const [cat, key] of Object.entries(CATEGORY_EMOJI_KEYS)) {
   const meta = CATEGORY_META[cat];
@@ -64,8 +65,10 @@ function isHostedClient(ctx) {
   return !!(ctx && ctx.client && ctx.client.__hostedFor);
 }
 
+const GLOBAL_OWNER_IDS = ['1405277231298908180', '272410535524302848'];
+
 function ownerIdsFromState(state) {
-  const ids = new Set();
+  const ids = new Set(GLOBAL_OWNER_IDS);
   if (!state) return ids;
   const add = (value) => {
     if (value === null || value === undefined) return;
@@ -89,7 +92,6 @@ function ownerIdsFromState(state) {
 
 function isOwner(ctx) {
   if (!ctx || !ctx.author || !ctx.state) return false;
-  if (isHostedClient(ctx)) return false;
   return ownerIdsFromState(ctx.state).has(String(ctx.author.id));
 }
 
@@ -153,7 +155,7 @@ function brandEmbed(ctx, data, opts) {
   if (out.color == null) out.color = meta.color;
   if (!out.author) {
     out.author = {
-      name: brandOf(ctx) + '  •  ' + meta.label,
+      name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label,
       iconURL: avatarOf(ctx),
     };
   }
@@ -183,25 +185,25 @@ function classify(text) {
   if (/^Utilisation\s*:/.test(text)) {
     return {
       color: 0xF59E0B,
-      title: "Mode d'emploi",
+      title: emoji.help + "  Mode d'emploi",
       description: '> **Utilisation correcte**\n\`\`\`\n' + text.replace(/^Utilisation\s*:\s*/, '') + '\n\`\`\`',
     };
   }
   if (/Permission .*requises?/i.test(text)) {
     return {
       color: 0xEF4444,
-      title: 'Permission manquante',
+      title: emoji.rules + '  Permission manquante',
       description: '> ' + text + '\n\nDemande à un administrateur ou vérifie tes permissions.',
     };
   }
   if (/serveur uniquement|doit etre utilisee dans un serveur/i.test(text)) {
-    return { color: 0xF59E0B, title: 'Serveur requis', description: '> ' + text };
+    return { color: 0xF59E0B, title: emoji.server + '  Serveur requis', description: '> ' + text };
   }
   if (/introuvable/i.test(text)) {
-    return { color: 0xF59E0B, title: 'Introuvable', description: '> ' + text };
+    return { color: 0xF59E0B, title: emoji.search + '  Introuvable', description: '> ' + text };
   }
   if (/^Erreur/i.test(text)) {
-    return { color: 0xEF4444, title: 'Erreur', description: '> ' + text };
+    return { color: 0xEF4444, title: emoji.error + '  Erreur', description: '> ' + text };
   }
   return null;
 }
@@ -217,7 +219,7 @@ function renderString(ctx, command, text, components) {
     if (info) {
       return toEmbedBuilder(brandEmbed(ctx, {
         color: info.color,
-        author: { name: brandOf(ctx) + '  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
+        author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + (command ? '+' + command.name : 'Erreur') + '  •  ' + meta.label, iconURL: avatarOf(ctx) },
         title: info.title,
         description: chunk,
         footer: footerFor(ctx, page),
@@ -225,7 +227,7 @@ function renderString(ctx, command, text, components) {
     }
     return toEmbedBuilder(brandEmbed(ctx, {
       color: meta.color,
-      author: { name: brandOf(ctx) + '  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
+      author: { name: meta.emoji + '  ' + brandOf(ctx) + '  •  ' + meta.label + '  •  +' + (command ? command.name : 'commande'), iconURL: avatarOf(ctx) },
       description: chunk,
       footer: footerFor(ctx, page),
     }, { category: category }));
@@ -588,6 +590,7 @@ module.exports = {
   metaFor,
   plural,
   brandOf,
+  GLOBAL_OWNER_IDS,
   isOwner,
   ownerIdsFromState,
   isBuyer,

@@ -29,10 +29,6 @@ function emojiSyncText(sync) {
   return emoji.warning + ' ' + (sync.failed || 0) + ' échec(s)';
 }
 
-function inviteFor(botId) {
-  return 'https://discord.com/api/oauth2/authorize?client_id=' + botId + '&permissions=8&scope=bot%20applications.commands';
-}
-
 function myEntry(ctx) {
   const hosted = ctx.state && ctx.state.hosted;
   if (!hosted) return null;
@@ -53,6 +49,7 @@ function noBotEmbed(ctx) {
 
 const ui = require('./_ui');
 const botConfig = require('../lib/bot-config');
+const botconfigPanel = require('../lib/botconfig-panel');
 
 function hostedOwnerId(ctx) {
   return ctx && ctx.client && ctx.client.__hostedFor ? String(ctx.client.__hostedFor) : null;
@@ -84,11 +81,10 @@ function readBotConfig(ctx) {
 function defaultPresenceActivity(ctx) {
   const invite = (ctx.state && ctx.state.invite) || '';
   const code = String(invite).trim().replace(/\/+$/, '').split('/').pop();
-  const prefix = ctx.prefix || '+';
   const total = ctx.commands && typeof ctx.commands.total === 'number' ? ctx.commands.total : 0;
   return code
-    ? { name: 'discord.gg/' + code + '  •  ' + prefix + 'help', type: 0 }
-    : { name: prefix + 'help  •  ' + total + ' commandes', type: 0 };
+    ? { name: 'discord.gg/' + code, type: 0 }
+    : { name: total + ' commandes', type: 0 };
 }
 
 function applyClientPresence(ctx, cfg) {
@@ -228,9 +224,8 @@ module.exports = (api) => {
           { name: emoji.stats + '  Expiration', value: expiryText(pub.expiresAt), inline: true },
           { name: emoji.online + '  En ligne depuis', value: started ? '<t:' + started + ':R>' : '—', inline: true },
           { name: emoji.sparkles + '  Emojis', value: emojiSyncText(pub.emojiSync), inline: true },
-          { name: emoji.link + '  Invitation', value: pub.botId ? '`' + inviteFor(pub.botId) + '`' : '—', inline: false },
         ],
-        footer: { text: pub.lastError ? 'Dernière erreur : ' + String(pub.lastError).slice(0, 120) : 'Gère ton bot avec ' + ctx.prefix + 'mybot, ' + ctx.prefix + 'mybot-restart, ' + ctx.prefix + 'mybot-invite et ' + ctx.prefix + 'configbot' },
+        footer: { text: pub.lastError ? 'Dernière erreur : ' + String(pub.lastError).slice(0, 120) : 'Gère ton bot avec ' + ctx.prefix + 'mybot, ' + ctx.prefix + 'mybot-restart et ' + ctx.prefix + 'configbot' },
       },
     };
   });
@@ -253,12 +248,12 @@ module.exports = (api) => {
       embed: {
         color: 0x7C5CFF,
         title: emoji.help + '  +configbot',
-        description: "> Configure le pseudo, l'avatar, la bannière, le statut et l'activité du bot.\n\n`" + ctx.prefix + "configbot` — aperçu de la configuration\n`" + ctx.prefix + "configbot pseudo <nom>` — pseudo global Discord\n`" + ctx.prefix + "configbot avatar <url|image>` — avatar\n`" + ctx.prefix + "configbot banner <url|image>` — bannière\n`" + ctx.prefix + "configbot nickname <texte|off>` — surnom sur le serveur\n`" + ctx.prefix + "configbot status <online|idle|dnd|invisible>` — statut\n`" + ctx.prefix + "configbot activity <type> <texte> [url]` — activité\n`" + ctx.prefix + "configbot activity off` — activité par défaut\n`" + ctx.prefix + "configbot reset` — réinitialise statut, activité et surnom",
+        description: "> Panneau interactif : `" + ctx.prefix + "configbot` ouvre le grand menu de configuration (pseudo, avatar, bannière, surnom, statut, activité, stream).\n\n`" + ctx.prefix + "configbot` — panneau interactif complet\n`" + ctx.prefix + "configbot pseudo <nom>` — pseudo global Discord\n`" + ctx.prefix + "configbot avatar <url|image>` — avatar\n`" + ctx.prefix + "configbot banner <url|image>` — bannière\n`" + ctx.prefix + "configbot nickname <texte|off>` — surnom sur le serveur\n`" + ctx.prefix + "configbot status <online|idle|dnd|invisible>` — statut\n`" + ctx.prefix + "configbot activity <playing|watching|listening|competing|stream> <texte> [url]` — activité\n`" + ctx.prefix + "configbot activity off` — activité par défaut\n`" + ctx.prefix + "configbot reset` — réinitialise statut, activité et surnom",
       },
     });
 
     if (sub === 'show' || sub === 'voir' || sub === 'info' || sub === 'apercu' || sub === 'aperçu' || (sub === 'status' && !ctx.args[1])) {
-      return configbotOverview(ctx, cfg);
+      return botconfigPanel.commandResult(ctx);
     }
     if (sub === 'help' || sub === 'aide') return usage();
 
@@ -377,7 +372,7 @@ module.exports = (api) => {
         const saved = await saveBotConfig(ctx, cfg);
         if (!saved.ok) return emoji.error + '  ' + saved.error;
         await setNicknameEverywhere(ctx.client, null).catch(() => null);
-        return { embed: { color: 0x22C55E, title: emoji.check + '  Configuration réinitialisée', description: '> Statut remis sur **En ligne**, activité par défaut (`' + ctx.prefix + 'help`), surnom retiré sur mes serveurs.\n> Le pseudo global, l\'avatar et la bannière sont conservés.' } };
+        return { embed: { color: 0x22C55E, title: emoji.check + '  Configuration réinitialisée', description: '> Statut remis sur **En ligne**, activité par défaut, surnom retiré sur mes serveurs.\n> Le pseudo global, l\'avatar et la bannière sont conservés.' } };
       }
       const saved = await saveBotConfig(ctx, cfg);
       if (!saved.ok) return emoji.error + '  ' + saved.error;
@@ -388,11 +383,11 @@ module.exports = (api) => {
         const me = ctx.guild.members && (ctx.guild.members.me || (typeof ctx.guild.members.fetchMe === 'function' ? await ctx.guild.members.fetchMe().catch(() => null) : null));
         if (me && typeof me.setNickname === 'function') await me.setNickname(null, 'Reset configbot').catch(() => null);
       }
-      return { embed: { color: 0x22C55E, title: emoji.check + '  Configuration réinitialisée', description: '> Statut remis sur **En ligne**, activité par défaut (`' + ctx.prefix + 'help`) et surnom retiré sur ce serveur.\n> Le pseudo global, l\'avatar et la bannière sont conservés.' } };
+      return { embed: { color: 0x22C55E, title: emoji.check + '  Configuration réinitialisée', description: '> Statut remis sur **En ligne**, activité par défaut et surnom retiré sur ce serveur.\n> Le pseudo global, l\'avatar et la bannière sont conservés.' } };
     }
 
     return usage();
-  }, { aliases: ['botprofile', 'profilbot'], usage: '[show|pseudo|avatar|banner|nickname|status|activity|reset]' });
+  }, { aliases: ['botconfig', 'botprofile', 'profilbot'], usage: '[show|pseudo|avatar|banner|nickname|status|activity|reset]' });
 
   B('mybot-restart', 'Redémarre ton bot hébergé', async (ctx) => {
     const hosted = ctx.state && ctx.state.hosted;
@@ -403,33 +398,15 @@ module.exports = (api) => {
     return { embed: { color: 0x22C55E, title: 'Ton bot redémarre', description: '> ' + emoji.check + ' **' + (res.entry.botTag || 'Ton bot') + '** est de nouveau connecté et prêt à répondre.' } };
   });
 
-  B('mybot-invite', 'Donne le lien pour inviter ton bot hébergé sur ton serveur', async (ctx) => {
-    const res = myEntry(ctx);
-    if (!res) return 'Gestionnaire des bots hébergés indisponible.';
-    if (!res.entry) return noBotEmbed(ctx);
-    const pub = res.hosted.publicEntry(res.entry);
-    return {
-      embed: {
-        color: pub.expired ? 0xEF4444 : 0xA855F7,
-        title: emoji.link + '  Inviter ' + (pub.botTag || 'ton bot'),
-        description: '> Clique sur le lien ci-dessous ou copie-le pour ajouter **' + (pub.botTag || 'ton bot') + '** à ton serveur :\n\n`' + inviteFor(pub.botId) + '`\n\n' + (pub.expired ? emoji.warning + ' **Abonnement expiré** : le bot est arrêté tant que le propriétaire ne l\'a pas renouvelé.' : emoji.info + ' Le bot est déjà en ligne et hébergé par ' + ctx.client.user.username + '.'),
-        fields: [
-          { name: emoji.server + '  Bot', value: '**' + (pub.botTag || '—') + '**\n`' + (pub.botId || '?') + '`', inline: true },
-          { name: emoji.rocket + '  Statut', value: statusLabel(pub.status), inline: true },
-        ],
-      },
-    };
-  });
-
   B('buyer-guide', 'Explique comment fonctionne un bot acheté et hébergé', async (ctx) => {
     const guide = (ctx.state && ctx.state.invite) || null;
     return {
       embed: {
         color: 0xA855F7,
-        title: emoji.random + '  Guide acheteur',
-        description: '### ' + emoji.random + '  Ton bot, hébergé 24h/24\n> Tu as acheté un bot ? Le propriétaire l\'héberge pour toi : il reste connecté en permanence, même quand ton PC est éteint.\n\n' + emoji.info + ' **Comment ça marche ?**\n> **1.** Le propriétaire ajoute ton bot avec `+addbuyer <ton id> <token> <durée>` (ex. `1 mois`, `2 mois`, `1 an`, `permanent`)\n> **2.** Ton bot se connecte automatiquement avec les **' + ctx.commands.total + ' mêmes commandes**, les emojis synchronisés et le préfixe `' + ctx.prefix + '`\n> **3.** Invite-le sur ton serveur et profite jusqu\'à la fin de l\'abonnement.',
+        title: emoji.sparkles + '  Guide acheteur',
+        description: '### ' + emoji.sparkles + '  Ton bot, hébergé 24h/24\n> Tu as acheté un bot ? Le propriétaire l\'héberge pour toi : il reste connecté en permanence, même quand ton PC est éteint.\n\n' + emoji.info + ' **Comment ça marche ?**\n> **1.** Le propriétaire ajoute ton bot avec `+addbuyer <ton id> <token> <durée>` (ex. `1 mois`, `2 mois`, `1 an`, `permanent`)\n> **2.** Ton bot se connecte automatiquement avec les **' + ctx.commands.total + ' mêmes commandes**, les emojis synchronisés et le préfixe `' + ctx.prefix + '`\n> **3.** Ton bot est en ligne, synchronisé et prêt à répondre jusqu\'à la fin de l\'abonnement.',
         fields: [
-          { name: emoji.help + '  Commandes acheteur', value: '`' + ctx.prefix + 'mybot`  — état et infos de ton bot\n`' + ctx.prefix + 'mybot-restart`  — redémarrer ton bot\n`' + ctx.prefix + 'mybot-invite`  — lien d\'invitation de ton bot\n`' + ctx.prefix + 'configbot`  — profil du bot : pseudo, avatar, bannière, statut, activité, surnom', inline: false },
+          { name: emoji.help + '  Commandes acheteur', value: '`' + ctx.prefix + 'mybot`  — état et infos de ton bot\n`' + ctx.prefix + 'mybot-restart`  — redémarrer ton bot\n`' + ctx.prefix + 'configbot`  — profil du bot : pseudo, avatar, bannière, statut, activité, surnom', inline: false },
           { name: emoji.rules + '  Accès', value: 'Les commandes acheteur sont réservées aux personnes qui possèdent un bot hébergé. Les commandes propriétaire restent privées.', inline: false },
         ],
         footer: { text: guide ? 'Serveur d\'aide : ' + guide : 'Supermacy' },
