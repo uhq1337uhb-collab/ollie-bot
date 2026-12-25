@@ -127,60 +127,10 @@ function usageEmbed(title, lines) {
   };
 }
 
-function catExtractResults(payload) {
-  const found = [];
-  function pushAll(value) {
-    if (!value) return;
-    if (Array.isArray(value)) {
-      for (const item of value) if (item && typeof item === 'object') found.push(item);
-      return;
-    }
-    if (typeof value === 'object') {
-      for (const key of ['results', 'items', 'rows', 'hits', 'data', 'records']) {
-        if (Array.isArray(value[key])) { pushAll(value[key]); return; }
-        if (value[key] && typeof value[key] === 'object') { pushAll(value[key]); return; }
-      }
-    }
-  }
-  pushAll(payload);
-  if (!found.length && payload && typeof payload === 'object' && !Array.isArray(payload)) {
-    for (const [k, v] of Object.entries(payload)) {
-      if (Array.isArray(v)) {
-        const items = v.filter(x => x && typeof x === 'object');
-        if (items.length) return items.map(x => Object.assign({ _sourceKey: k }, x));
-      }
-    }
-  }
-  return found;
-}
-
-function catLine(r, index) {
-  const first = pickVal(r, ['prenom', 'firstName', 'first_name', 'prenoms']);
-  const last = pickVal(r, ['nom', 'lastName', 'last_name', 'nomFamille']);
-  const name = pickVal(r, ['nom_complet', 'nomComplet', 'full_name', 'display_name'], [first, last].filter(Boolean).join(' ') || 'Fiche ' + (index + 1));
-  const bits = [];
-  const dob = pickVal(r, ['date_naissance', 'dateNaissance', 'birthDate', 'birth_date', 'dob']);
-  if (dob) bits.push('né(e) ' + dob);
-  const city = pickVal(r, ['ville', 'city']);
-  const cp = pickVal(r, ['code_postal', 'codePostal', 'cp', 'postal']);
-  if (city || cp) bits.push('Lieu: ' + [cp, city].filter(Boolean).join(' '));
-  const addr = pickVal(r, ['adresse', 'address', 'voie']);
-  if (addr) bits.push('Adresse: ' + addr);
-  const phone = pickVal(r, ['telephone', 'phone', 'tel']);
-  if (phone) bits.push('Tel: ' + phone);
-  const email = pickVal(r, ['email', 'mail']);
-  if (email) bits.push('Mail: ' + email);
-  const pseudo = pickVal(r, ['pseudo', 'username']);
-  if (pseudo) bits.push('Pseudo: ' + pseudo);
-  const src = pickVal(r, ['source', 'provider', '_sourceKey', 'fichier', 'file']);
-  const srcTxt = src ? '  ·  *' + src + '*' : '';
-  return '**' + (index + 1) + '. ' + name + '**' + srcTxt + (bits.length ? '\n> ' + bits.join(' · ') : '');
-}
-
 module.exports = (api) => {
   const O = (name, desc, fn, opts) => api.add(name, 'osint', desc, fn, opts || {});
 
-  O('osint', 'Panneau OSINT interactif avec sélecteur de recherches (personne, social, famille, multifiltre, état)', async (ctx) => {
+  O('osint', 'Panneau OSINT interactif avec sélecteur de recherches (personne, social, famille)', async (ctx) => {
     return osintPanel.panelData(ctx, null, null);
   }, { aliases: ['osint-panel', 'osint-menu'] });
 
@@ -349,79 +299,4 @@ module.exports = (api) => {
     };
   }, { usage: '<prénom> <nom> [date=...] [ville=...]', aliases: ['ms-family'] });
 
-  O('osint-cat', 'Recherche multifiltre (nom, prénom, date, adresse, téléphone, email, NIR, IBAN, etc.) via multisearch.st', async (ctx) => {
-    const params = buildSearchParams(ctx.argString);
-    const parsed = parseKv(ctx.argString);
-    const plaque = parsed.kv.plaque || parsed.kv.immatriculation || parsed.kv.immat;
-    if (plaque && !params.q) params.q = plaque;
-    const hasCriteria = Object.keys(params).some(k => !['limit', 'offset'].includes(k));
-    if (!hasCriteria) {
-      return usageEmbed('Recherche multifiltre — multisearch.st', [
-        'Utilisation : ' + ctx.prefix + 'osint-cat nom=DUPONT prenom=JEAN date_naissance=1985-05-12',
-        'Ou : ' + ctx.prefix + 'osint-cat nom=DUPONT prenom=JEAN ville=Paris cp=75001',
-        'Critères : nom, prenom, date_naissance, adresse, ville, cp, telephone, email, pseudo, nir, iban, bic, vin, plaque, limite, page',
-      ]);
-    }
-    let result;
-    try {
-      result = await osint.multisearchRequest('search', params, { timeoutMs: 45000 });
-    } catch (err) {
-      return { embed: { color: 0xEF4444, title: emoji.error + '  Recherche multifiltre impossible', description: '> ' + String(err && err.message || err) } };
-    }
-    const rows = Array.isArray(result && result.results) ? result.results : [];
-    const total = result && result.total != null ? result.total : rows.length;
-    const pages = result && result.pages != null ? result.pages : 1;
-    const page = result && result.page != null ? result.page : 1;
-    if (!rows.length) {
-      return { embed: { color: 0xF59E0B, title: emoji.info + '  Aucun résultat', description: '> Aucune fiche pour ces critères sur multisearch.st.' + (result && result.relaxed ? '\n> Recherche élargie : ' + String(result.relaxed) : '') } };
-    }
-    const lines = rows.slice(0, 10).map(personLine);
-    const criteria = Object.entries(params).filter(([k]) => !['limit', 'offset'].includes(k)).map(([k, v]) => k + '=' + v).join(', ').slice(0, 300);
-    return {
-      embed: {
-        color: 0xF43F5E,
-        author: { name: 'OSINT  •  multisearch.st', iconURL: ctx.client && ctx.client.user ? ctx.client.user.displayAvatarURL() : undefined },
-        title: emoji.info + '  ' + rows.length + ' fiche(s) affichée(s) sur ' + total,
-        description: lines.join('\n\n').slice(0, 4000),
-        fields: [
-          { name: emoji.stats + '  Page', value: page + ' / ' + Math.max(1, pages), inline: true },
-          { name: emoji.ping + '  Durée', value: result && result.took_ms != null ? result.took_ms + ' ms' : '—', inline: true },
-          { name: emoji.folder + '  Critères', value: criteria || '—', inline: true },
-        ],
-        footer: { text: 'Données publiques agrégées par multisearch.st' },
-      },
-    };
-  }, { usage: 'nom=... prenom=... [date_naissance=...] [ville=...] [telephone=...] [email=...]', aliases: ['cat-search', 'catsearch', 'ms-cat'] });
-
-  O('osint-cat-status', 'État public de catsearcher.st (santé, cache, en ligne)', async (ctx) => {
-    let st;
-    try {
-      st = await osint.catsearcherStatus();
-    } catch (err) {
-      return { embed: { color: 0xEF4444, title: emoji.error + '  catsearcher.st injoignable', description: '> ' + String(err && err.message || err) } };
-    }
-    const health = st.health || {};
-    const search = health.search || {};
-    const cache = health.cache || {};
-    const fields = [
-      { name: emoji.online + '  En ligne', value: st.online != null ? '**' + st.online + '**' : 'Inconnu', inline: true },
-      { name: emoji.ping + '  API', value: health.status ? '**' + health.status + '**' : 'Injoignable', inline: true },
-      { name: emoji.folder + '  Cache', value: cache.size != null ? cache.size + ' / ' + (cache.maxSize || '?') + '  ·  ' + (cache.hitRate || '0%') + ' hit' : '—', inline: true },
-    ];
-    if (search.esSize != null || search.minCharsPerField != null) {
-      fields.push({ name: emoji.stats + '  Moteur', value: 'min ' + (search.minCharsPerField != null ? search.minCharsPerField : '?') + ' car.  ·  taille ' + (search.esSize != null ? search.esSize : '?'), inline: true });
-    }
-    if (st.network && typeof st.network === 'object') {
-      fields.push({ name: emoji.server + '  Boutique', value: st.network.maintenance ? 'Maintenance' : 'OK', inline: true });
-    }
-    return {
-      embed: {
-        color: 0x22C55E,
-        title: emoji.server + '  catsearcher.st — état',
-        description: '> Santé publique de l\'API catsearcher.st' + (st.errors && st.errors.length ? '\n> ' + emoji.warning + ' ' + st.errors.join(' · ').slice(0, 300) : ''),
-        fields,
-        footer: { text: health.timestamp || new Date().toISOString() },
-      },
-    };
-  }, { aliases: ['cat-status'] });
 };

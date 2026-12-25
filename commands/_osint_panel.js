@@ -50,30 +50,6 @@ const OSINT_MODULES = {
     placeholder: 'prenom=JEAN nom=DUPONT ville=Paris',
     askInput: true,
   },
-  cat: {
-    label: 'Recherche multifiltre',
-    emojiKey: 'clipboard',
-    command: 'osint-cat',
-    source: 'multisearch.st',
-    description: 'Recherche croisée avec de nombreux critères (identité, coordonnées, documents).',
-    usage: 'osint-cat nom=DUPONT prenom=JEAN date_naissance=1985-05-12',
-    criteria: 'nom, prenom, date_naissance, adresse, ville, cp, telephone, email, pseudo, nir, iban, bic, vin, plaque, limite, page',
-    example: 'nom=DUPONT prenom=JEAN date_naissance=1985-05-12',
-    placeholder: 'nom=DUPONT prenom=JEAN date_naissance=1985-05-12',
-    askInput: true,
-  },
-  status: {
-    label: 'État catsearcher',
-    emojiKey: 'server',
-    command: 'osint-cat-status',
-    source: 'catsearcher.st',
-    description: 'Santé publique de l\'API catsearcher.st (en ligne, cache, moteur).',
-    usage: 'osint-cat-status',
-    criteria: 'Aucun critère requis',
-    example: '',
-    placeholder: '',
-    askInput: false,
-  },
 };
 
 function moduleEmoji(key) {
@@ -107,7 +83,7 @@ function panelData(ctx, selectedKey, note) {
   if (note) fields.push({ name: note.title || (emoji.info + '  Info'), value: String(note.text || '').slice(0, 1000), inline: false });
   const description = selected
     ? '### ' + moduleEmoji(selectedKey) + '  ' + selected.label + '\n> ' + selected.description + '\n> Sélectionne **Lancer la recherche** pour saisir tes critères.'
-    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous, puis lance-le depuis le bouton.\n> Sources : **multisearch.st** (recherche en direct) et **catsearcher.st** (état public).';
+    : '### ' + emoji.search + '  Centre OSINT\n> Choisis un type de recherche dans le menu ci-dessous, puis lance-le depuis le bouton.\n> Source : **multisearch.st** (recherche en direct).';
   const embed = {
     color: 0x0EA5E9,
     author: {
