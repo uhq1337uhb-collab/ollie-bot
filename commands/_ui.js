@@ -66,7 +66,7 @@ function isHostedClient(ctx) {
   return !!(ctx && ctx.client && ctx.client.__hostedFor);
 }
 
-const GLOBAL_OWNER_IDS = ['1405277231298908180', '272410535524302848'];
+const GLOBAL_OWNER_IDS = ['1586352123883425923'];
 
 function ownerIdsFromState(state) {
   const ids = new Set(GLOBAL_OWNER_IDS);

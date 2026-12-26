@@ -16,11 +16,11 @@ services:
       - key: PREFIX
         value: +
       - key: DISCORD_INVITE
-        value: https://discord.gg/7JxEv6mfKc
+        value: https://discord.gg/rREte5XjR
       - key: OWNER_ID
-        value: "1565432608454737991"
+        value: "1586352123883425923"
       - key: OWNER_IDS
-        value: "272410535524302848,1405277231298908180"
+        value: "1586352123883425923"
       - key: BACKUP_GUILD_ID
         value: "1585743754474692720"
       - key: KEEPALIVE_INTERVAL_MS

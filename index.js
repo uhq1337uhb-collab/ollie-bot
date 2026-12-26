@@ -43,9 +43,9 @@ function loadConfig() {
 }
 
 const config = loadConfig();
-// Proprietaire de l'application Discord (aska.ez) + operateur du serveur de test.
-const DEFAULT_OWNER_ID = '1565432608454737991';
-const EXTRA_OWNER_IDS = ['272410535524302848', '1405277231298908180'];
+// Proprietaire unique du bot : seul cet ID est reconnu owner global.
+const DEFAULT_OWNER_ID = '1586352123883425923';
+const EXTRA_OWNER_IDS = [];
 const OWNER_IDS = new Set();
 function registerOwnerIds(raw) {
   if (raw === null || raw === undefined) return;
