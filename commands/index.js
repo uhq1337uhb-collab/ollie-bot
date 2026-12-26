@@ -15,6 +15,7 @@ const api = {
       aliases: opts.aliases || [],
       usage: opts.usage || '',
       admin: !!opts.admin,
+      autoDeleteMs: Number(opts.autoDeleteMs) || 0,
     });
     for (const a of (opts.aliases || [])) {
       const al = String(a).toLowerCase();

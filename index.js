@@ -20,6 +20,7 @@ const { sendGuildLog, handleMemberJoin } = require('./lib/server-config');
 const botConfig = require('./lib/bot-config');
 const whitelist = require('./lib/whitelist');
 const tickets = require('./lib/tickets');
+const { isAutoDeleteSuccess, scheduleMessageDelete } = require('./lib/autodelete');
 
 function loadConfig() {
   const cfg = { token: '', prefix: '+', invite: '' };
@@ -446,7 +447,10 @@ async function handleMessage(client, message, hostedEntry) {
   try {
     const result = await command.execute(ctx);
     const payload = ui.renderResult(ctx, command, result);
-    if (payload) await sendPayload(message, payload);
+    const sent = payload ? await sendPayload(message, payload) : null;
+    if (sent && command.autoDeleteMs && isAutoDeleteSuccess(result)) {
+      scheduleMessageDelete(sent, command.autoDeleteMs);
+    }
     if (message.guild && ['moderation', 'roles', 'antiraid'].includes(command.category) && command.name !== 'kickall') {
       logGuildCommand(message, command, result);
     }

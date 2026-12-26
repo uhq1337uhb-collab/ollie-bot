@@ -1,8 +1,18 @@
 const { COLORS, parseTime, formatDuration, resolveMember, resolveChannel } = require('./_util');
 const lockname = require('../lib/lockname');
 const { emoji } = require('./_emojis');
+const { AUTO_DELETE_MS } = require('../lib/autodelete');
 
 const warnings = new Map();
+const AUTO_DELETE_COMMANDS = new Set([
+  'kick', 'ban', 'unban', 'softban', 'tempban', 'timeout', 'untimeout', 'tempmute',
+  'warn', 'clearwarnings', 'delwarn',
+  'clear', 'clear-user', 'clear-bots', 'clear-embeds', 'clear-text', 'clear-links', 'clear-invites', 'clear-mentions',
+  'slowmode', 'lock', 'unlock', 'hide', 'unhide',
+  'addrole', 'removerole', 'nick', 'nick-reset',
+  'voicekick', 'voicemute', 'voiceunmute', 'voicedeafen', 'voiceundeafen',
+  'verification', 'derank', 'lockname', 'unlockname',
+]);
 
 function warnKey(guildId, userId) { return guildId + ':' + userId; }
 
@@ -35,7 +45,11 @@ async function clearWhere(ctx, count, predicate) {
 }
 
 module.exports = (api) => {
-  const M = (name, desc, fn, opts) => api.add(name, 'moderation', desc, fn, opts || {});
+  const M = (name, desc, fn, opts) => {
+    const o = Object.assign({}, opts || {});
+    if (AUTO_DELETE_COMMANDS.has(name) && !o.autoDeleteMs) o.autoDeleteMs = AUTO_DELETE_MS;
+    return api.add(name, 'moderation', desc, fn, o);
+  };
   const miss = (u) => 'Utilisation: +' + u;
 
   M('kick', 'Expulse un membre', async ctx => {

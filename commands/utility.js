@@ -763,5 +763,5 @@ module.exports = (api) => {
     } catch (err) { /* envoi best-effort */ }
     if (ctx.channel && channel.id !== ctx.channel.id) return 'Salon renouvelé : <#' + clone.id + '>';
     return null;
-  }, { usage: '[#salon]', aliases: ['recreate-channel'] });
+  }, { usage: '[#salon]', aliases: ['recreate-channel'], autoDeleteMs: 2000 });
 };
