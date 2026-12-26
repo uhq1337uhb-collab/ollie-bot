@@ -8,6 +8,7 @@ const CATEGORY_META = {
   utility: { label: 'Utilitaires', short: 'Utilitaires', color: 0x22C55E, emoji: emoji.utility, examples: ['help', 'userinfo', 'serverinfo'] },
   osint: { label: 'OSINT', short: 'OSINT', color: 0x0EA5E9, emoji: emoji.search, examples: ['osint'] },
   moderation: { label: 'Modération', short: 'Modération', color: 0xEF4444, emoji: emoji.moderation, examples: ['kick', 'ban', 'clear'] },
+  tickets: { label: 'Tickets', short: 'Tickets', color: 0x0EA5E9, emoji: emoji.vote, examples: ['ticket', 'ticket-panel', 'ticket-close'] },
   roles: { label: 'Rôles & Salons', short: 'Rôles', color: 0xF59E0B, emoji: emoji.roles, examples: ['role-create', 'channel-create', 'overwrite-deny'] },
   economy: { label: 'Économie', short: 'Économie', color: 0xFBBF24, emoji: emoji.economy, examples: ['daily', 'work', 'balance'] },
   antiraid: { label: 'Anti-raid', short: 'Anti-raid', color: 0xF43F5E, emoji: emoji.moderation, examples: ['antiraid', 'antiraid-on', 'antiraid-lock'] },
@@ -18,7 +19,7 @@ const CATEGORY_META = {
 
 const CATEGORY_EMOJI_KEYS = {
   text: 'text', math: 'math', fun: 'fun', utility: 'utility', osint: 'search', moderation: 'moderation',
-  roles: 'roles', economy: 'economy', antiraid: 'moderation', perms: 'rules',
+  roles: 'roles', economy: 'economy', antiraid: 'moderation', perms: 'rules', tickets: 'vote',
   owner: 'crown', buyer: 'sparkles',
 };
 for (const [cat, key] of Object.entries(CATEGORY_EMOJI_KEYS)) {

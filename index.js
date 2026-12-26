@@ -19,6 +19,7 @@ const { runWithClientEmojis } = require('./lib/emoji-context');
 const { sendGuildLog, handleMemberJoin } = require('./lib/server-config');
 const botConfig = require('./lib/bot-config');
 const whitelist = require('./lib/whitelist');
+const tickets = require('./lib/tickets');
 
 function loadConfig() {
   const cfg = { token: '', prefix: '+', invite: '' };
@@ -476,6 +477,10 @@ async function handleInteraction(client, interaction) {
       await whitelist.handleInteraction(interaction, state);
       return;
     }
+    if (interaction.customId && String(interaction.customId).startsWith('ticket:')) {
+      await tickets.handleInteraction(client, interaction, state);
+      return;
+    }
     if (interaction.customId && String(interaction.customId).startsWith('kickall:')) {
       if (state.kickall) await state.kickall.handleInteraction(client, interaction, state);
       else if (typeof interaction.reply === 'function' && !interaction.replied && !interaction.deferred) {
@@ -615,6 +620,9 @@ function attachClient(client, hostedEntry) {
   });
   client.on('error', (err) => console.error('[CLIENT' + (isHosted ? ':' + hostedEntry.userId : '') + '] ' + (err && err.message ? err.message : err)));
   client.on('warn', (msg) => console.warn('[WARN] ' + msg));
+  client.on('channelDelete', (channel) => {
+    tickets.handleChannelDelete(state, channel).catch(() => {});
+  });
   client.on('messageCreate', (message) => {
     waitForClientEmojis(client)
       .then(() => runWithClientEmojis(client, () => handleMessage(client, message, hostedEntry)))
