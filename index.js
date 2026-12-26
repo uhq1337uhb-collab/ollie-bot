@@ -563,16 +563,7 @@ function attachClient(client, hostedEntry) {
           log('[EMOJI] synchronisation principale impossible: ' + (err && err.message ? err.message : err));
           return { ok: false, total: 0, uploaded: 0, existing: 0, failed: 0, error: String(err && err.message ? err.message : err) };
         });
-      try {
-        await client.application.fetch();
-        const appOwner = client.application.owner;
-        if (appOwner && appOwner.id) registerOwnerIds(String(appOwner.id));
-        else if (appOwner && Array.isArray(appOwner.members)) {
-          for (const member of appOwner.members.values()) if (member && member.user && member.user.id) registerOwnerIds(String(member.user.id));
-        }
-      } catch (err) {
-        console.error('[OWNER] proprietaire de l\'application introuvable: ' + (err && err.message ? err.message : err));
-      }
+      // Owner unique fixe : le proprietaire de l'application Discord n'est pas ajoute automatiquement.
       log('Connecté en tant que ' + client.user.tag + ' (' + client.user.id + ')');
       log('Préfixe: ' + state.prefix + ' | Commandes chargées: ' + registry.total + ' | Owners: ' + [...OWNER_IDS].join(', '));
       updatePresence(client);
